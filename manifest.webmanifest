@@ -1,0 +1,16 @@
+{
+ "name": "מאגר ידע מנהל עסקים · מכללת נתניה",
+ "short_name": "מאגר ידע",
+ "lang": "he",
+ "dir": "rtl",
+ "start_url": "/minhal-asakim-netanya/",
+ "scope": "/minhal-asakim-netanya/",
+ "display": "standalone",
+ "background_color": "#1c28bd",
+ "theme_color": "#1c28bd",
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
