@@ -44,7 +44,25 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .tools{display:flex;gap:6px}
 .tools button{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff;min-width:44px;padding:6px 12px}
 .tools button[aria-pressed=true]{background:#fff;color:var(--hero)}
-.semsw button{font-size:.88rem;min-width:auto}
+.htools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.srch.hs{flex:0 1 270px;max-width:270px}
+.srch.hs input{min-height:44px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;box-shadow:none;font-size:.92rem}
+.srch.hs input::placeholder{color:rgba(255,255,255,.72)}
+.srch.hs input:focus{background:#fff;color:#141523;outline:3px solid rgba(255,255,255,.45);outline-offset:1px}
+.srch.hs input:focus::placeholder{color:#6b6f85}
+.srch.hs svg{color:rgba(255,255,255,.8);top:11px}.srch.hs:focus-within svg{color:var(--hero)}
+.srch.hs .sres{top:50px;color:var(--ink);inset-inline:0 auto;width:min(440px,90vw)}
+.semsw{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.22);min-height:44px;box-sizing:border-box}
+.semsw .sl{display:inline-flex;align-items:center;gap:6px;padding:0 8px 0 6px;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.85);white-space:nowrap}
+.semsw .sl svg{width:16px;height:16px;stroke:currentColor}
+.semsw button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:10px;color:#fff;font-weight:600;font-size:.88rem;line-height:1.1;transition:background .15s,color .15s}
+.semsw button:hover{background:rgba(255,255,255,.14)}
+.semsw button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.semsw button[aria-checked=true]{background:#fff;color:var(--hero);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.semsw button .yr{font-size:.72rem;font-weight:500;opacity:.75}
+.semsw button .soon{font-size:.66rem;font-weight:700;background:#ffd66b;color:#3d2c00;border-radius:999px;padding:1px 7px}
+@media(min-width:1100px){.htools{flex-wrap:nowrap}}
+@media(max-width:640px){.htools{justify-content:stretch;width:100%}.srch.hs{flex:1 1 100%;max-width:none}.srch.hs .sres{width:auto;inset-inline:0}}
 #thb,#fsb{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;min-width:auto;padding:6px 12px}
 #thb svg{width:18px;height:18px}
 #fsb .a1{font-size:.8rem}#fsb .a2{font-size:1.15rem;margin-inline-start:-2px}
@@ -66,7 +84,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 </style>
 <header class="hero"><div class="w">
 <div class="bar0"><div class="brand"><svg class="i" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 8v6"/></svg>המכללה האקדמית נתניה · מנהל עסקים</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><div class="tools semsw" id="semsw" role="group" aria-label="בחירת סמסטר"></div><div class="tools"><button id="thb" aria-label="מצב תצוגה"></button><button id="fsb" aria-label="גודל טקסט"></button></div></div></div>
+<div class="htools"><div class="srch hs" role="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="חיפוש בכל החומר: מושג, נוסחה, שאלה…" aria-label="חיפוש בכל החומר" autocomplete="off"><div class="sres" id="sres" hidden></div></div><div class="semsw" id="semsw" role="radiogroup" aria-label="בחירת סמסטר"></div><div class="tools"><button id="thb" aria-label="מצב תצוגה"></button><button id="fsb" aria-label="גודל טקסט"></button></div></div></div>
 <div class="hgrid">
 <div><h1>מאגר ידע מנהל עסקים</h1><p id="hsub"></p><div class="idk"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/></svg>לכל מבחן מגיעים עם תעודה מזהה – בלעדיה אי אפשר להיבחן.</div>
 <div class="nx" id="next" aria-live="polite" style="margin-top:16px"></div></div>
@@ -123,7 +141,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .cal a{font-size:.82rem;border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
 .cal svg{width:15px;height:15px}
 </style>
-<section class="dash" aria-label="הקורסים שלי"><div class="w"><div class="dh"><h2>הקורסים שלי</h2><div class="srch" role="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="חיפוש בכל החומר: מושג, נוסחה, שאלה…" aria-label="חיפוש בכל החומר" autocomplete="off"><div class="sres" id="sres" hidden></div></div></div><div class="cg" id="cg"></div></div></section>
+<section class="dash" aria-label="הקורסים שלי"><div class="w"><div class="dh"><h2>הקורסים שלי</h2></div><div class="cg" id="cg"></div></div></section>
 <section class="plan" aria-label="תוכנית הלימוד"><div class="w"><div class="pl" id="plan"></div></div></section>
 <style>
 .wk2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
@@ -767,7 +785,8 @@ setFs(store.get('fs',17));
 const nx=C.filter(act).sort((a,b)=>pd(act(a).d)-pd(act(b).d))[0];
 const nn=nx?days(act(nx).d):0;
 $('#hsub').textContent=C.length?`${SEM.name} · ${C.length} קורסים: מועדי מבחנים, סיכומים, כרטיסיות ומבחני תרגול. נבנה מהחומרים במודל ובפורטל הסטודנט.`:`${SEM.name} · הקורסים יתווספו כשהסמסטר יתחיל וחומרים יעלו למודל.`;
-$('#semsw').innerHTML=SEMS.map(s=>`<button data-sem="${s.id}" aria-pressed="${s.id===SEM.id}">${esc(s.name.replace('סמסטר ',''))}</button>`).join('');
+$('#semsw').innerHTML=`<span class="sl" aria-hidden="true">${I('cal')}סמסטר</span>`+SEMS.map(s=>{const m=s.name.match(/סמסטר (\S+) (\S+)/)||[];const on=s.id===SEM.id;return `<button role="radio" data-sem="${s.id}" aria-checked="${on}" aria-pressed="${on}" tabindex="${on?0:-1}" aria-label="${esc(s.name)}">${esc(m[1]||s.name)}<span class="yr">${esc(m[2]||'')}</span>${!s.courses.length&&s.soon?'<span class="soon">בקרוב</span>':''}</button>`}).join('');
+$('#semsw').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const bs=[...$('#semsw').querySelectorAll('button')];const i=bs.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=bs[(i+(e.key==='ArrowLeft'?1:-1)+bs.length)%bs.length];n.focus()});
 $('#semsw').addEventListener('click',e=>{const b=e.target.closest('[data-sem]');if(!b||b.dataset.sem===SEM.id)return;store.set('sem',b.dataset.sem);store.set('cur','');history.replaceState(null,'',location.pathname);location.reload()});
 $('#next').innerHTML=!C.length?`<div style="grid-column:1/-1"><div class="mut" style="font-size:.82rem;font-weight:700">${esc(SEM.name)}</div><h2>הסמסטר עוד לא התחיל</h2>מועדי המבחנים יופיעו כאן כשיתפרסמו בפורטל.</div>`:nx?`<div class="big">${nn===0?'היום':nn}<small>${nn===0?'':nn===1?'יום':'ימים'}</small></div><div><div class="mut" style="font-size:.82rem;font-weight:700">המבחן הבא · מועד ${act(nx).m}</div><h2>${esc(nx.name)}</h2><div class="chips"><span class="chip">${I('cal')}${esc(fmt(act(nx).d))}</span><span class="chip">${I('clk')}16:00</span><span class="chip">${I('pin')}${act(nx).m==='א׳'?esc(nx.ex.room):'החדר יפורסם'}</span></div></div>`:`<div style="grid-column:1/-1"><h2>כל המבחנים מאחוריך</h2>כל הכבוד!</div>`;
 $('#hart').src=ART.hero;
