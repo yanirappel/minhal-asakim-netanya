@@ -52,16 +52,17 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .srch.hs input:focus::placeholder{color:#6b6f85}
 .srch.hs svg{color:rgba(255,255,255,.8);top:11px}.srch.hs:focus-within svg{color:var(--hero)}
 .srch.hs .sres{top:50px;color:var(--ink);inset-inline:0 auto;width:min(440px,90vw)}
-.semsw{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.22);min-height:44px;box-sizing:border-box}
-.semsw .sl{display:inline-flex;align-items:center;gap:6px;padding:0 8px 0 6px;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.85);white-space:nowrap}
+.semsw{flex:none;max-width:100%;display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.22);min-height:44px;box-sizing:border-box}
+.semsw .sl{flex:none;display:inline-flex;align-items:center;gap:6px;padding:0 8px 0 6px;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.85);white-space:nowrap}
 .semsw .sl svg{width:16px;height:16px;stroke:currentColor}
-.semsw button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:10px;color:#fff;font-weight:600;font-size:.88rem;line-height:1.1;transition:background .15s,color .15s}
+.semsw button{all:unset;flex:none;box-sizing:border-box;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:10px;color:#fff;font-weight:600;font-size:.88rem;line-height:1.1;transition:background .15s,color .15s}
 .semsw button:hover{background:rgba(255,255,255,.14)}
 .semsw button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.semsw button[aria-checked=true]{background:#fff;color:var(--hero);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.semsw button[aria-checked=true]{position:relative;background:#fff;color:var(--hero);box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .semsw button .yr{font-size:.72rem;font-weight:500;opacity:.75}
 .semsw button .soon{font-size:.66rem;font-weight:700;background:#ffd66b;color:#3d2c00;border-radius:999px;padding:1px 7px}
 @media(min-width:1100px){.htools{flex-wrap:nowrap}}
+@media(max-width:440px){.semsw button .yr{display:none}.semsw button{padding:6px 12px}}
 @media(max-width:640px){.htools{justify-content:stretch;width:100%}.srch.hs{flex:1 1 100%;max-width:none}.srch.hs .sres{width:auto;inset-inline:0}}
 #thb,#fsb{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;min-width:auto;padding:6px 12px}
 #thb svg{width:18px;height:18px}
