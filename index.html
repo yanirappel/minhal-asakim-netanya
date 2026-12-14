@@ -195,7 +195,22 @@ main{padding:22px 0 40px;scroll-margin-top:10px}
 .info svg{color:var(--cx);margin-top:3px}
 .warn{background:light-dark(#fff6dd,#2d2614)}.warn svg{color:#b07800}
 </style>
-<main id="course" tabindex="-1"><div class="w" id="cv"></div></main>
+<style>
+body.incourse .dash,body.incourse section.plan,body.incourse section.rules,body.incourse .hgrid{display:none}
+body.incourse .hero .bar0{margin-bottom:0}
+body.incourse #course{padding-top:18px}
+.cbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.cback{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--sur);border:1px solid var(--line);border-radius:12px;padding:8px 14px 8px 12px;box-shadow:var(--sh)}
+.cback svg{width:18px;height:18px;transform:rotate(-90deg)}
+.cback:hover{border-color:var(--hero)}
+.cchips{display:flex;gap:6px;overflow-x:auto;flex:1 1 0;min-width:0;padding:2px}
+.cchip{display:inline-flex;align-items:center;gap:6px;flex:none;text-decoration:none;font-size:.82rem;font-weight:600;color:var(--mut);background:var(--sur);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.cchip svg{width:16px;height:16px;color:var(--cx)}
+.cchip[aria-current=page]{background:var(--ct);color:var(--cx);border-color:transparent}
+.cchip:hover{color:var(--ink)}
+@media(max-width:640px){.cchips{flex-basis:100%}}
+</style>
+<main id="course" tabindex="-1" hidden><div class="w" id="cv"></div></main>
 
 <style>
 .ph{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:10px}
@@ -1109,6 +1124,7 @@ function mats(c){
 }
 function render(keep){
  if(SPK!=null&&'speechSynthesis' in window){speechSynthesis.cancel();SPK=null}
+ if(!cur){drawCards();if(!keep)drawPlan();drawWeak();$('#cv').innerHTML='';view();return}
  const c=byId(cur);drawCards();if(!keep)drawPlan();drawWeak();
  if(!(tab==='mock'&&mk&&mk.st==='run')&&timer){clearInterval(timer);timer=null}
  if(tab==='mock'&&mk&&mk.st==='run'&&mk.dur&&!timer)timer=setInterval(()=>tick(c),1000);
@@ -1118,13 +1134,18 @@ function render(keep){
  T.push(['mat','fold','חומרים']);
  if(!T.some(t=>t[0]===tab))tab='over';
  const body=tab==='over'?overview(c):tab==='cards'?cards(c):tab==='quiz'?quiz(c):tab==='mock'?mock(c):tab==='tools'?tools(c):mats(c);
- $('#cv').innerHTML=`${head(c)}<div class="seg" role="tablist" style="${cv(c.k)}">${T.map(t=>`<button role="tab" data-tab="${t[0]}" aria-selected="${tab===t[0]}">${I(t[1])}${t[2]}</button>`).join('')}</div><div class="panel" style="${cv(c.k)}">${body}</div>`;
+ $('#cv').innerHTML=`${backbar()}${head(c)}<div class="seg" role="tablist" style="${cv(c.k)}">${T.map(t=>`<button role="tab" data-tab="${t[0]}" aria-selected="${tab===t[0]}">${I(t[1])}${t[2]}</button>`).join('')}</div><div class="panel" style="${cv(c.k)}">${body}</div>`;
  if(tab==='tools'){document.querySelectorAll('[data-calc]').forEach(calcRun);if($('#aref'))apaRef()}
+ view();
 }
+function view(){document.body.classList.toggle('incourse',!!cur);$('#course').hidden=!cur}
+function backbar(){return `<nav class="cbar" aria-label="ניווט בין קורסים"><a href="#" class="cback" data-home="1">${I('chev')}כל הקורסים</a><div class="cchips">${order.map(id=>{const k=byId(id);return `<a href="#${id}" class="cchip" style="${cv(k.k)}" ${id===cur?'aria-current="page"':''}>${I(k.k)}<span>${esc(k.short||k.name)}</span></a>`}).join('')}</div></nav>`}
+function goHome(push){if(push)history.pushState(null,'',location.pathname+location.search);if(!cur)return;cur=null;resetState();render();window.scrollTo({top:0})}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-home]');if(!a)return;e.preventDefault();goHome(true)});
 function resetState(){tab='over';fi=0;fFlip=false;qi=0;qset='all';fOrder=[];onlyNew=false;opened=null;flash='';if(timer){clearInterval(timer);timer=null}if(mk&&mk.st==='run')mk.st='setup';mk=null}
-function go(){if(!C.length){drawCards();drawPlan();drawWeak();$('#cv').innerHTML=`<div class="panel"><h2 style="font-size:1.6rem">${esc(SEM.name)}</h2><p>הקורסים של הסמסטר הזה עוד לא נוספו. כשיעלו סילבוסים וחומרים למודל, בקש ממני לעדכן את האתר ואבנה כאן את כל הקורסים – באותו מבנה.</p>${SEM.soon?`<p style="margin-bottom:4px"><b>קורסים שכבר מופיעים במודל לסמסטר הזה</b> <span class="mut">(רשימה חלקית)</span>:</p><ul>${SEM.soon.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}<div class="ctl" style="justify-content:flex-start"><button class="prim" data-sem-back="1">חזרה ל${esc(SEMS[0].name)}</button></div></div>`;return}
- const h=location.hash.slice(1);const s=store.get('cur','');cur=order.includes(h)?h:(order.includes(s)?s:order[0]);store.set('cur',cur);resetState();render()}
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!order.includes(h)){$('#course').focus();return}if(h===cur)return;go();$('#course').focus({preventScroll:true});$('#course').scrollIntoView({block:'start'})});
+function go(){if(!C.length){document.body.classList.remove('incourse');$('#course').hidden=false;drawCards();drawPlan();drawWeak();$('#cv').innerHTML=`<div class="panel"><h2 style="font-size:1.6rem">${esc(SEM.name)}</h2><p>הקורסים של הסמסטר הזה עוד לא נוספו. כשיעלו סילבוסים וחומרים למודל, בקש ממני לעדכן את האתר ואבנה כאן את כל הקורסים – באותו מבנה.</p>${SEM.soon?`<p style="margin-bottom:4px"><b>קורסים שכבר מופיעים במודל לסמסטר הזה</b> <span class="mut">(רשימה חלקית)</span>:</p><ul>${SEM.soon.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}<div class="ctl" style="justify-content:flex-start"><button class="prim" data-sem-back="1">חזרה ל${esc(SEMS[0].name)}</button></div></div>`;return}
+ const h=location.hash.slice(1);const s=store.get('cur','');cur=order.includes(h)?h:null;if(cur)store.set('cur',cur);resetState();render()}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h){goHome();return}if(!order.includes(h)){if(cur)$('#course').focus();return}if(h===cur)return;go();$('#course').focus({preventScroll:true});$('#course').scrollIntoView({block:'start'})});
 function tick(c){mk.left--;const el=$('#tl');if(el)el.textContent=fmtT(Math.max(0,mk.left));if(mk.left===299)render(true);if(mk.left<=0){mockFinish(c);render()}}
 $('#cv').addEventListener('click',e=>{
  const c=byId(cur);const b=e.target.closest('button');if(!b)return;
