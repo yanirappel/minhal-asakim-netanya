@@ -378,6 +378,26 @@ footer{padding:0 0 34px;font-size:0.824rem;color:var(--mut)}
 </style>
 <section class="plan" aria-label="מחשבון ציונים"><div class="w"><div class="panel" id="grades"></div></div></section>
 <section class="rules" aria-label="נוהלי בחינות"><div class="w"><div class="panel" id="rules"></div></div></section>
+<style>
+#av{position:fixed;inset-inline-end:14px;bottom:10px;z-index:40;width:96px;height:208px;pointer-events:none;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .6s cubic-bezier(.2,1.4,.4,1)}
+#av.in{opacity:1;transform:none}
+#av .fig{position:absolute;inset:0;pointer-events:auto;cursor:pointer;transform-origin:50% 100%;animation:avb 4.5s ease-in-out infinite}
+#av img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .18s;filter:drop-shadow(0 6px 10px rgba(20,21,35,.18))}
+#av img.w{opacity:0}#av.waving img.w{opacity:1}#av.waving img.i{opacity:0}
+#av.waving .fig{animation:avw .9s ease-in-out 2}
+#av::after{content:"";position:absolute;bottom:-2px;left:18%;right:18%;height:10px;border-radius:50%;background:radial-gradient(rgba(20,21,35,.22),transparent 70%);z-index:-1}
+#av .bub{position:absolute;bottom:calc(100% - 22px);inset-inline-end:62px;width:max-content;max-width:230px;background:var(--sur);color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 13px;font-size:.86rem;line-height:1.4;box-shadow:0 10px 30px rgba(20,21,35,.18);opacity:0;transform:translateY(6px) scale(.96);transform-origin:0 100%;transition:opacity .25s,transform .25s;pointer-events:none}
+#av.talk .bub{opacity:1;transform:none;pointer-events:auto}
+#av .bub b{color:var(--ac)}
+#av .x{position:absolute;top:18px;inset-inline-end:-4px;width:24px;height:24px;min-height:0;padding:0;border-radius:50%;font-size:.8rem;line-height:1;display:grid;place-items:center;background:var(--sur);color:var(--mut);border:1px solid var(--line);opacity:0;pointer-events:auto;transition:opacity .2s}
+#av:hover .x,#av .x:focus-visible{opacity:1}
+@keyframes avb{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2px) scaleY(1.008)}}
+@keyframes avw{0%,100%{transform:rotate(0)}30%{transform:rotate(-2.5deg)}70%{transform:rotate(2deg)}}
+@media(max-width:640px){#av{width:70px;height:152px;inset-inline-end:6px;bottom:6px}#av .bub{inset-inline-end:46px;max-width:200px;font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){#av .fig,#av.waving .fig{animation:none}#av{transition:opacity .3s}}
+@media print{#av{display:none!important}}
+</style>
+<div id="av" aria-live="polite" hidden><div class="bub" id="avb"></div><div class="fig" role="button" tabindex="0" aria-label="האווטאר שלי – לחץ לשלום"><img class="i" src="art/av_idle.webp" alt="" width="296" height="640" decoding="async"><img class="w" src="art/av_wave.webp" alt="" width="296" height="640" decoding="async"></div><button class="x" aria-label="הסתר את האווטאר">✕</button></div>
 <div id="printArea" aria-hidden="true"></div>
 <footer><div class="w">מקורות: פורטל הסטודנט ואתרי הקורסים במודל, נכון ל־12.12.2026. הסיכומים, הכרטיסיות ו„שאלות התרגול” נכתבו על בסיס החומרים; שאלות „בחינה לדוגמא” הן של המרצה. ההתקדמות נשמרת בדפדפן הזה בלבד.</div></footer>
 <script>
@@ -1064,6 +1084,28 @@ $('#daily').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  if(b.dataset.dc==='flip'){s.flip=dv;store.set('daily',s);drawDaily();$('#daily [data-dc="yes"]')?.focus();return}
  if(b.dataset.dc){const B=boxes(c);const ok=b.dataset.dc==='yes';B[i]=ok?2:1;store.set('box_'+c.k,B);s.r[dv]={ok};store.set('daily',s);dailyMark(s);drawDaily();$('#daily [data-dn="next"]')?.focus()}});
 drawAsg();setTimeout(drawDaily,0);
+
+/* ===== avatar ===== */
+const AV=(()=>{const el=$('#av');if(!el)return null;
+ el.hidden=false;let busy=false,tT=null,nT=null;
+ const lines=()=>{const L=[];const h=new Date().getHours();L.push(h<12?'בוקר טוב, יניר! ☀️':h<17?'צהריים טובים, יניר!':h<21?'ערב טוב, יניר!':'לילה טוב, יניר 🌙');
+  const nx=C.filter(c=>act(c)).sort((x,y)=>days(act(x).d)-days(act(y).d))[0];if(nx){const n=days(act(nx).d);L.push(`עוד <b>${n===0?'היום':dw(n)}</b> למבחן ב${esc(nx.name)}. אתה בכיוון!`)}
+  const D=store.get('asg_done',{});const op=ASG.filter(x=>x.d&&!(D[x.id]!=null?D[x.id]:x.sub)&&days(x.d)>=0).sort((x,y)=>x.d.localeCompare(y.d))[0];if(op){const n=days(op.d);L.push(`תזכורת: <b>${esc(op.t)}</b> – ${n===0?'היום':n===1?'מחר':'עוד '+dw(n)}.`)}
+  const s=store.get('daily',null);if(!s||s.d!==TODAY||Object.keys(s.r||{}).length<(s.it||[]).length)L.push('יש לך <b>חזרה יומית</b> של 5 דקות שמחכה 😉');else L.push('סיימת את החזרה היומית – כל הכבוד! 🔥');
+  return L};
+ function say(html,ms=5200){$('#avb').innerHTML=html;el.classList.add('talk');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('talk'),ms)}
+ const ACTS={
+  wave(msg){if(busy)return;busy=true;el.classList.add('waving');if(msg)say(msg);setTimeout(()=>{el.classList.remove('waving');busy=false},1900)}
+ };
+ function doAct(name,...a){(ACTS[name]||ACTS.wave)(...a)}
+ let li=1;function next(){const L=lines();doAct('wave',L[li++%L.length])}
+ function loop(){clearTimeout(nT);nT=setTimeout(()=>{if(document.visibilityState==='visible'&&!document.body.classList.contains('incourse'))doAct('wave');loop()},28000+Math.random()*22000)}
+ el.querySelector('.fig').addEventListener('click',next);
+ el.querySelector('.fig').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}});
+ el.querySelector('.x').addEventListener('click',()=>{el.classList.remove('in');setTimeout(()=>{el.hidden=true},500)});
+ const start=()=>{el.classList.add('in');setTimeout(()=>doAct('wave',lines()[0]),900);loop()};
+ const im=el.querySelectorAll('img');Promise.all([...im].map(i=>i.decode?i.decode().catch(()=>{}):0)).then(()=>setTimeout(start,700));
+ return {act:doAct,say,ACTS}})();
 /* ===== backup / transfer ===== */
 const enc64=s=>btoa(unescape(encodeURIComponent(s))),dec64=s=>decodeURIComponent(escape(atob(s)));
 function dump(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('nac_'))o[k]=localStorage.getItem(k)}}catch(e){}return o}

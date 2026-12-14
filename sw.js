@@ -1,8 +1,8 @@
 // Offline support.
 // Pages: network first (with a short timeout), cached copy when offline or slow.
 // Images, icons and fonts: served from cache at once and refreshed in the background.
-const CACHE='nac-v12';
-const ART=['hero','fin','hr','ops','dec','wri'].map(k=>'./art/'+k+'.webp');
+const CACHE='nac-v13';
+const ART=['hero','fin','hr','ops','dec','wri','av_idle','av_wave'].map(k=>'./art/'+k+'.webp');
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'].concat(ART);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
