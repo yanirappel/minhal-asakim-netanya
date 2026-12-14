@@ -74,6 +74,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 @media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
 .hero h1{font-size:clamp(32px,4.6vw,48px);color:#fff}
 .hero p{margin:0 0 18px;opacity:.9;max-width:56ch}
+@media(min-width:1200px){#hsub{width:calc(100% + 20px);max-width:none}#hsub .hs2{display:block}}
 .nx{background:#fff;color:#141523;border-radius:22px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .nx .big{font:700 clamp(56px,9vw,84px)/.9 Rubik,sans-serif;color:var(--hero);text-align:center}
 .nx .mut{color:#555869}.nx .big small{display:block;font:600 0.882rem Assistant,sans-serif;color:#555869;margin-top:6px}
@@ -785,7 +786,7 @@ setFs(store.get('fs',17));
 /* hero */
 const nx=C.filter(act).sort((a,b)=>pd(act(a).d)-pd(act(b).d))[0];
 const nn=nx?days(act(nx).d):0;
-$('#hsub').textContent=C.length?`${SEM.name} · ${C.length} קורסים: מועדי מבחנים, סיכומים, כרטיסיות ומבחני תרגול. נבנה מהחומרים במודל ובפורטל הסטודנט.`:`${SEM.name} · הקורסים יתווספו כשהסמסטר יתחיל וחומרים יעלו למודל.`;
+$('#hsub').innerHTML=C.length?`${esc(SEM.name)} · ${C.length} קורסים: מועדי מבחנים, סיכומים, כרטיסיות ומבחני&nbsp;תרגול. <span class="hs2">נבנה מהחומרים במודל ובפורטל הסטודנט.</span>`:`${SEM.name} · הקורסים יתווספו כשהסמסטר יתחיל וחומרים יעלו למודל.`;
 $('#semsw').innerHTML=`<span class="sl" aria-hidden="true">${I('cal')}סמסטר</span>`+SEMS.map(s=>{const m=s.name.match(/סמסטר (\S+) (\S+)/)||[];const on=s.id===SEM.id;return `<button role="radio" data-sem="${s.id}" aria-checked="${on}" aria-pressed="${on}" tabindex="${on?0:-1}" aria-label="${esc(s.name)}">${esc(m[1]||s.name)}<span class="yr">${esc(m[2]||'')}</span>${!s.courses.length&&s.soon?'<span class="soon">בקרוב</span>':''}</button>`}).join('');
 $('#semsw').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const bs=[...$('#semsw').querySelectorAll('button')];const i=bs.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=bs[(i+(e.key==='ArrowLeft'?1:-1)+bs.length)%bs.length];n.focus()});
 $('#semsw').addEventListener('click',e=>{const b=e.target.closest('[data-sem]');if(!b||b.dataset.sem===SEM.id)return;store.set('sem',b.dataset.sem);store.set('cur','');history.replaceState(null,'',location.pathname);location.reload()});
