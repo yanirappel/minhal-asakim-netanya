@@ -1,8 +1,22 @@
-// Offline support: network first, cached copy when offline.
-const CACHE='nac-v10';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+// Offline support.
+// Pages: network first (with a short timeout), cached copy when offline or slow.
+// Images, icons and fonts: served from cache at once and refreshed in the background.
+const CACHE='nac-v11';
+const ART=['hero','fin','hr','ops','dec','wri'].map(k=>'./art/'+k+'.webp');
+const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'].concat(ART);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+const okToCache=(r,res)=>res&&res.ok&&(new URL(r.url).origin===location.origin||/fonts\.(googleapis|gstatic)\.com/.test(r.url));
+const put=(r,res)=>{if(okToCache(r,res)){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp))}return res};
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
- e.respondWith(fetch(r).then(res=>{if(res.ok&&(new URL(r.url).origin===location.origin||/fonts\.(googleapis|gstatic)\.com/.test(r.url))){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp))}return res})
- .catch(()=>caches.match(r).then(m=>m||(r.mode==='navigate'?caches.match('./index.html'):undefined))))});
+ if(r.mode==='navigate'){
+  e.respondWith(new Promise(resolve=>{let done=false;
+   const fallback=()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('./index.html'));
+   const t=setTimeout(()=>fallback().then(m=>{if(m&&!done){done=true;resolve(m)}}),3500);
+   fetch(r).then(res=>{clearTimeout(t);put(r,res);if(!done){done=true;resolve(res)}})
+    .catch(()=>{clearTimeout(t);fallback().then(m=>{if(!done){done=true;resolve(m||Response.error())}})});
+  }));return}
+ const sameOrFont=new URL(r.url).origin===location.origin||/fonts\.(googleapis|gstatic)\.com/.test(r.url);
+ if(!sameOrFont)return;
+ e.respondWith(caches.match(r).then(m=>{const net=fetch(r).then(res=>put(r,res)).catch(()=>m);return m||net}));
+});
