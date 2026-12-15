@@ -383,7 +383,7 @@ footer{padding:0 0 34px;font-size:0.824rem;color:var(--mut)}
 #av.in{opacity:1;transform:none}
 #av .fig{position:absolute;inset:0;pointer-events:auto;cursor:pointer}
 #av img,#av video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 10px rgba(20,21,35,.18))}
-#av video,#av img.an{opacity:0}#av.playing video.on,#av.playing img.an{opacity:1}#av.playing img.i{opacity:0}
+#av .ly{opacity:0;transition:opacity .16s linear}#av .ly.on{opacity:1;z-index:1}#av.playing img.i{opacity:0;transition:opacity .16s .1s}
 #av::after{content:"";position:absolute;bottom:-2px;left:22%;right:22%;height:10px;border-radius:50%;background:radial-gradient(rgba(20,21,35,.22),transparent 70%);z-index:-1}
 #av .bub{position:absolute;bottom:calc(100% - 2px);inset-inline-end:58px;width:max-content;max-width:230px;background:var(--sur);color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 13px;font-size:.86rem;line-height:1.4;box-shadow:0 10px 30px rgba(20,21,35,.18);opacity:0;transform:translateY(6px) scale(.96);transform-origin:0 100%;transition:opacity .25s,transform .25s;pointer-events:none}
 #av.talk .bub{opacity:1;transform:none;pointer-events:auto}
@@ -1098,7 +1098,7 @@ drawAsg();setTimeout(drawDaily,0);
 
 /* ===== avatar ===== */
 const AV=(()=>{const el=$('#av');if(!el)return null;
-  el.hidden=false;let busy=false,tT=null,nT=null,qz=null,run=0,away=0;
+  el.hidden=false;let tT=null,nT=null,qz=null,run=0,away=0;
   const PR=['יפה מאוד! 👍','בול! 🎯','אלוף! 💪','נכון! ככה זה נראה','תותח 🔥','כל הכבוד!'];
   const EN=['לא נורא – תקרא את ההסבר ותזכור לפעם הבאה 🙂','טעות זה חלק מהלמידה. ממשיכים!','קרוב! שווה להציץ בהסבר.'];
   const pick=a=>a[Math.random()*a.length|0];
@@ -1113,24 +1113,43 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
   const bub=$('#avb');
   function say(html,ms=5200,isQ){if(!isQ){qz=null;el.classList.remove('quiz')}bub.innerHTML=html;el.classList.add('talk');clearTimeout(tT);if(ms)tT=setTimeout(()=>{el.classList.remove('talk');qz=null;el.classList.remove('quiz')},ms)}
   const fig=el.querySelector('.fig');const SAF=/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* clips: real animation from Gemini video; webm with alpha (Chrome/Android/Firefox) or animated webp (Safari) */
-  const CLIPS={wave:{webm:'art/av_wave.webm',webp:'art/av_wave_anim.webp',ms:6600},thumbs:{webm:'art/av_thumbs.webm',webp:'art/av_thumbs_anim.webp',ms:7100}};const blobs={};
-  function play(name,done){const c=CLIPS[name];if(!c||RM){done();return}
-   if(!SAF){let v=fig.querySelector('video[data-c="'+name+'"]');if(!v){v=document.createElement('video');v.dataset.c=name;v.muted=true;v.playsInline=true;v.preload='auto';v.src=c.webm;v.setAttribute('aria-hidden','true');fig.appendChild(v)}
-    fig.querySelectorAll('video').forEach(x=>x.classList.toggle('on',x===v));
-    v.currentTime=0;const end=()=>{el.classList.remove('playing');done()};v.onended=end;v.onerror=end;
-    const go=()=>{el.classList.add('playing');v.play().catch(end)};v.readyState>=3?go():v.addEventListener('canplaythrough',go,{once:true});return}
-   const run=u=>{let im=fig.querySelector('img.an');if(!im){im=document.createElement('img');im.className='an';im.alt='';fig.appendChild(im)}im.onload=()=>{el.classList.add('playing');clearTimeout(im._t);im._t=setTimeout(()=>{el.classList.remove('playing');done()},c.ms)};im.src=URL.createObjectURL(blobs[name])};
-   blobs[name]?run():fetch(c.webp).then(r=>r.blob()).then(b=>{blobs[name]=b;run()}).catch(done)}
-  let cur='';function clip(name,force){if(el.hidden)return;if(busy){if(!force||cur===name)return;fig.querySelectorAll('video').forEach(v=>{v.onended=null;v.pause()});el.classList.remove('playing')}busy=true;cur=name;const me={};clip.t=me;play(name,()=>{if(clip.t===me){busy=false;cur=''}})}
+  /* clips: real animation from Gemini video; webm with alpha (Chrome/Android/Firefox) or animated webp (Safari).
+     A breathing idle loop runs underneath; every clip starts and ends on the same frame, so the switches are seamless. */
+  const CLIPS={idle:{ms:3333},wave:{ms:6542},thumbs:{ms:7167},wink:{ms:1458}};const blobs={};const V={};
+  const src=(n,ext)=>'art/av_'+n+(ext==='webm'?'.webm':'_anim.webp');
+  function layer(n){if(V[n])return V[n];let x;if(!SAF){x=document.createElement('video');x.muted=true;x.playsInline=true;x.preload='auto';x.src=src(n,'webm');x.disablePictureInPicture=true}else{x=document.createElement('img');x.alt=''}
+   x.className='ly';x.dataset.c=n;x.setAttribute('aria-hidden','true');fig.appendChild(x);return V[n]=x}
+  let ac='idle',busy=false,queued=null,gT=null,ready=false;
+  function show(x){fig.querySelectorAll('.ly').forEach(y=>{if(y!==x)y.classList.remove('on')});x.classList.add('on');el.classList.add('playing')}
+  function idleGo(){if(RM)return;const v=layer('idle');
+   if(!SAF){v.onended=()=>{if(queued){const q=queued;queued=null;begin(q.n,q.cb)}else if(ac==='idle'&&live()){v.currentTime=0;v.play().catch(()=>{})}};
+    v.play().then(()=>{ready=true;if(ac==='idle')show(v);if(!live())v.pause()}).catch(()=>{})}
+   else{const run=()=>{v.src=URL.createObjectURL(blobs.idle);v.onload=()=>{ready=true;ac==='idle'&&show(v)}};blobs.idle?run():fetch(src('idle')).then(r=>r.blob()).then(b=>{blobs.idle=b;run()}).catch(()=>{})}}
+  const live=()=>document.visibilityState==='visible'&&!el.hidden;
+  function back(){ac='idle';busy=false;const v=V.idle;if(!v||!ready){el.classList.remove('playing');fig.querySelectorAll('.ly').forEach(y=>y.classList.remove('on'));return}
+   show(v);if(!SAF){v.currentTime=0;v.play().catch(()=>{})}}
+  function begin(n,cb){queued=null;const x=layer(n);ac=n;busy=true;clearTimeout(gT);
+   const fin=()=>{if(ac!==n)return;back();cb&&cb()};
+   if(!SAF){fig.querySelectorAll('video.ly').forEach(y=>{if(y!==x)y.pause()});x.onended=fin;x.onerror=fin;x.currentTime=0;
+    x.play().then(()=>{if(ac!==n)return;show(x);if(V.idle)V.idle.currentTime=0}).catch(fin);gT=setTimeout(fin,CLIPS[n].ms+4000);return}
+   const run=()=>{x.onload=()=>{show(x);gT=setTimeout(fin,CLIPS[n].ms)};x.src=URL.createObjectURL(blobs[n])};
+   blobs[n]?run():fetch(src(n)).then(r=>r.blob()).then(b=>{blobs[n]=b;run()}).catch(fin)}
+  /* urgent=true: react now (cross-fade from the breathing loop); otherwise wait for the loop to come round to the rest pose */
+  function clip(n,urgent,cb){if(RM||el.hidden||!CLIPS[n]){cb&&cb();return}
+   if(busy){if(!urgent||ac===n)return;begin(n,cb);return}
+   if(!urgent&&!SAF&&ready&&V.idle&&!V.idle.paused){queued={n,cb};busy=true;return}
+   begin(n,cb)}
   function confetti(n=26){if(RM||el.hidden)return;const box=document.createElement('div');box.className='avcf';const col=['#4f6bed','#f2b134','#ef5d8f','#2bb673','#8a5cf6','#ff8a3d'];
    for(let i=0;i<n;i++){const p=document.createElement('i');const a=-Math.PI/2+(Math.random()-.5)*2.2,d=70+Math.random()*90;p.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--r:${Math.random()*720-360}deg;background:${col[i%col.length]};animation-delay:${Math.random()*.12}s`;box.appendChild(p)}
    el.appendChild(box);setTimeout(()=>box.remove(),1800)}
+  document.addEventListener('visibilitychange',()=>{if(!V.idle||SAF)return;if(document.visibilityState==='hidden')V.idle.pause();else if(ac==='idle'&&!el.hidden)V.idle.play().catch(()=>{})});
   const ACTS={
-   wave(msg){if(msg)say(msg,6500);clip('wave')},
-   thumbs(msg){if(msg)say(msg,4200);clip('thumbs',1)},
-   cheer(msg){if(msg)say(msg,6000);confetti();clip('thumbs',1)}
+   wave(msg,u){if(msg)say(msg,dur(msg,6500));clip('wave',u)},
+   thumbs(msg){if(msg)say(msg,dur(msg,4200));clip('thumbs',1)},
+   wink(msg){if(msg)say(msg,dur(msg,4000));clip('wink',0)},
+   cheer(msg){if(msg)say(msg,dur(msg,6000));confetti();clip('thumbs',1)}
   };
+  const dur=(h,m)=>Math.max(m,Math.min(11000,2600+h.replace(/<[^>]+>/g,'').length*55));
   function doAct(name,...a){(ACTS[name]||ACTS.wave)(...a)}
   /* reactions to what you do on the site */
   function react(ok){if(el.hidden)return;if(ok){run++;if(run%5===0)doAct('cheer',`<b>${run} תשובות נכונות ברצף!</b> 🔥🔥`);else if(run%3===0)doAct('cheer',`${run} ברצף! ${pick(PR)}`);else doAct('thumbs',pick(PR))}else{run=0;say(pick(EN),4200)}}
@@ -1147,14 +1166,31 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
     const fb=document.createElement('div');fb.className='avfb';fb.innerHTML=`<b>${ok?'נכון!':'לא נכון.'}</b> ${esc(qz.q.e||'')} <button class="avq" data-avq="1">עוד אחת ↻</button>`;bub.appendChild(fb);
     clearTimeout(tT);tT=setTimeout(()=>{el.classList.remove('talk','quiz');qz=null},14000);
     if(ok){run++;clip('thumbs',1);if(run%3===0)confetti()}else run=0}});
-  let li=1;function next(){if(qz)return;const L=lines();doAct('wave',L[li++%L.length])}
-  function loop(){clearTimeout(nT);nT=setTimeout(()=>{if(document.visibilityState==='visible'&&!document.body.classList.contains('incourse')&&!qz)doAct(Math.random()<.25?'thumbs':'wave');loop()},30000+Math.random()*25000)}
+  let li=1;function next(){if(qz)return;const L=lines();doAct('wave',L[li++%L.length],1)}
+  /* he lives on his own: every so often he does something – talks, shares a fact or tip, winks, waves */
+  const TIPS=['טיפ: 25 דקות ריכוז ואז 5 דקות הפסקה (פומודורו) עובד מעולה ⏱️','טיפ: לנסות לענות <b>לפני</b> שמסתכלים בתשובה – ככה זוכרים הרבה יותר','טיפ: להסביר נושא בקול למישהו אחר זו הדרך הכי טובה לבדוק שהבנת','טיפ: עדיף 15 דקות חזרה כל יום מאשר 3 שעות לילה לפני המבחן','טיפ: שינה טובה לפני מבחן שווה יותר משעה נוספת של לימוד 😴','טיפ: בשאלות חישוב – קודם לכתוב את הנוסחה, אחר כך להציב','טיפ: לסמן את השאלות שטעית בהן ולחזור אליהן אחרי יומיים','רגע לשתות מים? 💧 המוח עובד יותר טוב ככה','טיפ: הטלפון בחדר אחר = פי שניים ריכוז 📵','טיפ: לפני מבחן – לעבור על המבחנים לדוגמה בתנאי זמן אמיתיים'];
+  const HYPE=['אתה עושה עבודה טובה, יניר 💪','צעד קטן כל יום – ובסוף הסמסטר זה מצטבר 🚀','אני פה אם צריך אותי 😉','אל תשכח לנוח קצת גם 🙂'];
+  let lastK='',last=Date.now(),quiet=0;
+  function fact(){const c0=cur&&byId(cur);const cs=c0?[c0]:C;const c=pick(cs);if(!c||!c.cards||!c.cards.length)return null;const ks=c.cards.filter(k=>k[1]&&k[1].length<150&&k[0].length<60);if(!ks.length)return null;const k=pick(ks);return `💡 <b>ידעת?</b> ${c0?'':`<span class="avqs" style="display:inline">${esc(c.name)} · </span>`}<b>${esc(k[0])}</b> – ${esc(k[1])}`}
+  function courseLine(){const c=cur&&byId(cur);if(!c)return null;const a=act(c);if(a){const n=days(a.d);if(n>=0)return n===0?`היום המבחן ב${esc(c.name)}! בהצלחה 🍀`:`עוד <b>${dw(n)}</b> למבחן ב${esc(c.name)}. ${n<=10?'כל כרטיסייה עכשיו שווה זהב ✨':'בקצב הזה אתה מגיע מוכן 💪'}`}return `${esc(c.name)} – בוא נעבור על כמה כרטיסיות? 📇`}
+  function auto(){if(!live()||qz||busy||el.classList.contains('talk'))return;
+   const inC=document.body.classList.contains('incourse');
+   const opts=[['talk',inC?1:3],['fact',3],['tip',2],['wink',2],['quiz',1.2],['hype',1],['idle',1.2]];
+   let r=Math.random()*opts.reduce((a,o)=>a+o[1],0),k='idle';for(const o of opts){if((r-=o[1])<0){k=o[0];break}}
+   if(k===lastK&&k!=='idle')k='wink';lastK=k;
+   if(k==='talk'){const L=inC&&courseLine()?[courseLine()]:lines().slice(1,-1);const m=pick(L.length?L:lines());doAct(Math.random()<.5?'wave':'wink',m)}
+   else if(k==='fact'){const f=fact();f?doAct('wink',f):doAct('wink')}
+   else if(k==='tip')doAct(Math.random()<.5?'thumbs':'wink',pick(TIPS));
+   else if(k==='hype')doAct('thumbs',pick(HYPE));
+   else if(k==='wink')doAct('wink');
+   else if(k==='quiz')say('משעמם? בוא נבדוק אותך – <button class="avq" data-avq="1">שאלה מהירה 🎲</button>',9000)}
+  function loop(){clearTimeout(nT);nT=setTimeout(()=>{auto();loop()},14000+Math.random()*12000)}
   fig.addEventListener('click',next);
   fig.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}});
   el.querySelector('.x').addEventListener('click',()=>{el.classList.remove('in');setTimeout(()=>{el.hidden=true},500)});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')away=Date.now();else if(away&&Date.now()-away>5*60e3&&!el.hidden&&!qz){away=0;setTimeout(()=>doAct('wave','ברוך שובך, יניר! 👋 ממשיכים מאיפה שעצרנו?'),600)}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qz){el.classList.remove('talk','quiz');qz=null}});
-  const start=()=>{el.classList.add('in');setTimeout(()=>doAct('wave',lines()[0]),900);loop()};
+  const start=()=>{el.classList.add('in');idleGo();setTimeout(()=>doAct('wave',lines()[0],1),900);loop();setTimeout(()=>['wave','thumbs','wink'].forEach(layer),4000)};
   const im=el.querySelector('img.i');(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>setTimeout(start,700));
   return {act:doAct,say,react,done,quiz,ACTS}})();
 /* ===== backup / transfer ===== */
