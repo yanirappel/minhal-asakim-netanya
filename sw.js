@@ -1,14 +1,14 @@
 // Offline support.
 // Pages: network first (with a short timeout), cached copy when offline or slow.
 // Images, icons and fonts: served from cache at once and refreshed in the background.
-const CACHE='nac-v13';
-const ART=['hero','fin','hr','ops','dec','wri','av_idle','av_wave'].map(k=>'./art/'+k+'.webp');
+const CACHE='nac-v14';
+const ART=['hero','fin','hr','ops','dec','wri','av_idle'].map(k=>'./art/'+k+'.webp');
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'].concat(ART);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const okToCache=(r,res)=>res&&res.ok&&(new URL(r.url).origin===location.origin||/fonts\.(googleapis|gstatic)\.com/.test(r.url));
 const put=(r,res)=>{if(okToCache(r,res)){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp))}return res};
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||r.headers.has('range')||r.destination==='video')return;
  if(r.mode==='navigate'){
   e.respondWith(new Promise(resolve=>{let done=false;
    const fallback=()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('./index.html'));
