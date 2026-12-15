@@ -96,7 +96,7 @@ body:not(.incourse) .homeb{background:#fff;color:var(--hero)}body:not(.incourse)
 <div class="hgrid">
 <div><h1>מאגר ידע מנהל עסקים</h1><p id="hsub"></p><div class="idk"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/></svg>לכל מבחן מגיעים עם תעודה מזהה – בלעדיה אי אפשר להיבחן.</div>
 <div class="nx" id="next" aria-live="polite" style="margin-top:16px"></div></div>
-<div class="hart"><img id="hart" alt="" width="1120" height="394"></div>
+<div class="hart"><img id="hart" alt="" width="1120" height="394"><div id="av" hidden><div class="bub" id="avb" role="status" aria-live="polite"></div><i class="tail"></i><div class="fig" aria-hidden="true"><img class="i" src="art/av_idle.webp" alt="" width="180" height="360" decoding="async"></div></div></div>
 </div></div></header>
 
 <style>
@@ -379,17 +379,17 @@ footer{padding:0 0 34px;font-size:0.824rem;color:var(--mut)}
 <section class="plan" aria-label="מחשבון ציונים"><div class="w"><div class="panel" id="grades"></div></div></section>
 <section class="rules" aria-label="נוהלי בחינות"><div class="w"><div class="panel" id="rules"></div></div></section>
 <style>
-#av{position:fixed;inset-inline-end:10px;bottom:8px;z-index:40;width:120px;height:240px;pointer-events:none;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .6s cubic-bezier(.2,1.4,.4,1)}
+#av{position:absolute;left:-6px;bottom:-34px;z-index:3;width:120px;height:240px;pointer-events:none;user-select:none;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .7s cubic-bezier(.2,1.3,.4,1)}.hart{position:relative}
 #av.in{opacity:1;transform:none}
-#av .fig{position:absolute;inset:0;pointer-events:auto;cursor:pointer}
+#av .fig{position:absolute;inset:0;pointer-events:none}
 #av img,#av video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 10px rgba(20,21,35,.18))}
 #av .ly{opacity:0;transition:opacity .16s linear}#av .ly.on{opacity:1;z-index:1}#av.playing img.i{opacity:0;transition:opacity .16s .1s}
-#av::after{content:"";position:absolute;bottom:-2px;left:22%;right:22%;height:10px;border-radius:50%;background:radial-gradient(rgba(20,21,35,.22),transparent 70%);z-index:-1}
-#av .bub{position:absolute;left:80%;bottom:calc(100% - 58px);direction:rtl;text-align:start;width:max-content;max-width:min(250px,calc(100vw - 120px));max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px);overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere;background:var(--sur);color:var(--ink);border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:6px;padding:10px 14px;font-size:.88rem;line-height:1.5;box-shadow:0 12px 32px rgba(20,21,35,.2);opacity:0;transform:translateX(-6px) scale(.92);transform-origin:0 100%;transition:opacity .22s,transform .28s cubic-bezier(.2,1.3,.4,1);pointer-events:none;scrollbar-width:thin}
-#av .tail{position:absolute;left:calc(80% - 10px);bottom:182px;width:12px;height:13px;background:var(--sur);clip-path:polygon(100% 0,100% 100%,0 100%);filter:drop-shadow(-1px 1px 0 var(--line));opacity:0;transition:opacity .2s;z-index:3;pointer-events:none}
-#av.talk .tail{opacity:1}
-#av.talk .bub{opacity:1;transform:none;pointer-events:auto}
-#av .bub{z-index:2}#av .bub b{color:var(--ac)}
+#av::after{content:"";position:absolute;bottom:-1px;left:24%;right:24%;height:9px;border-radius:50%;background:radial-gradient(rgba(10,14,60,.3),transparent 70%);z-index:-1}
+#av .bub{position:absolute;left:18%;bottom:calc(100% + 10px);direction:rtl;text-align:start;width:max-content;max-width:min(260px,calc(100vw - 40px));overflow-wrap:anywhere;background:#fff;color:#1b1e3a;border-radius:16px;padding:9px 14px;font-size:.88rem;line-height:1.5;box-shadow:0 10px 28px rgba(10,14,60,.3);opacity:0;transform:translateY(8px) scale(.9);transform-origin:20% 100%;transition:opacity .25s,transform .3s cubic-bezier(.2,1.3,.4,1);pointer-events:none}
+#av .tail{position:absolute;left:calc(52% - 8px);bottom:calc(100% + 1px);width:16px;height:10px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .3s;z-index:3;pointer-events:none}
+#av.talk .tail{opacity:1;transform:none}
+#av.talk .bub{opacity:1;transform:none}
+#av .bub{z-index:2}#av .bub b{color:#1c28bd}
 #av .avq{display:inline;min-height:0;padding:2px 9px;margin:2px 0;border-radius:99px;font:inherit;font-weight:700;font-size:.82rem;background:var(--ac);color:#fff;border:0;cursor:pointer}
 #av.quiz .bub{max-width:min(320px,calc(100vw - 112px))}
 #av .avqs{font-size:.72rem;color:var(--mut);font-weight:700;margin-bottom:3px}
@@ -403,13 +403,10 @@ footer{padding:0 0 34px;font-size:0.824rem;color:var(--mut)}
 .avcf{position:absolute;left:50%;top:38%;width:0;height:0;pointer-events:none;z-index:2}
 .avcf i{position:absolute;width:7px;height:11px;border-radius:2px;opacity:0;animation:avcf 1.5s cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes avcf{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 120px)) rotate(var(--r))}}
-#av .x{position:absolute;top:28px;inset-inline-end:-2px;width:24px;height:24px;min-height:0;padding:0;border-radius:50%;font-size:.8rem;line-height:1;display:grid;place-items:center;background:var(--sur);color:var(--mut);border:1px solid var(--line);opacity:0;pointer-events:auto;transition:opacity .2s}
-#av:hover .x,#av .x:focus-visible{opacity:1}
-@media(max-width:640px){#av{width:84px;height:168px;inset-inline-end:4px;bottom:4px}#av .bub{left:92%;bottom:calc(100% - 42px);max-width:calc(100vw - 84px);max-height:calc(100dvh - 160px);font-size:.84rem;padding:9px 12px}#av .tail{bottom:126px;left:calc(92% - 10px)}#av.quiz .bub{max-width:calc(100vw - 80px)}}
+@media(max-width:860px){#av{width:76px;height:152px;left:10px;bottom:0}#av .bub{left:6%;font-size:.82rem;padding:8px 12px;max-width:min(240px,calc(100vw - 40px))}}
 @media(prefers-reduced-motion:reduce){#av{transition:opacity .3s}}
 @media print{#av{display:none!important}}
 </style>
-<div id="av" aria-live="polite" hidden><div class="bub" id="avb" role="status" aria-live="polite"></div><i class="tail"></i><div class="fig" role="button" tabindex="0" aria-label="האווטאר שלי – לחץ לשלום"><img class="i" src="art/av_idle.webp" alt="" width="180" height="360" decoding="async"></div><button class="x" aria-label="הסתר את האווטאר">✕</button></div>
 <div id="printArea" aria-hidden="true"></div>
 <footer><div class="w">מקורות: פורטל הסטודנט ואתרי הקורסים במודל, נכון ל־12.12.2026. הסיכומים, הכרטיסיות ו„שאלות התרגול” נכתבו על בסיס החומרים; שאלות „בחינה לדוגמא” הן של המרצה. ההתקדמות נשמרת בדפדפן הזה בלבד.</div></footer>
 <script>
@@ -1110,12 +1107,11 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
    const nx=C.filter(c=>act(c)&&days(act(c).d)>0).sort((x,y)=>days(act(x).d)-days(act(y).d))[0];if(nx){const n=days(act(nx).d);L.push(`עוד <b>${dw(n)}</b> למבחן ב${esc(nx.name)}. ${n<=7?'זה הזמן לחזור על המבחנים לדוגמה 💪':'אתה בכיוון!'}`)}
    const D=store.get('asg_done',{});const op=ASG.filter(x=>x.d&&!(D[x.id]!=null?D[x.id]:x.sub)&&days(x.d)>=0).sort((x,y)=>x.d.localeCompare(y.d))[0];if(op){const n=days(op.d);L.push(`תזכורת: <b>${esc(op.t)}</b> – ${n===0?'היום':n===1?'מחר':'עוד '+dw(n)}.`)}
    const s=store.get('daily',null);if(!s||s.d!==TODAY||Object.keys(s.r||{}).length<(s.it||[]).length)L.push('יש לך <b>חזרה יומית</b> של 5 דקות שמחכה 😉');else{const st=store.get('dstreak',{n:0});L.push(`סיימת את החזרה היומית – ${st.n>1?`<b>${st.n} ימים ברצף</b>! 🔥`:'כל הכבוד! 🔥'}`)}
-   L.push('רוצה <button class="avq" data-avq="1">שאלה מהירה 🎲</button> מאחד הקורסים?');
    return L};
   const bub=$('#avb');
   const hide=()=>{el.classList.remove('talk','quiz');qz=null};let hov=false,left=0;
   function say(html,ms=5200,isQ){if(!isQ){qz=null;el.classList.remove('quiz')}bub.innerHTML=html;bub.scrollTop=0;el.classList.add('talk');clearTimeout(tT);if(ms){left=Math.max(ms,read(html));if(!hov)tT=setTimeout(hide,left)}}
-  const read=h=>Math.min(12000,2600+h.replace(/<[^>]+>/g,'').length*58);
+  const read=h=>Math.min(8500,2400+h.replace(/<[^>]+>/g,'').length*50);
   bub.addEventListener('pointerenter',()=>{hov=true;clearTimeout(tT)});
   bub.addEventListener('pointerleave',()=>{hov=false;if(!qz&&el.classList.contains('talk')){clearTimeout(tT);tT=setTimeout(hide,2600)}});
   bub.addEventListener('focusin',()=>{hov=true;clearTimeout(tT)});
@@ -1132,7 +1128,8 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
    if(!SAF){v.onended=()=>{if(queued){const q=queued;queued=null;begin(q.n,q.cb)}else if(ac==='idle'&&live()){v.currentTime=0;v.play().catch(()=>{})}};
     v.play().then(()=>{ready=true;if(ac==='idle')show(v);if(!live())v.pause()}).catch(()=>{})}
    else{const run=()=>{v.src=URL.createObjectURL(blobs.idle);v.onload=()=>{ready=true;ac==='idle'&&show(v)}};blobs.idle?run():fetch(src('idle')).then(r=>r.blob()).then(b=>{blobs.idle=b;run()}).catch(()=>{})}}
-  const live=()=>document.visibilityState==='visible'&&!el.hidden;
+  let vis=true;const live=()=>document.visibilityState==='visible'&&!el.hidden&&vis&&el.offsetParent!==null;
+  if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting;const v=V.idle;if(!v||SAF)return;if(!vis)v.pause();else if(ac==='idle'&&document.visibilityState==='visible')v.play().catch(()=>{})}).observe(el);
   function back(){ac='idle';busy=false;const v=V.idle;if(!v||!ready){el.classList.remove('playing');fig.querySelectorAll('.ly').forEach(y=>y.classList.remove('on'));return}
    show(v);if(!SAF){v.currentTime=0;v.play().catch(()=>{})}}
   function begin(n,cb){queued=null;const x=layer(n);ac=n;busy=true;clearTimeout(gT);
@@ -1159,8 +1156,8 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
   const dur=(h,m)=>m;
   function doAct(name,...a){(ACTS[name]||ACTS.wave)(...a)}
   /* reactions to what you do on the site */
-  function react(ok){if(el.hidden)return;if(ok){run++;if(run%5===0)doAct('cheer',`<b>${run} תשובות נכונות ברצף!</b> 🔥🔥`);else if(run%3===0)doAct('cheer',`${run} ברצף! ${pick(PR)}`);else doAct('thumbs',pick(PR))}else{run=0;say(pick(EN),4200)}}
-  function done(kind,extra){if(el.hidden)return;
+  function react(ok){if(!live())return;if(ok){run++;if(run%5===0)doAct('cheer',`<b>${run} תשובות נכונות ברצף!</b> 🔥🔥`);else if(run%3===0)doAct('cheer',`${run} ברצף! ${pick(PR)}`);else doAct('thumbs',pick(PR))}else{run=0;say(pick(EN),4200)}}
+  function done(kind,extra){if(!live())return;
    if(kind==='daily'){const st=store.get('dstreak',{n:1});doAct('cheer',`סיימת את החזרה היומית! ${st.n>1?`<b>${st.n} ימים ברצף</b> 🔥`:'🔥'}`)}
    else if(kind==='asg')doAct('cheer',`הוגש! ✔ ${extra?'<b>'+esc(extra)+'</b> ':''}מאחוריך.`);
    else if(kind==='plan')doAct('thumbs','עוד משימה מהתוכנית – בוצע ✔')}
@@ -1176,25 +1173,22 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
   let li=1;function next(){if(qz)return;const L=lines();doAct('wave',L[li++%L.length],1)}
   /* he lives on his own: every so often he does something – talks, shares a fact or tip, winks, waves */
   const TIPS=['טיפ: 25 דקות ריכוז ואז 5 דקות הפסקה (פומודורו) עובד מעולה ⏱️','טיפ: לנסות לענות <b>לפני</b> שמסתכלים בתשובה – ככה זוכרים הרבה יותר','טיפ: להסביר נושא בקול למישהו אחר זו הדרך הכי טובה לבדוק שהבנת','טיפ: עדיף 15 דקות חזרה כל יום מאשר 3 שעות לילה לפני המבחן','טיפ: שינה טובה לפני מבחן שווה יותר משעה נוספת של לימוד 😴','טיפ: בשאלות חישוב – קודם לכתוב את הנוסחה, אחר כך להציב','טיפ: לסמן את השאלות שטעית בהן ולחזור אליהן אחרי יומיים','רגע לשתות מים? 💧 המוח עובד יותר טוב ככה','טיפ: הטלפון בחדר אחר = פי שניים ריכוז 📵','טיפ: לפני מבחן – לעבור על המבחנים לדוגמה בתנאי זמן אמיתיים'];
-  const HYPE=['אתה עושה עבודה טובה, יניר 💪','צעד קטן כל יום – ובסוף הסמסטר זה מצטבר 🚀','אני פה אם צריך אותי 😉','אל תשכח לנוח קצת גם 🙂'];
+  const HYPE=['אתה עושה עבודה טובה, יניר 💪','צעד קטן כל יום – ובסוף הסמסטר זה מצטבר 🚀','אני פה איתך 😉','אל תשכח לנוח קצת גם 🙂'];
   let lastK='',last=Date.now(),quiet=0;
   function fact(){const c0=cur&&byId(cur);const cs=c0?[c0]:C;const c=pick(cs);if(!c||!c.cards||!c.cards.length)return null;const ks=c.cards.filter(k=>k[1]&&k[1].length<150&&k[0].length<60);if(!ks.length)return null;const k=pick(ks);return `💡 <b>ידעת?</b> ${c0?'':`<span class="avqs" style="display:inline">${esc(c.name)} · </span>`}<b>${esc(k[0])}</b> – ${esc(k[1])}`}
   function courseLine(){const c=cur&&byId(cur);if(!c)return null;const a=act(c);if(a){const n=days(a.d);if(n>=0)return n===0?`היום המבחן ב${esc(c.name)}! בהצלחה 🍀`:`עוד <b>${dw(n)}</b> למבחן ב${esc(c.name)}. ${n<=10?'כל כרטיסייה עכשיו שווה זהב ✨':'בקצב הזה אתה מגיע מוכן 💪'}`}return `${esc(c.name)} – בוא נעבור על כמה כרטיסיות? 📇`}
   function auto(){if(!live()||qz||busy||el.classList.contains('talk'))return;
    const inC=document.body.classList.contains('incourse');
-   const opts=[['talk',inC?2:3],['fact',3],['tip',2],['hype',1.5],['wink',1.2],['quiz',.8]];
+   const opts=[['talk',3],['fact',3],['tip',2],['hype',1.5],['wink',1.2],['still',1]];
    let r=Math.random()*opts.reduce((a,o)=>a+o[1],0),k='idle';for(const o of opts){if((r-=o[1])<0){k=o[0];break}}
    if(k===lastK)k=k==='fact'?'tip':'fact';lastK=k;
-   if(k==='talk'){const L=inC&&courseLine()?[courseLine()]:lines().slice(1,-1);const m=pick(L.length?L:lines());doAct(Math.random()<.5?'wave':'wink',m)}
+   if(k==='talk'){const L=inC&&courseLine()?[courseLine()]:lines().slice(1);const m=pick(L.length?L:lines());doAct(Math.random()<.5?'wave':'wink',m)}
    else if(k==='fact'){const f=fact();doAct(pick(['wink','wave']),f||pick(TIPS))}
    else if(k==='tip')doAct(Math.random()<.5?'thumbs':'wink',pick(TIPS));
    else if(k==='hype')doAct('thumbs',pick(HYPE));
    else if(k==='wink')doAct('wink',pick(['😉','רק בודק שאתה ער 😉','אני פה 😄']));
-   else if(k==='quiz')doAct('wink','משעמם? בוא נבדוק אותך – <button class="avq" data-avq="1">שאלה מהירה 🎲</button>')}
-  function loop(){clearTimeout(nT);nT=setTimeout(()=>{auto();loop()},el.classList.contains('talk')?1500:3500+Math.random()*3500)}
-  fig.addEventListener('click',next);
-  fig.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}});
-  el.querySelector('.x').addEventListener('click',()=>{el.classList.remove('in');setTimeout(()=>{el.hidden=true},500)});
+   else if(k==='still')clip(pick(['wink','wave']),0)}
+  function loop(){clearTimeout(nT);nT=setTimeout(()=>{auto();loop()},el.classList.contains('talk')?1000:3500+Math.random()*4000)}
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')away=Date.now();else if(away&&Date.now()-away>5*60e3&&!el.hidden&&!qz){away=0;setTimeout(()=>doAct('wave','ברוך שובך, יניר! 👋 ממשיכים מאיפה שעצרנו?'),600)}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qz){el.classList.remove('talk','quiz');qz=null}});
   const start=()=>{el.classList.add('in');idleGo();setTimeout(()=>doAct('wave',lines()[0],1),900);loop();setTimeout(()=>['wave','thumbs','wink'].forEach(layer),4000)};
@@ -1423,7 +1417,7 @@ const CHK=['5 מקורות אקדמיים (ולצרף את המאמרים להג
 function tools(c){
  if(CALC[c.k])return `<p class="mut">משנים מספר ורואים את התוצאה מיד. ברירת המחדל לקוחה מדוגמאות בחומר.</p><div class="calc">${CALC[c.k].map(calcBox).join('')}</div>`;
  if(c.k==='wri'){const ck=store.get('chk_wri',{});return `<div class="calc"><div class="cb"><h4>בונה הפניות APA7</h4><label>סוג <select class="inp" id="at"><option value="j">מאמר בכתב עת</option><option value="b">ספר</option></select></label>
- <label>מחברים <input class="inp" id="aa" type="text" value="Cohen, A., &amp; Levi, B."></label><label>שנה <input class="inp" id="ay" type="text" value="2020"></label><label>כותרת <input class="inp" id="ati" type="text" value="Title of the article"></label><label id="ajl">כתב עת / הוצאה <input class="inp" id="aj" type="text" value="Journal of Examples"></label><label class="jo">כרך (גיליון) <input class="inp" id="av" type="text" value="12(3)"></label><label class="jo">עמודים <input class="inp" id="ap" type="text" value="45–67"></label><label>DOI / קישור <input class="inp" id="ad" type="text" value="https://doi.org/10.1000/xyz"></label>
+ <label>מחברים <input class="inp" id="aa" type="text" value="Cohen, A., &amp; Levi, B."></label><label>שנה <input class="inp" id="ay" type="text" value="2020"></label><label>כותרת <input class="inp" id="ati" type="text" value="Title of the article"></label><label id="ajl">כתב עת / הוצאה <input class="inp" id="aj" type="text" value="Journal of Examples"></label><label class="jo">כרך (גיליון) <input class="inp" id="avol" type="text" value="12(3)"></label><label class="jo">עמודים <input class="inp" id="ap" type="text" value="45–67"></label><label>DOI / קישור <input class="inp" id="ad" type="text" value="https://doi.org/10.1000/xyz"></label>
  <output><div class="ref" id="aref"></div></output><div class="ctl" style="justify-content:flex-start"><button id="acp">העתק</button><span class="saved" id="acs" aria-live="polite"></span></div><p class="mut" style="font-size:.85rem">בטקסט: (Cohen &amp; Levi, 2020). שלושה מחברים ומעלה: (Cohen et al., 2020).</p></div>
  ${matrix()}<div class="cb ck"><h4>רשימת בדיקה לפני הגשת מטלה 3</h4>${CHK.map((t,i)=>`<label><input type="checkbox" data-ck="${i}" ${ck[i]?'checked':''}><span>${esc(t)}</span></label>`).join('')}<div class="mut" style="margin-top:8px">סימנת ${Object.values(ck).filter(Boolean).length} מתוך ${CHK.length}</div></div></div>`}
  if(c.k==='hr')return `<p class="mut">הקורס נלמד באנגלית, ו־20% מהציון הם מצגות ודיון באנגלית. המונחים נמצאים גם בכרטיסיות של הקורס.</p><div class="scroll"><table class="gl2"><thead><tr><th>English</th><th>עברית</th><th>הסבר</th><th></th></tr></thead><tbody>${HRGLOS.map((g,i)=>`<tr><td dir="ltr" style="text-align:left;font-weight:600">${esc(g[0])}</td><td>${esc(g[1])}</td><td>${esc(g[2])}</td><td><button class="sp" data-say="${i}" aria-label="השמע את ההגייה של ${esc(g[0])}">${I('vol')}</button></td></tr>`).join('')}</tbody></table></div>
@@ -1442,7 +1436,7 @@ function mxOut(m){const nm=i=>(m.src[i]||'').trim()||('מקור '+(i+1));const L
  const unused=m.src.map((s,i)=>i).filter(i=>(m.src[i]||'').trim()&&!m.th.some((_,j)=>(m.cell[i+'-'+j]||'').trim()));
  return (out.join('')||'<p class="mut">מלא את הטבלה וכאן יופיע השלד.</p>')+(unused.length?`<p style="color:var(--bad);font-size:.9rem">מקורות שעוד לא שובצו לאף רעיון: ${unused.map(i=>esc(nm(i))).join(', ')}</p>`:'')}
 function apaRef(){const g=id=>($('#'+id)?.value||'').trim();const j=$('#at').value==='j';document.querySelectorAll('.jo').forEach(e=>e.hidden=!j);
- let a=g('aa'),y=g('ay'),t=g('ati'),s=g('aj'),v=g('av'),p=g('ap'),d=g('ad');const dot=x=>/[.?!]$/.test(x)?x:x+'.';
+ let a=g('aa'),y=g('ay'),t=g('ati'),s=g('aj'),v=g('avol'),p=g('ap'),d=g('ad');const dot=x=>/[.?!]$/.test(x)?x:x+'.';
  const html=j?`${esc(a)} (${esc(y)}). ${esc(dot(t))} <i>${esc(s)}</i>${v?', <i>'+esc(v.replace(/\(.*/,''))+'</i>'+esc((v.match(/\(.*\)/)||[''])[0]):''}${p?', '+esc(p):''}.${d?' '+esc(d):''}`:`${esc(a)} (${esc(y)}). <i>${esc(dot(t))}</i> ${esc(dot(s))}${d?' '+esc(d):''}`;
  $('#aref').innerHTML=html;return $('#aref').textContent}
 function mats(c){
