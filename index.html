@@ -385,11 +385,13 @@ footer{padding:0 0 34px;font-size:0.824rem;color:var(--mut)}
 #av img,#av video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 10px rgba(20,21,35,.18))}
 #av .ly{opacity:0;transition:opacity .16s linear}#av .ly.on{opacity:1;z-index:1}#av.playing img.i{opacity:0;transition:opacity .16s .1s}
 #av::after{content:"";position:absolute;bottom:-2px;left:22%;right:22%;height:10px;border-radius:50%;background:radial-gradient(rgba(20,21,35,.22),transparent 70%);z-index:-1}
-#av .bub{position:absolute;bottom:calc(100% - 2px);inset-inline-end:58px;width:max-content;max-width:230px;background:var(--sur);color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 13px;font-size:.86rem;line-height:1.4;box-shadow:0 10px 30px rgba(20,21,35,.18);opacity:0;transform:translateY(6px) scale(.96);transform-origin:0 100%;transition:opacity .25s,transform .25s;pointer-events:none}
+#av .bub{position:absolute;left:82%;bottom:calc(100% - 78px);direction:rtl;text-align:start;width:max-content;max-width:min(250px,calc(100vw - 120px));max-height:calc(100vh - 200px);max-height:calc(100dvh - 200px);overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere;background:var(--sur);color:var(--ink);border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:6px;padding:10px 14px;font-size:.88rem;line-height:1.5;box-shadow:0 12px 32px rgba(20,21,35,.2);opacity:0;transform:translateX(-6px) scale(.92);transform-origin:0 100%;transition:opacity .22s,transform .28s cubic-bezier(.2,1.3,.4,1);pointer-events:none;scrollbar-width:thin}
+#av .tail{position:absolute;left:calc(82% - 10px);bottom:162px;width:12px;height:13px;background:var(--sur);clip-path:polygon(100% 0,100% 100%,0 100%);filter:drop-shadow(-1px 1px 0 var(--line));opacity:0;transition:opacity .2s;z-index:3;pointer-events:none}
+#av.talk .tail{opacity:1}
 #av.talk .bub{opacity:1;transform:none;pointer-events:auto}
-#av .bub b{color:var(--ac)}
+#av .bub{z-index:2}#av .bub b{color:var(--ac)}
 #av .avq{display:inline;min-height:0;padding:2px 9px;margin:2px 0;border-radius:99px;font:inherit;font-weight:700;font-size:.82rem;background:var(--ac);color:#fff;border:0;cursor:pointer}
-#av.quiz .bub{max-width:min(300px,calc(100vw - 40px));inset-inline-end:40px}
+#av.quiz .bub{max-width:min(320px,calc(100vw - 112px))}
 #av .avqs{font-size:.72rem;color:var(--mut);font-weight:700;margin-bottom:3px}
 #av .avqq{font-weight:700;margin-bottom:7px}
 #av .avo{display:flex;gap:7px;align-items:flex-start;width:100%;text-align:start;min-height:0;margin:4px 0 0;padding:6px 9px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.82rem;cursor:pointer}
@@ -403,11 +405,11 @@ footer{padding:0 0 34px;font-size:0.824rem;color:var(--mut)}
 @keyframes avcf{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 120px)) rotate(var(--r))}}
 #av .x{position:absolute;top:28px;inset-inline-end:-2px;width:24px;height:24px;min-height:0;padding:0;border-radius:50%;font-size:.8rem;line-height:1;display:grid;place-items:center;background:var(--sur);color:var(--mut);border:1px solid var(--line);opacity:0;pointer-events:auto;transition:opacity .2s}
 #av:hover .x,#av .x:focus-visible{opacity:1}
-@media(max-width:640px){#av{width:84px;height:168px;inset-inline-end:4px;bottom:4px}#av .bub{inset-inline-end:42px;max-width:200px;font-size:.8rem}}
+@media(max-width:640px){#av{width:84px;height:168px;inset-inline-end:4px;bottom:4px}#av .bub{left:88%;bottom:calc(100% - 54px);max-width:calc(100vw - 84px);max-height:calc(100dvh - 140px);font-size:.84rem;padding:9px 12px}#av .tail{bottom:114px;left:calc(88% - 10px)}#av.quiz .bub{max-width:calc(100vw - 80px)}}
 @media(prefers-reduced-motion:reduce){#av{transition:opacity .3s}}
 @media print{#av{display:none!important}}
 </style>
-<div id="av" aria-live="polite" hidden><div class="bub" id="avb"></div><div class="fig" role="button" tabindex="0" aria-label="האווטאר שלי – לחץ לשלום"><img class="i" src="art/av_idle.webp" alt="" width="180" height="360" decoding="async"></div><button class="x" aria-label="הסתר את האווטאר">✕</button></div>
+<div id="av" aria-live="polite" hidden><div class="bub" id="avb" role="status" aria-live="polite"></div><i class="tail"></i><div class="fig" role="button" tabindex="0" aria-label="האווטאר שלי – לחץ לשלום"><img class="i" src="art/av_idle.webp" alt="" width="180" height="360" decoding="async"></div><button class="x" aria-label="הסתר את האווטאר">✕</button></div>
 <div id="printArea" aria-hidden="true"></div>
 <footer><div class="w">מקורות: פורטל הסטודנט ואתרי הקורסים במודל, נכון ל־12.12.2026. הסיכומים, הכרטיסיות ו„שאלות התרגול” נכתבו על בסיס החומרים; שאלות „בחינה לדוגמא” הן של המרצה. ההתקדמות נשמרת בדפדפן הזה בלבד.</div></footer>
 <script>
@@ -1111,7 +1113,12 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
    L.push('רוצה <button class="avq" data-avq="1">שאלה מהירה 🎲</button> מאחד הקורסים?');
    return L};
   const bub=$('#avb');
-  function say(html,ms=5200,isQ){if(!isQ){qz=null;el.classList.remove('quiz')}bub.innerHTML=html;el.classList.add('talk');clearTimeout(tT);if(ms)tT=setTimeout(()=>{el.classList.remove('talk');qz=null;el.classList.remove('quiz')},ms)}
+  const hide=()=>{el.classList.remove('talk','quiz');qz=null};let hov=false,left=0;
+  function say(html,ms=5200,isQ){if(!isQ){qz=null;el.classList.remove('quiz')}bub.innerHTML=html;bub.scrollTop=0;el.classList.add('talk');clearTimeout(tT);if(ms){left=Math.max(ms,read(html));if(!hov)tT=setTimeout(hide,left)}}
+  const read=h=>Math.min(16000,3200+h.replace(/<[^>]+>/g,'').length*70);
+  bub.addEventListener('pointerenter',()=>{hov=true;clearTimeout(tT)});
+  bub.addEventListener('pointerleave',()=>{hov=false;if(!qz&&el.classList.contains('talk')){clearTimeout(tT);tT=setTimeout(hide,2600)}});
+  bub.addEventListener('focusin',()=>{hov=true;clearTimeout(tT)});
   const fig=el.querySelector('.fig');const SAF=/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* clips: real animation from Gemini video; webm with alpha (Chrome/Android/Firefox) or animated webp (Safari).
      A breathing idle loop runs underneath; every clip starts and ends on the same frame, so the switches are seamless. */
@@ -1149,7 +1156,7 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
    wink(msg){if(msg)say(msg,dur(msg,4000));clip('wink',0)},
    cheer(msg){if(msg)say(msg,dur(msg,6000));confetti();clip('thumbs',1)}
   };
-  const dur=(h,m)=>Math.max(m,Math.min(11000,2600+h.replace(/<[^>]+>/g,'').length*55));
+  const dur=(h,m)=>m;
   function doAct(name,...a){(ACTS[name]||ACTS.wave)(...a)}
   /* reactions to what you do on the site */
   function react(ok){if(el.hidden)return;if(ok){run++;if(run%5===0)doAct('cheer',`<b>${run} תשובות נכונות ברצף!</b> 🔥🔥`);else if(run%3===0)doAct('cheer',`${run} ברצף! ${pick(PR)}`);else doAct('thumbs',pick(PR))}else{run=0;say(pick(EN),4200)}}
@@ -1164,7 +1171,7 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
    if(b.dataset.avq){quiz();return}
    if(b.dataset.avo!=null&&qz){const v=+b.dataset.avo,ok=v===qz.q.a;bub.querySelectorAll('.avo').forEach((x,j)=>{x.disabled=true;if(j===qz.q.a)x.classList.add('ok');else if(j===v)x.classList.add('no')});
     const fb=document.createElement('div');fb.className='avfb';fb.innerHTML=`<b>${ok?'נכון!':'לא נכון.'}</b> ${esc(qz.q.e||'')} <button class="avq" data-avq="1">עוד אחת ↻</button>`;bub.appendChild(fb);
-    clearTimeout(tT);tT=setTimeout(()=>{el.classList.remove('talk','quiz');qz=null},14000);
+    clearTimeout(tT);if(!hov)tT=setTimeout(hide,16000);
     if(ok){run++;clip('thumbs',1);if(run%3===0)confetti()}else run=0}});
   let li=1;function next(){if(qz)return;const L=lines();doAct('wave',L[li++%L.length],1)}
   /* he lives on his own: every so often he does something – talks, shares a fact or tip, winks, waves */
