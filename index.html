@@ -379,7 +379,7 @@ footer{padding:0 0 34px;font-size:0.824rem;color:var(--mut)}
 <section class="plan" aria-label="מחשבון ציונים"><div class="w"><div class="panel" id="grades"></div></div></section>
 <section class="rules" aria-label="נוהלי בחינות"><div class="w"><div class="panel" id="rules"></div></div></section>
 <style>
-#av{position:absolute;left:-6px;bottom:-34px;z-index:3;width:120px;height:240px;pointer-events:none;user-select:none;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .7s cubic-bezier(.2,1.3,.4,1)}.hart{position:relative}
+#av{position:relative;flex:none;align-self:flex-end;margin:0 0 -34px 0;z-index:3;width:92px;height:184px;pointer-events:none;user-select:none;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .7s cubic-bezier(.2,1.3,.4,1)}.hart{position:relative;display:flex;align-items:flex-end;gap:4px}.hart #hart{flex:1 1 auto;min-width:0;width:100%}
 #av.in{opacity:1;transform:none}
 #av .fig{position:absolute;inset:0;pointer-events:none}
 #av img,#av video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 10px rgba(20,21,35,.18))}
@@ -403,7 +403,7 @@ footer{padding:0 0 34px;font-size:0.824rem;color:var(--mut)}
 .avcf{position:absolute;left:50%;top:38%;width:0;height:0;pointer-events:none;z-index:2}
 .avcf i{position:absolute;width:7px;height:11px;border-radius:2px;opacity:0;animation:avcf 1.5s cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes avcf{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 120px)) rotate(var(--r))}}
-@media(max-width:860px){#av{width:76px;height:152px;left:10px;bottom:0}#av .bub{left:6%;font-size:.82rem;padding:8px 12px;max-width:min(240px,calc(100vw - 40px))}}
+@media(max-width:860px){#av{width:62px;height:124px;margin:0 0 0 10px}#av .bub{left:6%;font-size:.82rem;padding:8px 12px;max-width:min(240px,calc(100vw - 40px))}}
 @media(prefers-reduced-motion:reduce){#av{transition:opacity .3s}}
 @media print{#av{display:none!important}}
 </style>
@@ -1174,17 +1174,27 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
   /* he lives on his own: every so often he does something – talks, shares a fact or tip, winks, waves */
   const TIPS=['טיפ: 25 דקות ריכוז ואז 5 דקות הפסקה (פומודורו) עובד מעולה ⏱️','טיפ: לנסות לענות <b>לפני</b> שמסתכלים בתשובה – ככה זוכרים הרבה יותר','טיפ: להסביר נושא בקול למישהו אחר זו הדרך הכי טובה לבדוק שהבנת','טיפ: עדיף 15 דקות חזרה כל יום מאשר 3 שעות לילה לפני המבחן','טיפ: שינה טובה לפני מבחן שווה יותר משעה נוספת של לימוד 😴','טיפ: בשאלות חישוב – קודם לכתוב את הנוסחה, אחר כך להציב','טיפ: לסמן את השאלות שטעית בהן ולחזור אליהן אחרי יומיים','רגע לשתות מים? 💧 המוח עובד יותר טוב ככה','טיפ: הטלפון בחדר אחר = פי שניים ריכוז 📵','טיפ: לפני מבחן – לעבור על המבחנים לדוגמה בתנאי זמן אמיתיים'];
   const HYPE=['אתה עושה עבודה טובה, יניר 💪','צעד קטן כל יום – ובסוף הסמסטר זה מצטבר 🚀','אני פה איתך 😉','אל תשכח לנוח קצת גם 🙂'];
+  const JOKES=['Lean? ניסיתי. נשענתי על השולחן וזהו 🤷‍♂️','JIT אצלי זה Just In Time להגשה. 23:58 ⌛','חוק פארטו: 80% מהחומר נלמד ב־20% מהזמן. בדרך כלל ב־20% האחרונים לפני המבחן 😅',
+   'אמרתי "עוד 5 דקות ומתחיל ללמוד". זה היה לפני שעה וחצי 🙃','ניהול מלאי אצלי: אפס חטיפים, ונקודת ההזמנה מחדש עברה מזמן 🍪','לפי תורת ההחלטות, התוחלת הכי גבוהה היא… עוד קפה ☕',
+   'ריבית דריבית זה כמו מטלות שדוחים – זה רק גדל 📈','משאבי אנוש? אני משאב אנוש מאוד עייף 🥱','המרצה אמר "זה לא יהיה במבחן". אני לא מאמין לאף אחד 🕵️‍♂️',
+   'יש לי 47 טאבים פתוחים ואחד מהם מנגן מוזיקה. אין לי מושג איזה 🎵','נקודת איזון: הרגע שבו כמות הקפה שווה לכמות הלחץ ⚖️','אני ציור, ואפילו לי יש דדליין 😬',
+   'אם הייתי מקבל שקל על כל "אני אתחיל מחר", כבר הייתי מממן את התואר לבד 💸','נכנסתי למודל לבדוק משהו אחד. יצאתי אחרי שעה מאינסטגרם 📱','אני עומד פה כל היום ואף אחד לא מציע לי כיסא 🪑',
+   'עלות אלטרנטיבית של שינה: עוד פרק בנטפליקס. בחירה קשה 📺','הערך הנוכחי של השינה שלי שלילי. צריך לתמחר מחדש 😴','בקבוצת הוואטסאפ של הקורס יש 312 הודעות. כולן "מישהו יודע מה צריך להגיש?" 🤦‍♂️',
+   'צווארי בקבוק? היחיד שאני מכיר הוא של הקולה 🥤','אני לא דוחה דברים. אני עושה ניהול תורים מתקדם ⏳','קפה ראשון: למידה. קפה שני: פרודוקטיביות. קפה שלישי: אני רואה צלילים ☕☕☕',
+   'סטטיסטית, 100% מהסטודנטים שלמדו עברו את המבחן. אוקיי, ההנחה קצת חלשה 📊','מישהו ראה את המוטיבציה שלי? הייתה פה בתחילת הסמסטר 🔍','אני ממליץ על שיטת הפומודורו: 25 דקות לימוד, 5 דקות טיקטוק, 3 שעות טיקטוק 🍅'];
+  let deck=[];const joke=()=>{if(!deck.length)deck=JOKES.slice().sort(()=>Math.random()-.5);return deck.pop()};
   let lastK='',last=Date.now(),quiet=0;
   function fact(){const c0=cur&&byId(cur);const cs=c0?[c0]:C;const c=pick(cs);if(!c||!c.cards||!c.cards.length)return null;const ks=c.cards.filter(k=>k[1]&&k[1].length<150&&k[0].length<60);if(!ks.length)return null;const k=pick(ks);return `💡 <b>ידעת?</b> ${c0?'':`<span class="avqs" style="display:inline">${esc(c.name)} · </span>`}<b>${esc(k[0])}</b> – ${esc(k[1])}`}
   function courseLine(){const c=cur&&byId(cur);if(!c)return null;const a=act(c);if(a){const n=days(a.d);if(n>=0)return n===0?`היום המבחן ב${esc(c.name)}! בהצלחה 🍀`:`עוד <b>${dw(n)}</b> למבחן ב${esc(c.name)}. ${n<=10?'כל כרטיסייה עכשיו שווה זהב ✨':'בקצב הזה אתה מגיע מוכן 💪'}`}return `${esc(c.name)} – בוא נעבור על כמה כרטיסיות? 📇`}
   function auto(){if(!live()||qz||busy||el.classList.contains('talk'))return;
    const inC=document.body.classList.contains('incourse');
-   const opts=[['talk',3],['fact',3],['tip',2],['hype',1.5],['wink',1.2],['still',1]];
+   const opts=[['joke',6],['talk',1.5],['fact',1.5],['tip',1],['hype',.7],['still',.8]];
    let r=Math.random()*opts.reduce((a,o)=>a+o[1],0),k='idle';for(const o of opts){if((r-=o[1])<0){k=o[0];break}}
-   if(k===lastK)k=k==='fact'?'tip':'fact';lastK=k;
+   if(k===lastK&&k!=='joke')k='joke';lastK=k;
    if(k==='talk'){const L=inC&&courseLine()?[courseLine()]:lines().slice(1);const m=pick(L.length?L:lines());doAct(Math.random()<.5?'wave':'wink',m)}
    else if(k==='fact'){const f=fact();doAct(pick(['wink','wave']),f||pick(TIPS))}
    else if(k==='tip')doAct(Math.random()<.5?'thumbs':'wink',pick(TIPS));
+   else if(k==='joke')doAct(pick(['wink','wink','thumbs','wave']),joke());
    else if(k==='hype')doAct('thumbs',pick(HYPE));
    else if(k==='wink')doAct('wink',pick(['😉','רק בודק שאתה ער 😉','אני פה 😄']));
    else if(k==='still')clip(pick(['wink','wave']),0)}
