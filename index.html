@@ -385,8 +385,8 @@ footer{padding:0 0 34px;font-size:0.824rem;color:var(--mut)}
 #av img,#av video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 10px rgba(20,21,35,.18))}
 #av .ly{opacity:0;transition:opacity .16s linear}#av .ly.on{opacity:1;z-index:1}#av.playing img.i{opacity:0;transition:opacity .16s .1s}
 #av::after{content:"";position:absolute;bottom:-2px;left:22%;right:22%;height:10px;border-radius:50%;background:radial-gradient(rgba(20,21,35,.22),transparent 70%);z-index:-1}
-#av .bub{position:absolute;left:82%;bottom:calc(100% - 78px);direction:rtl;text-align:start;width:max-content;max-width:min(250px,calc(100vw - 120px));max-height:calc(100vh - 200px);max-height:calc(100dvh - 200px);overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere;background:var(--sur);color:var(--ink);border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:6px;padding:10px 14px;font-size:.88rem;line-height:1.5;box-shadow:0 12px 32px rgba(20,21,35,.2);opacity:0;transform:translateX(-6px) scale(.92);transform-origin:0 100%;transition:opacity .22s,transform .28s cubic-bezier(.2,1.3,.4,1);pointer-events:none;scrollbar-width:thin}
-#av .tail{position:absolute;left:calc(82% - 10px);bottom:162px;width:12px;height:13px;background:var(--sur);clip-path:polygon(100% 0,100% 100%,0 100%);filter:drop-shadow(-1px 1px 0 var(--line));opacity:0;transition:opacity .2s;z-index:3;pointer-events:none}
+#av .bub{position:absolute;left:80%;bottom:calc(100% - 58px);direction:rtl;text-align:start;width:max-content;max-width:min(250px,calc(100vw - 120px));max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px);overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere;background:var(--sur);color:var(--ink);border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:6px;padding:10px 14px;font-size:.88rem;line-height:1.5;box-shadow:0 12px 32px rgba(20,21,35,.2);opacity:0;transform:translateX(-6px) scale(.92);transform-origin:0 100%;transition:opacity .22s,transform .28s cubic-bezier(.2,1.3,.4,1);pointer-events:none;scrollbar-width:thin}
+#av .tail{position:absolute;left:calc(80% - 10px);bottom:182px;width:12px;height:13px;background:var(--sur);clip-path:polygon(100% 0,100% 100%,0 100%);filter:drop-shadow(-1px 1px 0 var(--line));opacity:0;transition:opacity .2s;z-index:3;pointer-events:none}
 #av.talk .tail{opacity:1}
 #av.talk .bub{opacity:1;transform:none;pointer-events:auto}
 #av .bub{z-index:2}#av .bub b{color:var(--ac)}
@@ -405,7 +405,7 @@ footer{padding:0 0 34px;font-size:0.824rem;color:var(--mut)}
 @keyframes avcf{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 120px)) rotate(var(--r))}}
 #av .x{position:absolute;top:28px;inset-inline-end:-2px;width:24px;height:24px;min-height:0;padding:0;border-radius:50%;font-size:.8rem;line-height:1;display:grid;place-items:center;background:var(--sur);color:var(--mut);border:1px solid var(--line);opacity:0;pointer-events:auto;transition:opacity .2s}
 #av:hover .x,#av .x:focus-visible{opacity:1}
-@media(max-width:640px){#av{width:84px;height:168px;inset-inline-end:4px;bottom:4px}#av .bub{left:88%;bottom:calc(100% - 54px);max-width:calc(100vw - 84px);max-height:calc(100dvh - 140px);font-size:.84rem;padding:9px 12px}#av .tail{bottom:114px;left:calc(88% - 10px)}#av.quiz .bub{max-width:calc(100vw - 80px)}}
+@media(max-width:640px){#av{width:84px;height:168px;inset-inline-end:4px;bottom:4px}#av .bub{left:92%;bottom:calc(100% - 42px);max-width:calc(100vw - 84px);max-height:calc(100dvh - 160px);font-size:.84rem;padding:9px 12px}#av .tail{bottom:126px;left:calc(92% - 10px)}#av.quiz .bub{max-width:calc(100vw - 80px)}}
 @media(prefers-reduced-motion:reduce){#av{transition:opacity .3s}}
 @media print{#av{display:none!important}}
 </style>
@@ -1115,7 +1115,7 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
   const bub=$('#avb');
   const hide=()=>{el.classList.remove('talk','quiz');qz=null};let hov=false,left=0;
   function say(html,ms=5200,isQ){if(!isQ){qz=null;el.classList.remove('quiz')}bub.innerHTML=html;bub.scrollTop=0;el.classList.add('talk');clearTimeout(tT);if(ms){left=Math.max(ms,read(html));if(!hov)tT=setTimeout(hide,left)}}
-  const read=h=>Math.min(16000,3200+h.replace(/<[^>]+>/g,'').length*70);
+  const read=h=>Math.min(12000,2600+h.replace(/<[^>]+>/g,'').length*58);
   bub.addEventListener('pointerenter',()=>{hov=true;clearTimeout(tT)});
   bub.addEventListener('pointerleave',()=>{hov=false;if(!qz&&el.classList.contains('talk')){clearTimeout(tT);tT=setTimeout(hide,2600)}});
   bub.addEventListener('focusin',()=>{hov=true;clearTimeout(tT)});
@@ -1182,16 +1182,16 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
   function courseLine(){const c=cur&&byId(cur);if(!c)return null;const a=act(c);if(a){const n=days(a.d);if(n>=0)return n===0?`היום המבחן ב${esc(c.name)}! בהצלחה 🍀`:`עוד <b>${dw(n)}</b> למבחן ב${esc(c.name)}. ${n<=10?'כל כרטיסייה עכשיו שווה זהב ✨':'בקצב הזה אתה מגיע מוכן 💪'}`}return `${esc(c.name)} – בוא נעבור על כמה כרטיסיות? 📇`}
   function auto(){if(!live()||qz||busy||el.classList.contains('talk'))return;
    const inC=document.body.classList.contains('incourse');
-   const opts=[['talk',inC?1:3],['fact',3],['tip',2],['wink',2],['quiz',1.2],['hype',1],['idle',1.2]];
+   const opts=[['talk',inC?2:3],['fact',3],['tip',2],['hype',1.5],['wink',1.2],['quiz',.8]];
    let r=Math.random()*opts.reduce((a,o)=>a+o[1],0),k='idle';for(const o of opts){if((r-=o[1])<0){k=o[0];break}}
-   if(k===lastK&&k!=='idle')k='wink';lastK=k;
+   if(k===lastK)k=k==='fact'?'tip':'fact';lastK=k;
    if(k==='talk'){const L=inC&&courseLine()?[courseLine()]:lines().slice(1,-1);const m=pick(L.length?L:lines());doAct(Math.random()<.5?'wave':'wink',m)}
-   else if(k==='fact'){const f=fact();f?doAct('wink',f):doAct('wink')}
+   else if(k==='fact'){const f=fact();doAct(pick(['wink','wave']),f||pick(TIPS))}
    else if(k==='tip')doAct(Math.random()<.5?'thumbs':'wink',pick(TIPS));
    else if(k==='hype')doAct('thumbs',pick(HYPE));
-   else if(k==='wink')doAct('wink');
-   else if(k==='quiz')say('משעמם? בוא נבדוק אותך – <button class="avq" data-avq="1">שאלה מהירה 🎲</button>',9000)}
-  function loop(){clearTimeout(nT);nT=setTimeout(()=>{auto();loop()},14000+Math.random()*12000)}
+   else if(k==='wink')doAct('wink',pick(['😉','רק בודק שאתה ער 😉','אני פה 😄']));
+   else if(k==='quiz')doAct('wink','משעמם? בוא נבדוק אותך – <button class="avq" data-avq="1">שאלה מהירה 🎲</button>')}
+  function loop(){clearTimeout(nT);nT=setTimeout(()=>{auto();loop()},el.classList.contains('talk')?1500:3500+Math.random()*3500)}
   fig.addEventListener('click',next);
   fig.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}});
   el.querySelector('.x').addEventListener('click',()=>{el.classList.remove('in');setTimeout(()=>{el.hidden=true},500)});
