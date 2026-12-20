@@ -300,23 +300,6 @@ body.fovopen{overflow:hidden}
 .pxx{min-height:0;border:0;background:none;color:var(--mut);cursor:pointer;font-size:1rem;padding:4px 8px}
 .pxf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.pxf input{width:84px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
 .pxr{margin-top:10px;font-size:.98rem}.pxr b{font-size:1.25rem;color:var(--cx)}
-/* ===== timeline ===== */
-.tls{padding:22px 0 0}
-.tlleg{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--mut)}.tlleg span{display:flex;gap:5px;align-items:center}
-.tlleg i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mut)}.tlleg i.asg{border-radius:2px;transform:rotate(45deg);background:#e7a91e}.tlleg i.exA{width:14px;height:14px;background:var(--hero)}.tlleg i.exB{width:14px;height:14px;background:none;border:2px solid var(--hero)}
-.tlw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--sur);padding:8px 0 10px;scrollbar-width:thin}
-.tli{position:relative;min-width:1100px;padding:24px 0 4px}
-.tlg{position:absolute;top:0;bottom:0;left:8px;right:150px;pointer-events:none}.tlmo{position:absolute;inset:0 0 auto 0;height:20px}.tlmo span{position:absolute;top:2px;font-size:.75rem;color:var(--mut);transform:translateX(50%);border-inline-start:1px solid var(--line);padding-inline-start:4px}
-.tlr{position:relative;height:38px;display:flex;align-items:center}
-.tln{position:sticky;right:0;z-index:4;width:142px;font-size:.78rem;font-weight:700;color:var(--cx);background:var(--sur);padding:2px 10px;border-radius:0 8px 8px 0;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:-6px 0 8px var(--sur)}
-.tlt{position:absolute;top:0;bottom:0;left:8px;right:150px}.tlt::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dotted color-mix(in srgb,var(--c) 30%,transparent)}
-.tlm{position:absolute;top:50%;transform:translate(50%,-50%);min-height:0;padding:0;border:0;cursor:pointer;width:11px;height:11px;border-radius:50%;background:var(--c);font:inherit;font-size:.68rem;font-weight:800;color:#fff;line-height:1}
-.tlm.past.lec{opacity:.55}
-.tlm.asg{width:12px;height:12px;border-radius:2px;transform:translate(50%,-50%) rotate(45deg);background:#e7a91e;box-shadow:0 0 0 2px var(--sur)}
-.tlm.exA{width:26px;height:26px;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
-.tlm.exB{width:24px;height:24px;background:var(--sur);border:2px solid var(--c);color:var(--cx)}
-.tlm:hover,.tlm:focus-visible{z-index:3;transform:translate(50%,-50%) scale(1.25)}.tlm.asg:hover{transform:translate(50%,-50%) rotate(45deg) scale(1.25)}
-.tltoday{position:absolute;top:18px;bottom:-4px;border-right:2px solid #e0466b;z-index:1}.tltoday span{position:absolute;top:-16px;transform:translateX(50%);background:#e0466b;color:#fff;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:99px;white-space:nowrap}
 /* ===== heat map ===== */
 .heat{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 16px;background:var(--sur)}
 .heat summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.heat summary b{font-size:1.08rem}.heat summary .mut{font-size:.8rem}
@@ -344,6 +327,7 @@ body.fovopen{overflow:hidden}
 @keyframes ssnTwinkle{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:.85;transform:scale(1.1)}}
 .ssn.rain i{width:1.5px;height:18px;background:linear-gradient(transparent,rgba(255,255,255,.55));font-size:0!important;animation-name:ssnRain;opacity:.7}
 @keyframes ssnRain{from{transform:translate(0,0)}to{transform:translate(-30px,118vh)}}
+.htools #thb,.htools #fsb,.htools .ssnb{flex:none}
 .ssnb{min-height:0;width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font-size:1.05rem;cursor:pointer;padding:0}
 .ssnb[aria-pressed=false]{opacity:.45;filter:grayscale(1)}
 @media(prefers-reduced-motion:reduce){.ssn{display:none}.pxe{animation:none}}
@@ -394,7 +378,6 @@ button.lnk{background:none;border-color:transparent;color:var(--mut)}
  #printArea .ds h2{font-size:10.5pt;margin:4pt 0 2pt;padding-bottom:1pt}#printArea .ds p{margin:1.5pt 0;font-size:9pt;line-height:1.35}
  #printArea .dsf{direction:ltr;text-align:center;font-family:Consolas,monospace;font-size:9pt;border:.8pt solid #888;border-radius:3pt;padding:1.5pt 4pt;margin:2pt 0;unicode-bidi:plaintext}}
 </style>
-<section class="tls" aria-label="ציר הזמן של הסמסטר"><div class="w" id="tl"></div></section>
 <section class="plan" aria-label="מטלות וחזרה יומית"><div class="w"><div class="wk2"><div class="panel" id="asg"></div><div class="panel" id="daily"></div></div></div></section>
 <section class="plan" aria-label="תוכנית הלימוד"><div class="w"><div class="pl" id="plan"></div></div></section>
 <style>
@@ -1838,20 +1821,6 @@ function heatHTML(c){const R=heatData(c);if(R.length<2)return '';const anyEx=R.s
  <p class="mut" style="font-size:.78rem;margin:8px 0 0">הערכה לפי החומר שיש באתר – לא מידע על המבחן עצמו.</p></details>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hq],[data-ht]');if(!b||!cur)return;if(b.dataset.hq!=null)jump(cur,'quiz','t:'+b.dataset.hq);else jump(cur,'over',+b.dataset.ht)});
 
-/* --- semester timeline --- */
-function tlItems(){const it=[];C.forEach(c=>{(c.lec||[]).forEach(l=>it.push({d:l.d,k:c.k,c,ty:'lec',t:'הרצאה: '+l.t}));
-  if(c.ex){it.push({d:c.ex.a,k:c.k,c,ty:'exA',t:'מבחן מועד א׳ – '+c.name});it.push({d:c.ex.b,k:c.k,c,ty:'exB',t:'מועד ב׳ – '+c.name})}});
- (typeof ASG!=='undefined'?ASG:[]).forEach(a=>{const c=byK(a.k);if(a.d&&c)it.push({d:a.d,k:a.k,c,ty:'asg',t:'הגשה: '+a.t})});return it}
-function drawTL(){const el=$('#tl');if(!el)return;if(!C.length){el.innerHTML='';return}const it=tlItems();if(!it.length){el.innerHTML='';return}
- const ds0=it.map(x=>pd(x.d));const t0=addD(new Date(Math.min(...ds0)),-4),t1=addD(new Date(Math.max(...ds0,today)),6);const span=(t1-t0)/864e5;
- const X=d=>((pd(d)-t0)/864e5/span*100).toFixed(2);const tx=((today-t0)/864e5/span*100).toFixed(2);
- const months=[];for(let m=new Date(t0.getFullYear(),t0.getMonth()+1,1);m<t1;m=new Date(m.getFullYear(),m.getMonth()+1,1))months.push(m);
- const rows=C.map(c=>`<div class="tlr" style="${cv(c.k)}"><span class="tln">${esc(c.name)}</span><div class="tlt">${it.filter(x=>x.k===c.k).map(x=>`<button class="tlm ${x.ty} ${pd(x.d)<today?'past':''}" style="right:${X(x.d)}%" data-tl="${c.id}" title="${esc(x.t)} · ${pd(x.d).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})}" aria-label="${esc(x.t)}, ${esc(fmt(x.d))}">${x.ty==='exA'?'א׳':x.ty==='exB'?'ב׳':''}</button>`).join('')}</div></div>`).join('');
- el.innerHTML=`<div class="ph"><h3 style="display:flex;gap:8px;align-items:center">🗓️ ציר הזמן של הסמסטר</h3><span class="tlleg"><span><i class="lec"></i>הרצאה</span><span><i class="asg"></i>הגשה</span><span><i class="exA"></i>מועד א׳</span><span><i class="exB"></i>מועד ב׳</span></span></div>
- <div class="tlw" tabindex="0" aria-label="ציר הזמן – אפשר לגלול"><div class="tli"><div class="tlg"><div class="tlmo">${months.map(m=>`<span style="right:${X(ds(m))}%">${m.toLocaleDateString('he-IL',{month:'short'})}</span>`).join('')}</div><div class="tltoday" style="right:${tx}%"><span>היום</span></div></div>${rows}</div></div>`;
- const w=el.querySelector('.tlw');requestAnimationFrame(()=>{const i=el.querySelector('.tli');const px=150+(i.scrollWidth-150)*(+tx/100);w.scrollLeft=-(px-w.clientWidth/2)})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tl]');if(!b)return;location.hash=b.dataset.tl});
-
 /* --- after the exam --- */
 const XR=()=>store.get('examres',{});
 function pexList(){const h=new Date().getHours();return C.flatMap(c=>c.ex?[['a','א׳'],['b','ב׳']].map(([m,l])=>({c,m,l,d:c.ex[m],key:c.k+'_'+m})):[]).filter(x=>{const n=days(x.d);const r=XR()[x.key]||{};if(r.x)return false;if(r.act!=null&&r.at&&days(r.at)<-4)return false;return (n<0&&n>=-21)||(n===0&&h>=19)})}
@@ -1903,7 +1872,7 @@ window.AVX=()=>{const L=[];const m=moodState(),S=season();
 const pick2=a=>a[Math.random()*a.length|0];
 
 /* --- start --- */
-drawTL();drawPEX();drawSeason();drawMood();
+drawPEX();drawSeason();drawMood();
 getWX().then(w=>{WX=w;drawSeason();drawMood()});
 setInterval(drawMood,10*60e3);
 
