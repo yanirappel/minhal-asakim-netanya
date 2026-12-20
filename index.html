@@ -51,7 +51,8 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .homeb svg{width:19px;height:19px;stroke:#fff}
 body:not(.incourse) .homeb{background:#fff;color:var(--hero)}body:not(.incourse) .homeb svg{stroke:var(--hero)}
 .htools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
-.srch.hs{flex:0 1 270px;max-width:270px}
+.srch.hs{flex:0 1 330px;max-width:330px}
+.bar0>.htools{flex:1 1 auto;min-width:0}
 .srch.hs input{min-height:44px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;box-shadow:none;font-size:.92rem}
 .srch.hs input::placeholder{color:rgba(255,255,255,.72)}
 .srch.hs input:focus{background:#fff;color:#141523;outline:3px solid rgba(255,255,255,.45);outline-offset:1px}
@@ -1872,6 +1873,10 @@ window.AVX=()=>{const L=[];const m=moodState(),S=season();
  if(WX&&WX.temp>=30)L.push(`🥵 ${WX.temp}° בחוץ! לשתות מים ולשבת במזגן`);if(WX&&WX.temp<=12)L.push(`🥶 ${WX.temp}° בחוץ… שמיכה, תה, וכרטיסיות`);return L};
 const pick2=a=>a[Math.random()*a.length|0];
 
+/* --- search hint that always fits its box --- */
+(()=>{const q=$('#q');if(!q)return;const H=['חיפוש מושג, נוסחה או שאלה…','חיפוש מושג או נוסחה…','חיפוש בחומר…','חיפוש…'];const cv=document.createElement('canvas').getContext('2d');
+ const fit=()=>{const cs=getComputedStyle(q);cv.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const room=q.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-4;q.placeholder=H.find(h=>cv.measureText(h).width<=room)||H[H.length-1]};
+ fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);if('ResizeObserver' in window)new ResizeObserver(fit).observe(q)})();
 /* --- start --- */
 drawPEX();drawSeason();drawMood();
 getWX().then(w=>{WX=w;drawSeason();drawMood()});
