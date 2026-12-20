@@ -1225,7 +1225,7 @@ function drawAsg(){const D=asgDone();const isDone=a=>D[a.id]!=null?D[a.id]:!!a.s
  const open=ASG.filter(a=>!isDone(a)).sort((x,y)=>(x.d?0:1)-(y.d?0:1)||(x.d||'').localeCompare(y.d||''));
  const fin=ASG.filter(isDone).sort((x,y)=>(y.d||'').localeCompare(x.d||''));
  const row=a=>{const c=C.find(z=>z.k===a.k);const n=a.d?days(a.d):null;const ch=a.d==null?`<span class="dl tbd">מועד יפורסם</span>`:isDone(a)?'':n<0?`<span class="dl late">עבר המועד</span>`:`<span class="dl ${n<=2?'r':n<=7?'y':''}">${n===0?'היום':n===1?'מחר':'עוד '+dw(n)}</span>`;
-  return `<div class="as ${isDone(a)?'ok':''}" style="${c?cv(c.k):''}"><input type="checkbox" data-as="${a.id}" ${isDone(a)?'checked':''} aria-label="סמן כהוגש: ${esc(a.t)}"><span class="d"></span><span class="x"><span class="cn">${esc(c?c.name:'')}</span><b>${esc(a.t)}</b>${a.d?`<span class="when">${esc(fmt(a.d))}${a.tm?' · '+(a.tm==='23:59'?'עד חצות':a.tm):''}</span>`:''}${a.n&&!isDone(a)?`<span class="nt">${esc(a.n)}</span>`:''}</span>${ch}${a.u&&!isDone(a)?`<a href="${a.u}" aria-label="פתח במודל">${I('ext')}</a>`:''}</div>`};
+  return `<div class="as ${isDone(a)?'ok':''}" style="${c?cv(c.k):''}"><input type="checkbox" data-as="${a.id}" ${isDone(a)?'checked':''} aria-label="סמן כהוגש: ${esc(a.t)}"><span class="d"></span><span class="x"><span class="cn">${esc(c?c.name:'')}</span><b>${esc(a.t)}</b>${a.d?`<span class="when">${esc(fmt(a.d))}${a.tm?' · '+(a.tm==='23:59'?'עד חצות':a.tm):''}</span>`:''}${a.n&&!isDone(a)?`<span class="nt">${esc(a.n)}</span>`:''}</span>${ch}${a.u&&!isDone(a)?`<a href="${a.u}" target="_blank" rel="noopener" aria-label="פתח במודל (בכרטיסייה חדשה)">${I('ext')}</a>`:''}</div>`};
  $('#asg').innerHTML=`<h3 style="font-size:1.25rem;display:flex;gap:8px;align-items:center">${I('cal')}מטלות והגשות</h3><p class="mut" style="font-size:.84rem;margin:0 0 6px">מתיבות ההגשה במודל ומההקלטות · נבדק במודל ב־${esc(pd0(SCAN))}. סמן ✓ כשהגשת.</p>
  ${open.length?open.map(row).join(''):'<p>אין מטלות פתוחות 🎉</p>'}
  ${fin.length?`<details class="asd"><summary>הוגשו (${fin.length})</summary>${fin.map(row).join('')}</details>`:''}`}
@@ -1506,7 +1506,7 @@ function printSheet(c){
 function head(c){
  const n=c.ex?days(c.ex.a):null;const ops=[.55,.75,.9,1];
  const A=act(c),m=A?days(A.d):-1;const exb=c.ex?(A&&A.m==='ב׳'?`<div class="mut" style="font-size:.824rem;font-weight:700">מבחן מועד ב׳</div><div class="big">${m===0?'היום':dw(m)}</div><div style="font-weight:600;margin-top:4px">${esc(fmt(c.ex.b))} · 16:00 · החדר יפורסם</div><div class="mut" style="font-size:.882rem">מועד א׳ התקיים ב־${esc(fmt(c.ex.a))}. הרשמה לשיפור ציון – עד 5 ימים לפני.</div>`:`<div class="mut" style="font-size:.824rem;font-weight:700">מבחן מועד א׳</div><div class="big">${n<0?'עבר':n===0?'היום':dw(n)}</div><div style="font-weight:600;margin-top:4px">${esc(fmt(c.ex.a))} · 16:00 · ${esc(c.ex.room)}</div><div class="mut" style="font-size:.882rem">מועד ב׳: ${esc(fmt(c.ex.b))} · 16:00</div>`):`<div class="mut" style="font-size:.824rem;font-weight:700">אין מבחן בקורס</div><div class="big">3 מטלות</div><div class="mut" style="font-size:.882rem">מטלה 3 – עד שבוע אחרי סוף הסמסטר</div>`;
- return `<div class="ch" style="${cv(c.k)};--art:url(${ART[c.k]});--abg:${ARTBG[c.k]}"><div><h2><span class="ic">${I(c.k)}</span>${esc(c.name)}</h2><div class="meta"><span>${I('usr')}${esc(c.lect)}</span><span>${I('book')}${c.nz} נ״ז · ${esc(c.code)}</span><span>${I('clk')}${esc(c.sched)}</span></div><p style="margin:12px 0 6px"><a href="https://el1.netanya.ac.il/course/view.php?id=${c.mid}">לאתר הקורס במודל ${I('ext')}</a></p></div>
+ return `<div class="ch" style="${cv(c.k)};--art:url(${ART[c.k]});--abg:${ARTBG[c.k]}"><div><h2><span class="ic">${I(c.k)}</span>${esc(c.name)}</h2><div class="meta"><span>${I('usr')}${esc(c.lect)}</span><span>${I('book')}${c.nz} נ״ז · ${esc(c.code)}</span><span>${I('clk')}${esc(c.sched)}</span></div><p style="margin:12px 0 6px"><a href="https://el1.netanya.ac.il/course/view.php?id=${c.mid}" target="_blank" rel="noopener">לאתר הקורס במודל ${I('ext')}</a></p></div>
  <div class="exb">${exb}<div class="gr">${c.grade.map((g,i)=>`<i style="flex:${g[1]};opacity:${ops[i]}"></i>`).join('')}</div><div class="gl">${c.grade.map((g,i)=>`<span style="--o:${ops[i]}">${esc(g[0])} <b>${g[1]}%</b></span>`).join('')}</div></div></div>`;
 }
 function overview(c){
@@ -1639,7 +1639,7 @@ function apaRef(){const g=id=>($('#'+id)?.value||'').trim();const j=$('#at').val
  $('#aref').innerHTML=html;return $('#aref').textContent}
 function mats(c){
  const m=MAT[c.k]||[];
- return `<div class="info">${I('info')}<div>${m.length} קבצים באתר הקורס במודל. כדי לפתוח אותם, היכנס לאתר כשאתה מחובר: <a href="https://el1.netanya.ac.il/course/view.php?id=${c.mid}">לאתר הקורס</a>${c.k==='fin'?' · <a href="https://el1.netanya.ac.il/course/view.php?id=23168">אתר התרגול</a>':''}</div></div><ul class="mat">${m.map(x=>`<li>${I('file')}${esc(x)}</li>`).join('')}</ul>`;
+ return `<div class="info">${I('info')}<div>${m.length} קבצים באתר הקורס במודל. כדי לפתוח אותם, היכנס לאתר כשאתה מחובר: <a href="https://el1.netanya.ac.il/course/view.php?id=${c.mid}" target="_blank" rel="noopener">לאתר הקורס</a>${c.k==='fin'?' · <a href="https://el1.netanya.ac.il/course/view.php?id=23168">אתר התרגול</a>':''}</div></div><ul class="mat">${m.map(x=>`<li>${I('file')}${esc(x)}</li>`).join('')}</ul>`;
 }
 function render(keep){
  if(SPK!=null&&'speechSynthesis' in window){speechSynthesis.cancel();SPK=null}
@@ -1724,6 +1724,8 @@ document.addEventListener('keydown',e=>{if(tab!=='cards'||/INPUT|TEXTAREA|SELECT
  if(e.key==='ArrowLeft'){fi++;fFlip=false;render(true);($('#fc')||$('[data-f="round"]'))?.focus()}
  if(e.key==='ArrowRight'&&fi>0){fi--;fFlip=false;render(true);$('#fc')?.focus()}});
 go();
+/* every link to another site opens in a new tab */
+document.addEventListener('click',e=>{const l=e.target.closest('a[href]');if(!l||l.target||e.defaultPrevented)return;let u;try{u=new URL(l.href,location.href)}catch(err){return}if(!/^https?:$/.test(u.protocol)||u.origin===location.origin)return;l.target='_blank';l.rel='noopener'},true);
 /* refresh countdowns when the app is reopened on a new day */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const n=new Date();if(ds(new Date(n.getFullYear(),n.getMonth(),n.getDate()))!==TODAY)location.reload()}});
 /* ===== fun: "Who wants to be a millionaire", focus mode, medals ===== */
