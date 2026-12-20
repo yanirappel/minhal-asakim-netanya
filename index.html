@@ -167,7 +167,7 @@ body.fovopen{overflow:hidden}
 .fov .fx{min-height:0;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer}
 .fov .fx:hover{background:rgba(255,255,255,.22)}
 .fov button{font:inherit}
-.fov-med,.fov-wr{background:rgba(8,10,40,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.fov-med,.fov-wr,.fov-share{background:rgba(8,10,40,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
 .fwin{background:var(--sur);color:var(--ink);border-radius:22px;padding:20px;width:min(860px,100%);box-shadow:0 30px 80px rgba(0,0,0,.4)}
 .fwin .fx{background:var(--bg);color:var(--ink);border-color:var(--line)}
 .fhd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.fhd h2{margin:0;font-size:1.35rem}.fhd h2 small{font-size:.85rem;color:var(--mut);font-weight:500;margin-inline-start:8px}
@@ -365,7 +365,33 @@ body.fovopen{overflow:hidden}
 .wri .wn{font-size:.72rem;opacity:.8}
 .wrw h2 small{white-space:nowrap}.wrnote{margin:14px 0 0;font-size:.86rem;color:var(--mut)}
 @media(max-width:640px){.wrb{grid-template-columns:1fr}.wrp{position:static}.wrp canvas{width:140px;height:319px}.wrg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* what did I miss */
+.misss{padding:22px 0 0;transition:opacity .35s,transform .35s}.misss.out{opacity:0;transform:translateY(-8px)}
+body.incourse .misss,body.nosem .misss{display:none!important}
+.msc{border-radius:20px;padding:16px 18px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 12%,var(--sur)),var(--sur));border:1px solid color-mix(in srgb,var(--ac) 30%,var(--line))}
+.msh{display:flex;gap:12px;align-items:center}.msh>div{flex:1}.msh b{display:block;font-size:1.08rem}.msh small{color:var(--mut);font-size:.84rem}
+.mse{font-size:2rem;display:inline-block;animation:msWave 2.4s ease-in-out 1}
+@keyframes msWave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
+.msok{flex:none}
+.msl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:12px}
+.msr{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--sur);border:1px solid var(--line);border-inline-start:4px solid var(--c);color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.msr:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,24,80,.1)}
+.msi{font-size:1.25rem;line-height:1.3;flex:none;width:1.7em;text-align:center}.mst{font-size:.92rem;line-height:1.4}.mst small{display:block;color:var(--mut);font-size:.78rem;margin-top:2px}
+.msg2{margin:14px 0 0;font-weight:700;font-size:.9rem;color:var(--mut)}.msm{align-self:center;color:var(--mut);font-size:.85rem;padding:0 6px}
+@media(prefers-reduced-motion:reduce){.mse{animation:none}}
+/* offline */
+.offp{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#f2b134;color:#2a1d00;font-weight:700;font-size:.82rem;white-space:nowrap;flex:none}
+.offp[hidden]{display:none}
+@media(max-width:700px){.offp span{display:none}}
+.offok{display:block;margin-top:6px;opacity:.85}
+/* share as image */
+.shw{max-width:560px}.shp{display:grid;gap:14px;justify-items:center}
+.shp img{width:100%;max-height:62vh;object-fit:contain;border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.25);background:#eee}
+.shb{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.shb a,.shb button{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.shd:not(.prim){padding:10px 16px;border-radius:12px;border:1px solid var(--line);color:var(--ink);background:var(--sur)}
+.shn{margin:0;color:var(--mut);font-size:.86rem;text-align:center}.shl{padding:60px 0;color:var(--mut)}
 </style>
+<section class="misss" aria-label="מה חדש" hidden><div class="w" id="miss"></div></section>
 <section class="pexs" aria-label="אחרי המבחן" hidden><div class="w" id="pex"></div></section>
 <section class="fun" aria-label="משחקים וכלים"><div class="w"><div class="funr">
 <button class="funb" data-fun="mil"><span class="fe" aria-hidden="true">💰</span><span><b>מי רוצה להיות מיליונר</b><small>15 שאלות מהחומר – האווטאר מנחה</small></span></button>
@@ -1605,11 +1631,12 @@ function overview(c){
   ${l.ex&&l.ex.length?`<div class="ls exm"><h5>${I('note')}דוגמאות מהשיעור</h5><ul>${l.ex.map(p=>`<li>${p}</li>`).join('')}</ul></div>`:''}
   ${l.task&&l.task.length?`<div class="ls tsk"><h5>${I('plan')}מטלות והודעות</h5><ul>${l.task.map(p=>`<li>${p}</li>`).join('')}</ul></div>`:''}
   ${(l.cards||[]).length||(l.quiz||[]).length?`<div class="ls prc"><h5>${I('card')}נוסף לתרגול</h5><p>${(l.cards||[]).length} כרטיסיות ו־${(l.quiz||[]).length} שאלות מההרצאה הזו נוספו ללשוניות "כרטיסיות" ו"תרגול".</p></div>`:''}
+  <div style="margin-top:10px"><button class="sp" data-shimg="l:${c.lec.indexOf(l)}" aria-label="שיתוף סיכום ההרצאה כתמונה">📤 שתף כתמונה</button></div>
   <p class="mut" style="font-size:.78rem;margin:8px 0 0">נכתב מכתוביות אוטומטיות של ההקלטה – ייתכנו אי־דיוקים.</p></div></details>`).join('');
  h+=`<div class="ph"><h3>נושאי הקורס</h3><span class="mut">חזרת על ${got} מתוך ${tot} נושאים שנלמדו</span></div><div class="pp" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${got}"><i style="width:${tot?got/tot*100:0}%"></i></div>`;
  h+=typeof explainAll==='function'?explainAll(c):'';
  let k=0;
- h+=c.topics.map((t,i)=>{const num=t.later?'·':++k;const n=nt[i]||'';return `<details class="tp ${dn[i]?'done':''} ${t.later?'later':''}" ${opened.has(i)?'open':''}><summary><span class="n">${dn[i]?'✓':num}</span><span><span class="wk">${esc(t.w)}${t.later?' · טרם נלמד':''}${n?' · יש הערה':''}</span><br><span class="tt">${esc(t.t)}</span></span>${I('chev','chev')}</summary><div class="bd"><ul>${t.p.map(p=>`<li>${p}</li>`).join('')}</ul><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${t.later?'':`<label><input type="checkbox" data-t="${i}" ${dn[i]?'checked':''}> חזרתי על הנושא</label>`}<button class="sp" data-tts="${i}" aria-label="השמע את הסיכום של ${esc(t.t)}">${I('vol')}השמע</button></div><details class="note" ${n?'open':''}><summary>${I('note')}הערות שלי</summary><textarea data-n="${i}" aria-label="הערות שלי על ${esc(t.t)}" placeholder="מה חשוב לזכור, מה לא הבנתי, דוגמה מהשיעור…">${esc(n)}</textarea><span class="saved" aria-live="polite"></span></details></div></details>`}).join('');
+ h+=c.topics.map((t,i)=>{const num=t.later?'·':++k;const n=nt[i]||'';return `<details class="tp ${dn[i]?'done':''} ${t.later?'later':''}" ${opened.has(i)?'open':''}><summary><span class="n">${dn[i]?'✓':num}</span><span><span class="wk">${esc(t.w)}${t.later?' · טרם נלמד':''}${n?' · יש הערה':''}</span><br><span class="tt">${esc(t.t)}</span></span>${I('chev','chev')}</summary><div class="bd"><ul>${t.p.map(p=>`<li>${p}</li>`).join('')}</ul><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${t.later?'':`<label><input type="checkbox" data-t="${i}" ${dn[i]?'checked':''}> חזרתי על הנושא</label>`}<button class="sp" data-tts="${i}" aria-label="השמע את הסיכום של ${esc(t.t)}">${I('vol')}השמע</button>${t.later?'':`<button class="sp" data-shimg="t:${i}" aria-label="שיתוף הסיכום של ${esc(t.t)} כתמונה">📤 שתף כתמונה</button>`}</div><details class="note" ${n?'open':''}><summary>${I('note')}הערות שלי</summary><textarea data-n="${i}" aria-label="הערות שלי על ${esc(t.t)}" placeholder="מה חשוב לזכור, מה לא הבנתי, דוגמה מהשיעור…">${esc(n)}</textarea><span class="saved" aria-live="polite"></span></details></div></details>`}).join('');
  return h;
 }
 /* flashcards with boxes: 0 new,1 learning,2 known */
@@ -2175,6 +2202,115 @@ const WR=(()=>{
  if(location.hash==='#wrtest')window.__AV=AV;
  setTimeout(()=>{check();drawCount();kick()},300);
  return {open,check,kick,draw:drawCount,_paint:paint,_worn:worn}})();
+
+/* ===== "what did I miss?", offline mode, share a summary as an image ===== */
+
+/* ---------- 1. what did I miss since my last visit ---------- */
+const MISS=(()=>{
+ const snap=()=>{const L=[],A={},M=[],T=[];
+  for(const k in LEC)for(const l of LEC[k]||[])L.push(k+'|'+l.d+'|'+l.t);
+  for(const a of ASG)A[a.id]=(a.d||'')+'|'+(a.tm||'');
+  for(const k in MAT)for(const m of MAT[k]||[])M.push(k+'|'+m);
+  for(const c of C)for(const t of c.topics||[])if(!t.later)T.push(c.k+'|'+t.t);
+  return {L,A,M,T}};
+ const prevVisit=store.get('lastvisit',0);store.set('lastvisit',Date.now());
+ const awayD=prevVisit?Math.floor((Date.now()-prevVisit)/864e5):0;
+ function diff(){const old=store.get('seensnap',null),now=snap();if(!old){store.set('seensnap',now);return null}
+  const has=new Set;const out=[];
+  const oL=new Set(old.L),oM=new Set(old.M),oT=new Set(old.T);
+  for(const k in LEC)for(const l of LEC[k]||[])if(!oL.has(k+'|'+l.d+'|'+l.t)){const c=byK(k);if(c)out.push({g:'lec',c,ic:'🎙️',t:`סיכום הרצאה חדש: <b>${esc(l.t)}</b>`,s:pd0(l.d)})}
+  for(const c of C)for(const t of c.topics||[])if(!t.later&&!oT.has(c.k+'|'+t.t))out.push({g:'top',c,ic:'📖',t:`נושא חדש בסיכומים: <b>${esc(t.t)}</b>`,s:t.w});
+  for(const a of ASG){const c=byK(a.k);if(!c)continue;const v=(a.d||'')+'|'+(a.tm||'');
+   if(!(a.id in old.A))out.push({g:'asg',c,ic:'📝',t:`מטלה חדשה: <b>${esc(a.t)}</b>`,s:a.d?'להגשה עד '+pd0(a.d):'המועד יפורסם'});
+   else if(old.A[a.id]!==v&&a.d)out.push({g:'asg',c,ic:'⏰',t:`מועד עודכן: <b>${esc(a.t)}</b>`,s:'עכשיו עד '+pd0(a.d)+(a.tm?' '+a.tm:'')})}
+  const nm={};for(const k in MAT)for(const m of MAT[k]||[])if(!oM.has(k+'|'+m))(nm[k]=nm[k]||[]).push(m);
+  for(const k in nm){const c=byK(k);if(c)out.push({g:'mat',c,ic:'📂',t:nm[k].length===1?`קובץ חדש במודל: <b>${esc(nm[k][0])}</b>`:`<b>${nm[k].length} קבצים חדשים</b> במודל`,s:nm[k].length>1?nm[k].slice(0,3).map(esc).join(' · ')+(nm[k].length>3?' …':''):''})}
+  return out}
+ function soon(){const D=store.get('asg_done',{}),L=[];
+  for(const a of ASG){if(!a.d||(D[a.id]!=null?D[a.id]:a.sub))continue;const n=days(a.d);const c=byK(a.k);if(c&&n>=0&&n<=7)L.push({c,n,ic:'📌',t:`<b>${esc(a.t)}</b>`,s:n===0?'היום!':n===1?'מחר':'בעוד '+dw(n)})}
+  for(const c of C){const x=act(c);if(!x)continue;const n=days(x.d);if(n>=0&&n<=14)L.push({c,n,ic:'🎯',t:`מבחן ב<b>${esc(c.name)}</b>`,s:n===0?'היום!':n===1?'מחר':'בעוד '+dw(n)})}
+  return L.sort((a,b)=>a.n-b.n)}
+ let said=false;
+ function draw(){const el=$('#miss');if(!el)return;const sec=el.closest('.misss');if(!C.length){sec?.setAttribute('hidden','');return}
+  const N=diff()||[],S=(N.length||awayD>=2)?soon():[];
+  if(!N.length&&!(awayD>=2&&S.length)){el.innerHTML='';sec?.setAttribute('hidden','');return}
+  sec?.removeAttribute('hidden');
+  const when=awayD<=0?'מאז הביקור הקודם':awayD===1?'מאז אתמול':`מאז הביקור הקודם (לפני ${dw(awayD)})`;
+  const row=x=>`<a class="msr" href="#${x.c.id}" style="${cv(x.c.k)}"><span class="msi" aria-hidden="true">${x.ic}</span><span class="mst">${x.t}${x.s?`<small>${esc(x.c.name)} · ${x.s}</small>`:`<small>${esc(x.c.name)}</small>`}</span></a>`;
+  el.innerHTML=`<div class="msc"><div class="msh"><span class="mse" aria-hidden="true">👋</span><div><b>${N.length?`${N.length===1?'דבר אחד חדש':N.length+' דברים חדשים'} ${when}`:'ברוך שובך!'}</b><small>${N.length?'כדי שלא תפספס כלום':'הנה מה שמחכה לך בימים הקרובים'}</small></div><button class="prim msok" data-miss="ok">הבנתי ✓</button></div>
+   ${N.length?`<div class="msl">${N.slice(0,8).map(row).join('')}${N.length>8?`<div class="msm">ועוד ${N.length-8}…</div>`:''}</div>`:''}
+   ${S.length?`<div class="msg2">בימים הקרובים</div><div class="msl">${S.slice(0,4).map(row).join('')}</div>`:''}</div>`;
+  if(!said&&N.length){said=true;setTimeout(()=>{AV&&AV.act('wave',`ברוך שובך, יניר! 👋 יש <b>${N.length===1?'דבר חדש אחד':N.length+' דברים חדשים'}</b> מאז שהיית פה – ריכזתי לך למעלה.`,1)},2200)}}
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-miss]');if(b){store.set('seensnap',snap());const s=$('.misss');if(s){s.classList.add('out');setTimeout(()=>{s.classList.remove('out');draw()},350)}return}
+  if(e.target.closest('.msr'))store.set('seensnap',snap())});
+ return {draw}})();
+
+/* ---------- 2. offline ---------- */
+(()=>{const tools=document.querySelector('.htools .tools');let pill=null;
+ function set(off,announce){if(!pill&&tools){pill=document.createElement('span');pill.className='offp';pill.setAttribute('role','status');pill.innerHTML='📴 <span>בלי אינטרנט · הכל זמין</span>';tools.prepend(pill)}
+  if(pill)pill.hidden=!off;document.body.classList.toggle('offline',off);
+  if(announce&&AV)AV.say(off?'אין אינטרנט כרגע 📴 – לא נורא: כל הסיכומים, הכרטיסיות והתרגול זמינים לך גם ככה.':'חזרנו לאינטרנט ✓',4200)}
+ set(!navigator.onLine,false);addEventListener('offline',()=>set(true,true));addEventListener('online',()=>set(false,true));
+ /* footer note once the site is stored on the device */
+ if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(()=>{const f=document.querySelector('footer .w');if(f&&!f.querySelector('.offok')){const s=document.createElement('span');s.className='offok';s.textContent=' ✓ האתר שמור במכשיר וזמין גם בלי אינטרנט (סיכומים, כרטיסיות, תרגול ומבחנים לדוגמה).';f.appendChild(s)}}).catch(()=>{})})();
+
+/* ---------- 3. share a summary as an image ---------- */
+const SHARE=(()=>{
+ const dec=h=>{const d=document.createElement('textarea');d.innerHTML=h;return d.value};
+ const strip=h=>dec(String(h).replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'')).replace(/\s+/g,' ').trim();
+ /* a bullet: bold lead (if it opens with <b>…</b>) + rest */
+ function split(h){const m=String(h).match(/^\s*<b>([\s\S]*?)<\/b>\s*([\s\S]*)$/);return m?{b:strip(m[1]),r:strip(m[2])}:{b:'',r:strip(h)}}
+ function wrap(ctx,parts,maxW){/* parts: [{t,font}] → lines of runs */const words=[];for(const p of parts){if(!p.t)continue;for(const w of p.t.split(' '))if(w)words.push({w,font:p.font,col:p.col})}
+  const lines=[];let cur=[],wsum=0;const sp=f=>{ctx.font=f;return ctx.measureText(' ').width};
+  const runs=ws=>{const r=[];for(const x of ws){const l=r[r.length-1];if(l&&l.font===x.font)l.t+=' '+x.w;else r.push({t:x.w,font:x.font,col:x.col})}return r};
+  const width=ws=>runs(ws).reduce((s,r,i)=>{ctx.font=r.font;return s+ctx.measureText(r.t).width+(i?sp(r.font):0)},0);
+  for(const x of words){const tryW=width(cur.concat(x));if(cur.length&&tryW>maxW){lines.push(runs(cur));cur=[x]}else cur.push(x)}if(cur.length)lines.push(runs(cur));return lines}
+ function drawLine(ctx,runs,xR,y){let x=xR;ctx.direction='rtl';ctx.textAlign='right';runs.forEach((r,i)=>{ctx.font=r.font;ctx.fillStyle=r.col;if(i)x-=ctx.measureText(' ').width;ctx.fillText(r.t,x,y);x-=ctx.measureText(r.t).width})}
+ const rr=(ctx,x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
+ async function render(d){await Promise.all(['700 52px Rubik','600 30px Rubik','400 33px Assistant','700 33px Assistant'].map(f=>document.fonts.load(f).catch(()=>{})));
+  const W=1080,P=64,IN=48,col=COL[d.c.k]||'#4f6bed';const m=document.createElement('canvas').getContext('2d');
+  const fT='700 56px Rubik, Assistant, sans-serif',fB='400 34px Assistant, sans-serif',fBb='700 34px Assistant, sans-serif',LH=50,TW=W-2*P-2*IN-40;
+  const title=wrap(m,[{t:d.title,font:fT,col:'#14183a'}],W-2*P-40);
+  /* layout: section headers + bullets; stop before the card gets too tall */
+  const OPS=[];let h=0,more=0;
+  for(const sec of d.secs){if(sec.h)OPS.push({hdr:sec.h,h:62});for(const it of sec.items){const s=split(it);const L=wrap(m,[{t:s.b,font:fBb,col},{t:s.r,font:fB,col:'#2a2f4a'}],TW);OPS.push({L,h:L.length*LH+24})}}
+  const keep=[];for(const o of OPS){if(more||h+o.h>1250){if(o.L)more++;continue}keep.push(o);h+=o.h}while(keep.length&&keep[keep.length-1].hdr){h-=keep.pop().h}
+  const FOOT=270,ph=IN+h-24+IN+(more?56:0);const H=P+56+30+title.length*68+28+ph+FOOT;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const g=x.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,col);g.addColorStop(1,'#14183a');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.globalAlpha=.08;x.fillStyle='#fff';for(let i=0;i<14;i++){x.beginPath();x.arc((i*173)%W,(i*311)%H,30+(i*37)%90,0,7);x.fill()}x.globalAlpha=1;
+  /* label + title */
+  x.font='600 30px Rubik, sans-serif';x.direction='rtl';x.textAlign='right';const lab=d.label;const lw=x.measureText(lab).width+44;
+  rr(x,W-P-lw,P,lw,56,28);x.fillStyle='rgba(255,255,255,.18)';x.fill();x.fillStyle='#fff';x.fillText(lab,W-P-22,P+39);
+  let y=P+56+30+52;title.forEach(l=>{drawLine(x,l.map(r=>({...r,col:'#fff'})),W-P,y);y+=68});y+=28-52+16;
+  /* white panel */
+  rr(x,P,y,W-2*P,ph,34);x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=30;x.shadowOffsetY=10;x.fill();x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
+  let yy=y+IN+30;const xr=W-P-IN;
+  for(const o of keep){if(o.hdr){x.font='700 30px Rubik, sans-serif';x.fillStyle=col;x.direction='rtl';x.textAlign='right';x.fillText(o.hdr,xr,yy);yy+=62;continue}
+   x.fillStyle=col;x.beginPath();x.arc(xr-8,yy-11,8,0,7);x.fill();o.L.forEach(l=>{drawLine(x,l,xr-32,yy);yy+=LH});yy+=24}
+  if(more){x.font='600 28px Rubik, sans-serif';x.fillStyle='#8a8fa8';x.direction='rtl';x.textAlign='right';x.fillText(`…ועוד ${more} נקודות באתר`,xr-32,yy+6)}
+  /* footer with the avatar (in his current outfit) peeking from the bottom corner */
+  const fy=y+ph+70;x.direction='rtl';x.textAlign='right';x.font='700 34px Rubik, sans-serif';x.fillStyle='#fff';x.fillText('📚 מהסיכומים שלי',W-P,fy+20);
+  x.font='400 27px Assistant, sans-serif';x.fillStyle='rgba(255,255,255,.78)';x.fillText(`${d.c.name} · מינהל עסקים, מכללת נתניה`,W-P,fy+62);
+  try{const av=new Image();av.src='art/av_idle.webp';await av.decode();const c2=document.createElement('canvas');c2.width=360;c2.height=820;const c2x=c2.getContext('2d');c2x.drawImage(av,0,100,360,720);
+   if(typeof WR!=='undefined'&&WR._paint){const c3=document.createElement('canvas');c3.width=360;c3.height=820;WR._paint(c3,'idle',0,null);c2x.drawImage(c3,0,0)}
+   const dh=250,sc=dh/150;x.drawImage(c2,0,20,360,300,P-30,H-dh,180*sc,dh)}catch(e){}
+  return cv}
+ function data(kind,i){const c=C.find(x=>x.id===cur);if(!c)return null;
+  if(kind==='t'){const t=c.topics[i];if(!t)return null;return {c,label:`${c.name} · ${t.w}`,title:strip(t.t),secs:[{h:'',items:t.p}]}}
+  const l=(c.lec||[])[i];if(!l)return null;return {c,label:`${c.name} · הרצאה ${pd0(l.d)}`,title:strip(l.t),secs:[...(l.hl&&l.hl.length?[{h:'⭐ המרצה הדגיש',items:l.hl.slice(0,3)}]:[]),{h:'עיקרי השיעור',items:l.sum}]}}
+ const fname=d=>(d.c.name+' - '+d.title).replace(/[\\/:*?"<>|#&']/g,'').replace(/\s+/g,' ').slice(0,70)+'.png';
+ async function open(kind,i){const d=data(kind,i);if(!d)return;const ov=FUN.ov('share',`<div class="fwin shw"><div class="fhd"><h2>📤 שיתוף כתמונה</h2><button class="fx" data-fun="close" aria-label="סגירה">✕</button></div><div class="shp"><div class="shl">מכין את התמונה…</div></div></div>`);
+  let cv;try{cv=await render(d)}catch(e){ov.querySelector('.shp').innerHTML='<div class="shl">לא הצלחתי ליצור את התמונה 😕</div>';return}
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob||!document.body.contains(ov))return;const url=URL.createObjectURL(blob),file=new File([blob],fname(d),{type:'image/png'});
+  const can=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  ov.querySelector('.shp').innerHTML=`<img src="${url}" alt="תמונת הסיכום: ${esc(d.title)}"><div class="shb">${can?'<button class="prim" data-sh="share">📤 שתף (וואטסאפ ועוד)</button>':''}<a class="${can?'':'prim '}shd" href="${url}" download="${esc(fname(d))}">⬇️ הורד תמונה</a><button data-sh="copy" hidden>📋 העתק</button></div><p class="shn">${can?'בוחרים וואטסאפ ושולחים לחברים מהקורס.':'אחרי ההורדה אפשר לשלוח את התמונה בוואטסאפ.'}</p>`;
+  if(navigator.clipboard&&window.ClipboardItem){const cb=ov.querySelector('[data-sh="copy"]');cb.hidden=false;cb.onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);cb.textContent='✓ הועתק';}catch(e){cb.textContent='לא הצליח'}}}
+  const sb=ov.querySelector('[data-sh="share"]');if(sb)sb.onclick=async()=>{try{await navigator.share({files:[file],title:d.title})}catch(e){}};
+  FUN.stat&&FUN.stat('shares',1)}
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-shimg]');if(!b)return;e.preventDefault();const [k,i]=b.dataset.shimg.split(':');open(k,+i)});
+ return {open,_render:render,_data:data}})();
+setTimeout(()=>{try{MISS.draw()}catch(e){}},0);
 
 go();
 }
