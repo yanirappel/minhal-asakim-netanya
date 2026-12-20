@@ -1138,7 +1138,7 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
   const fig=el.querySelector('.fig');const SAF=/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* clips: real animation from Gemini video; webm with alpha (Chrome/Android/Firefox) or animated webp (Safari).
      A breathing idle loop runs underneath; every clip starts and ends on the same frame, so the switches are seamless. */
-  const CLIPS={idle:{ms:3333},wave:{ms:6542},thumbs:{ms:7167},wink:{ms:1458}};const blobs={};const V={};
+  const CLIPS={idle:{ms:3333},wave:{ms:6542},thumbs:{ms:7167},wink:{ms:1458},clap:{ms:6875},think:{ms:7000}};const blobs={};const V={};
   const src=(n,ext)=>'art/av_'+n+(ext==='webm'?'.webm':'_anim.webp');
   function layer(n){if(V[n])return V[n];let x;if(!SAF){x=document.createElement('video');x.muted=true;x.playsInline=true;x.preload='auto';x.src=src(n,'webm');x.disablePictureInPicture=true}else{x=document.createElement('img');x.alt=''}
    x.className='ly';x.dataset.c=n;x.setAttribute('aria-hidden','true');fig.appendChild(x);return V[n]=x}
@@ -1171,12 +1171,14 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
    wave(msg,u){if(msg)say(msg,dur(msg,6500));clip('wave',u)},
    thumbs(msg){if(msg)say(msg,dur(msg,4200));clip('thumbs',1)},
    wink(msg){if(msg)say(msg,dur(msg,4000));clip('wink',0)},
-   cheer(msg){if(msg)say(msg,dur(msg,6000));confetti();clip('thumbs',1)}
+   clap(msg){if(msg)say(msg,dur(msg,5000));clip('clap',0)},
+   think(msg,u){if(msg)say(msg,dur(msg,5000));clip('think',u?1:0)},
+   cheer(msg){if(msg)say(msg,dur(msg,6000));confetti();clip('clap',1)}
   };
   const dur=(h,m)=>m;
   function doAct(name,...a){(ACTS[name]||ACTS.wave)(...a)}
   /* reactions to what you do on the site */
-  function react(ok){if(!live())return;if(ok){run++;if(run%5===0)doAct('cheer',`<b>${run} תשובות נכונות ברצף!</b> 🔥🔥`);else if(run%3===0)doAct('cheer',`${run} ברצף! ${pick(PR)}`);else doAct('thumbs',pick(PR))}else{run=0;say(pick(EN),4200)}}
+  function react(ok){if(!live())return;if(ok){run++;if(run%5===0)doAct('cheer',`<b>${run} תשובות נכונות ברצף!</b> 🔥🔥`);else if(run%3===0)doAct('cheer',`${run} ברצף! ${pick(PR)}`);else doAct('thumbs',pick(PR))}else{run=0;doAct('think',pick(EN),1)}}
   function done(kind,extra){if(!live())return;
    if(kind==='daily'){const st=store.get('dstreak',{n:1});doAct('cheer',`סיימת את החזרה היומית! ${st.n>1?`<b>${st.n} ימים ברצף</b> 🔥`:'🔥'}`)}
    else if(kind==='asg')doAct('cheer',`הוגש! ✔ ${extra?'<b>'+esc(extra)+'</b> ':''}מאחוריך.`);
@@ -1212,16 +1214,16 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
    let r=Math.random()*opts.reduce((a,o)=>a+o[1],0),k='idle';for(const o of opts){if((r-=o[1])<0){k=o[0];break}}
    if(k===lastK&&k!=='joke')k='joke';lastK=k;
    if(k==='talk'){const L=inC&&courseLine()?[courseLine()]:lines().slice(1);const m=pick(L.length?L:lines());doAct(Math.random()<.5?'wave':'wink',m)}
-   else if(k==='fact'){const f=fact();doAct(pick(['wink','wave']),f||pick(TIPS))}
+   else if(k==='fact'){const f=fact();doAct('think',f||pick(TIPS))}
    else if(k==='tip')doAct(Math.random()<.5?'thumbs':'wink',pick(TIPS));
-   else if(k==='joke')doAct(pick(['wink','wink','thumbs','wave']),joke());
+   else if(k==='joke')doAct(pick(['wink','wink','thumbs','wave','think','clap']),joke());
    else if(k==='hype')doAct('thumbs',pick(HYPE));
    else if(k==='wink')doAct('wink',pick(['😉','רק בודק שאתה ער 😉','אני פה 😄']));
-   else if(k==='still')clip(pick(['wink','wave']),0)}
+   else if(k==='still')clip(pick(['wink','wave','clap','think']),0)}
   function loop(){clearTimeout(nT);nT=setTimeout(()=>{auto();loop()},el.classList.contains('talk')?1000:3500+Math.random()*4000)}
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')away=Date.now();else if(away&&Date.now()-away>5*60e3&&!el.hidden&&!qz){away=0;setTimeout(()=>doAct('wave','ברוך שובך, יניר! 👋 ממשיכים מאיפה שעצרנו?'),600)}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qz){el.classList.remove('talk','quiz');qz=null}});
-  const start=()=>{el.classList.add('in');idleGo();setTimeout(()=>doAct('wave',lines()[0],1),900);loop();setTimeout(()=>['wave','thumbs','wink'].forEach(layer),4000)};
+  const start=()=>{el.classList.add('in');idleGo();setTimeout(()=>doAct('wave',lines()[0],1),900);loop();setTimeout(()=>['wave','thumbs','wink','clap','think'].forEach(layer),4000)};
   const im=el.querySelector('img.i');(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>setTimeout(start,700));
   return {act:doAct,say,react,done,quiz,ACTS}})();
 /* ===== backup / transfer ===== */
