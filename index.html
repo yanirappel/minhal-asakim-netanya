@@ -189,8 +189,10 @@ body.fovopen{overflow:hidden}
 .mil{min-height:100%;display:flex;flex-direction:column;padding:14px clamp(12px,3vw,32px) 24px}
 .milTop{display:flex;justify-content:space-between;align-items:center}
 .milT{font-size:1.15rem;letter-spacing:.3px}.milT b{color:#f6c84c}
-.milBody{flex:1;display:grid;grid-template-columns:150px minmax(0,1fr) 210px;gap:18px;align-items:end;max-width:1180px;width:100%;margin:10px auto 0}
-.milHost{align-self:end;display:flex;justify-content:center;padding-top:150px;position:relative}
+.milBody{flex:1;display:grid;grid-template-columns:240px minmax(0,1fr) 210px;gap:18px;align-items:end;max-width:1180px;width:100%;margin:10px auto 0}
+.milHost{align-self:end;display:flex;justify-content:center;padding-top:190px;position:relative}
+.fov-mil #av.hosted .bub{right:-56px;max-width:226px;width:max-content}
+.fov-mil #av.hosted .tail{right:calc(48% - 8px)}
 .milStage{align-self:center;display:flex;flex-direction:column;gap:14px;min-width:0}
 .milIntro{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;padding:10px}
 .milLogo{width:200px;height:200px;border-radius:50%;display:grid;place-items:center;align-content:center;background:radial-gradient(circle at 50% 35%,#3949d6,#0d1466 70%);border:4px solid #f6c84c;box-shadow:0 0 40px rgba(246,200,76,.35),inset 0 0 30px rgba(0,0,0,.4)}
@@ -241,14 +243,14 @@ body.fovopen{overflow:hidden}
 .milLad li.safe{color:#fff;font-weight:800}
 .milLad li.done{opacity:.45}
 .milLad li.cur{background:#f6c84c;color:#1a1a40}.milLad li.cur span{color:#1a1a40;opacity:1}
-@media(max-width:900px){.milBody{grid-template-columns:96px minmax(0,1fr);align-items:start}.milLadW{grid-column:1/-1;order:3}
+@media(max-width:900px){.milBody{grid-template-columns:230px minmax(0,1fr);align-items:start}.milLadW{grid-column:1/-1;order:3}
  .milLad{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:.74rem;padding:6px}.milLad li{padding:2px 6px}.milLad li span{display:none}
  .milLogo{width:150px;height:150px}}
-@media(max-width:760px){.milBody{grid-template-columns:minmax(0,1fr)}.mil{padding-bottom:150px}
- .milHost{position:fixed;left:6px;bottom:6px;padding:0;z-index:5}
- .fov-mil #av.hosted{width:66px;height:132px}
- .fov-mil #av.hosted .bub{right:auto;left:78%;bottom:58%;transform-origin:0 100%;max-width:min(250px,calc(100vw - 90px));font-size:.82rem}
- .fov-mil #av.hosted .tail{right:auto;left:calc(78% - 9px);bottom:calc(58% + 6px);width:10px;height:12px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+@media(max-width:760px){.milBody{grid-template-columns:minmax(0,1fr);gap:8px}
+ .milHost{position:relative;height:126px;padding:0;justify-content:flex-start;align-self:stretch}
+ .fov-mil #av.hosted{width:62px;height:124px}
+ .fov-mil #av.hosted .bub{right:calc(100% + 12px);left:auto;bottom:auto;top:6px;width:max-content;max-width:calc(100vw - 110px);transform-origin:100% 0;font-size:.84rem}
+ .fov-mil #av.hosted .tail{right:calc(100% + 3px);left:auto;bottom:auto;top:22px;width:10px;height:14px;clip-path:polygon(0 0,100% 50%,0 100%)}
  .milO{grid-template-columns:1fr}.mo{border-radius:16px}}
 /* ===== focus ===== */
 .fov-focus{background:radial-gradient(ellipse at 30% 20%,#1d2a6b 0%,#0b1033 50%,#050719 100%);transition:opacity .3s,background 1s}
