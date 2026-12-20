@@ -149,6 +149,151 @@ body:not(.incourse) .homeb{background:#fff;color:var(--hero)}body:not(.incourse)
 .cal a{font-size:.82rem;border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
 .cal svg{width:15px;height:15px}
 </style>
+
+<style>
+/* ===== fun strip ===== */
+.fun{padding:22px 0 0}.funr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.funb{display:flex;gap:12px;align-items:center;text-align:start;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--sur);color:var(--ink);font:inherit;cursor:pointer;min-height:0;transition:transform .15s,box-shadow .15s,border-color .15s}
+.funb:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,24,80,.12);border-color:var(--ac)}
+.funb .fe{font-size:1.9rem;line-height:1;flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.funb b{display:block;font-size:1rem}.funb small{display:block;color:var(--mut);font-size:.82rem;margin-top:2px}
+body.incourse .fun{display:none}
+@media(max-width:760px){.funr{grid-template-columns:1fr}.funb{padding:11px 14px}.funb .fe{width:44px;height:44px;font-size:1.6rem}}
+/* ===== full-screen layer ===== */
+body.fovopen{overflow:hidden}
+.fov{position:fixed;inset:0;z-index:300;overflow:auto;overscroll-behavior:contain;opacity:0;transition:opacity .3s;color:#fff;font-size:1rem}
+.fov.in{opacity:1}
+.fov .fx{min-height:0;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+.fov .fx:hover{background:rgba(255,255,255,.22)}
+.fov button{font:inherit}
+.fov-med{background:rgba(8,10,40,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.fwin{background:var(--sur);color:var(--ink);border-radius:22px;padding:20px;width:min(860px,100%);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.fwin .fx{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.fhd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.fhd h2{margin:0;font-size:1.35rem}.fhd h2 small{font-size:.85rem;color:var(--mut);font-weight:500;margin-inline-start:8px}
+.medg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.med{border:1px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--bg);filter:grayscale(1);opacity:.62}
+.med.ok{filter:none;opacity:1;background:linear-gradient(160deg,color-mix(in srgb,#f2b134 16%,var(--sur)),var(--sur));border-color:color-mix(in srgb,#f2b134 55%,var(--line))}
+.med .me{font-size:2.1rem;line-height:1.1}.med b{font-size:.92rem}.med small{font-size:.76rem;color:var(--mut);line-height:1.35}
+.med .md{font-size:.72rem;color:var(--mut);margin-top:3px}.med .mp{width:80%;height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:5px}.med .mp i{display:block;height:100%;background:var(--ac)}
+.ftoast{position:fixed;left:50%;bottom:22px;z-index:400;transform:translate(-50%,30px);opacity:0;transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .3s;background:#14183a;color:#fff;border-radius:16px;padding:11px 16px;box-shadow:0 14px 40px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center;max-width:min(460px,calc(100vw - 30px));font-size:.92rem}
+.ftoast.in{transform:translate(-50%,0);opacity:1}.ftoast .tm{font-size:1.8rem}.ftoast small{display:block;opacity:.75;font-size:.8rem}
+/* ===== avatar as host ===== */
+#av.hosted{margin:0;width:120px;height:240px;opacity:1;transform:none}
+#av.hosted .sign{display:none}
+#av.hosted::after{background:radial-gradient(rgba(0,0,0,.45),transparent 70%)}
+#av.hosted .bub{left:auto;right:30%;transform-origin:100% 100%;max-width:min(280px,calc(100vw - 60px))}
+#av.hosted .tail{left:auto;right:calc(48% - 8px)}
+.mo:disabled{opacity:1}
+/* ===== millionaire ===== */
+.fov-mil{background:radial-gradient(ellipse at 50% 0%,#2a3aa8 0%,#0c1150 45%,#05072a 100%)}
+.mil{min-height:100%;display:flex;flex-direction:column;padding:14px clamp(12px,3vw,32px) 24px}
+.milTop{display:flex;justify-content:space-between;align-items:center}
+.milT{font-size:1.15rem;letter-spacing:.3px}.milT b{color:#f6c84c}
+.milBody{flex:1;display:grid;grid-template-columns:150px minmax(0,1fr) 210px;gap:18px;align-items:end;max-width:1180px;width:100%;margin:10px auto 0}
+.milHost{align-self:end;display:flex;justify-content:center;padding-top:150px;position:relative}
+.milStage{align-self:center;display:flex;flex-direction:column;gap:14px;min-width:0}
+.milIntro{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;padding:10px}
+.milLogo{width:200px;height:200px;border-radius:50%;display:grid;place-items:center;align-content:center;background:radial-gradient(circle at 50% 35%,#3949d6,#0d1466 70%);border:4px solid #f6c84c;box-shadow:0 0 40px rgba(246,200,76,.35),inset 0 0 30px rgba(0,0,0,.4)}
+.milLogo span{font-size:2.8rem}.milLogo b{font-size:1.7rem;color:#f6c84c}.milLogo small{font-size:.78rem;opacity:.8}
+.milIntro p{max-width:520px;opacity:.9;line-height:1.6;margin:0}
+.milPick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.milPick button{min-height:0;border-radius:99px;padding:7px 14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.milPick button.on{background:#f6c84c;color:#1a1a40;border-color:#f6c84c;font-weight:700}
+.milGo,.fov .prim{min-height:0;border:0;border-radius:99px;padding:11px 26px;font-weight:800;background:linear-gradient(180deg,#ffd970,#e7a91e);color:#1a1a40;cursor:pointer;box-shadow:0 6px 18px rgba(231,169,30,.35)}
+.milGo{font-size:1.1rem;padding:13px 34px}
+.milBar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.milQn{opacity:.9}.milQn b{color:#f6c84c}
+.milLL{display:flex;gap:8px}.milLL button{min-height:0;width:58px;height:40px;border-radius:50%/60%;border:2px solid #8ea0ff;background:radial-gradient(#2a3aa8,#0c1150);color:#fff;font-weight:800;cursor:pointer;font-size:.95rem}
+.milLL button:disabled{opacity:.35;cursor:default;background:#1a1f55;text-decoration:line-through}
+.milQ{position:relative;border:2px solid #8ea0ff;border-radius:18px;padding:18px 20px;background:linear-gradient(180deg,#141c7a,#0a0f4d);box-shadow:0 0 0 4px rgba(142,160,255,.12)}
+.milC{position:absolute;top:-12px;inset-inline-start:18px;font-size:.75rem;padding:2px 10px;border-radius:99px;background:var(--c);color:#fff}
+.milQt{font-size:clamp(1.05rem,2.2vw,1.3rem);font-weight:700;line-height:1.5;text-align:center}
+.milO{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mo{min-height:0;display:flex;gap:8px;align-items:center;text-align:start;padding:12px 16px;border-radius:99px;border:2px solid #8ea0ff;background:linear-gradient(180deg,#141c7a,#0a0f4d);color:#fff;cursor:pointer;font-size:1rem;line-height:1.4;transition:background .2s,border-color .2s}
+.mo span{color:#f6c84c;font-weight:800;flex:none}
+.mo:hover:not(:disabled){border-color:#f6c84c}
+.mo.sel{background:linear-gradient(180deg,#ffb347,#e07b00);border-color:#ffd29a;color:#1a1a40}.mo.sel span{color:#1a1a40}
+.mo.ok{background:linear-gradient(180deg,#3ad07a,#159a4c);border-color:#a8f0c4;color:#fff;animation:milPulse .5s 3}.mo.ok span{color:#fff}
+.mo.no{background:linear-gradient(180deg,#e85a6c,#a81f33);border-color:#ffb3bf}
+.mo.gone{visibility:hidden}
+.mo:disabled{cursor:default}
+@keyframes milPulse{50%{filter:brightness(1.3)}}
+.milFb{min-height:20px}
+.milConf,.milNx{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.milConf button,.milNx button{min-height:0}
+.milConf button:not(.prim),.milNx button:not(.prim){border-radius:99px;padding:10px 20px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+.milWait{text-align:center;opacity:.85}
+.milOk,.milNo{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;line-height:1.55;font-size:.93rem}.milOk b:first-child{color:#7dffb0}.milNo b:first-child{color:#ff9fae}
+.milOk .milNx{margin-top:10px;justify-content:space-between}
+.milAud{display:flex;gap:14px;justify-content:center;align-items:flex-end;height:130px;padding-top:8px}
+.milAud div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:46px;gap:3px}
+.milAud i{display:block;width:30px;background:linear-gradient(180deg,#f6c84c,#e7a91e);border-radius:6px 6px 0 0;min-height:2px;animation:milGrow .8s ease-out}
+@keyframes milGrow{from{height:0}}
+.milAud b{font-size:.8rem}.milAud span{color:#f6c84c;font-weight:800}
+.milFoot{display:flex;justify-content:center}
+.milQuit{min-height:0;border-radius:99px;padding:8px 18px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;font-size:.9rem;opacity:.85}
+.milEnd{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.milWon{font-size:2rem;font-weight:800;color:#f6c84c}
+.milLadW{align-self:center}
+.milLad{list-style:none;margin:0;padding:10px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid rgba(142,160,255,.3);font-size:.88rem}
+.milLad li{display:flex;gap:10px;justify-content:space-between;padding:3px 10px;border-radius:8px;color:#f6c84c}
+.milLad li span{opacity:.7;color:#fff;min-width:20px}
+.milLad li.safe{color:#fff;font-weight:800}
+.milLad li.done{opacity:.45}
+.milLad li.cur{background:#f6c84c;color:#1a1a40}.milLad li.cur span{color:#1a1a40;opacity:1}
+@media(max-width:900px){.milBody{grid-template-columns:96px minmax(0,1fr);align-items:start}.milLadW{grid-column:1/-1;order:3}
+ .milLad{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:.74rem;padding:6px}.milLad li{padding:2px 6px}.milLad li span{display:none}
+ .milLogo{width:150px;height:150px}}
+@media(max-width:760px){.milBody{grid-template-columns:minmax(0,1fr)}.mil{padding-bottom:150px}
+ .milHost{position:fixed;left:6px;bottom:6px;padding:0;z-index:5}
+ .fov-mil #av.hosted{width:66px;height:132px}
+ .fov-mil #av.hosted .bub{right:auto;left:78%;bottom:58%;transform-origin:0 100%;max-width:min(250px,calc(100vw - 90px));font-size:.82rem}
+ .fov-mil #av.hosted .tail{right:auto;left:calc(78% - 9px);bottom:calc(58% + 6px);width:10px;height:12px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+ .milO{grid-template-columns:1fr}.mo{border-radius:16px}}
+/* ===== focus ===== */
+.fov-focus{background:radial-gradient(ellipse at 30% 20%,#1d2a6b 0%,#0b1033 50%,#050719 100%);transition:opacity .3s,background 1s}
+.fov-focus.brk{background:radial-gradient(ellipse at 30% 20%,#1d5a52 0%,#0b2a33 50%,#04140f 100%)}
+.foc{min-height:100%;display:flex;flex-direction:column;padding:14px clamp(12px,3vw,32px) 24px}
+.focTop{display:flex;justify-content:space-between;align-items:center}.focTag{opacity:.85}
+.focMain{flex:1;display:grid;grid-template-columns:170px minmax(0,460px);gap:70px;justify-content:center;align-items:end}
+.fov-focus #av.hosted .bub{right:-14px;max-width:220px}
+.focHost{display:flex;justify-content:center;padding-top:150px;position:relative}
+.focBox{align-self:center;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.focMode{font-size:1.05rem;opacity:.85;letter-spacing:.5px}
+.focRing{position:relative;width:min(300px,70vw);aspect-ratio:1}.focRing svg{width:100%;height:100%;transform:rotate(-90deg)}
+.focRing circle{fill:none;stroke-width:5}.focRing .tr{stroke:rgba(255,255,255,.12)}.focRing .pg{stroke:#8ea0ff;stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.fov-focus.brk .focRing .pg{stroke:#5fe0b0}
+.focClk{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(3rem,10vw,4.6rem);font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.focBtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.focBtns button:not(.prim),.seg2 button,.focSnd button{min-height:0;border-radius:99px;padding:9px 18px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.focBtns .prim{padding:11px 30px}
+.focOpts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.focOpts label{display:flex;gap:6px;align-items:center;font-size:.9rem;opacity:.9}
+.focOpts select{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:6px 8px;font:inherit;max-width:200px}
+.focOpts select option{color:#000}
+.seg2{display:flex;gap:4px}.seg2 button{padding:7px 13px}.seg2 button.on,.focSnd button.on{background:#fff;color:#0b1033;border-color:#fff;font-weight:700}
+.focSnd{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}.focSnd button{padding:7px 12px;font-size:.88rem;display:flex;gap:5px;align-items:center}
+.focSnd input{width:110px;accent-color:#8ea0ff}
+.focLog{font-size:.88rem;opacity:.75}
+@media(max-width:760px){.focMain{grid-template-columns:1fr;justify-items:center;gap:6px}.focHost{order:2;padding-top:110px}
+ .fov-focus #av.hosted{width:76px;height:152px}
+ .fov-focus #av.hosted .bub{right:auto;left:50%;transform:translateX(-50%);transform-origin:50% 100%}
+ .fov-focus #av.hosted.talk .bub{transform:translateX(-50%)}
+ .fov-focus #av.hosted .tail{right:auto;left:calc(50% - 8px)}}
+/* ===== exam sign ===== */
+#av .sign{position:absolute;left:50%;bottom:26%;transform:translateX(-50%) rotate(-4deg) scale(.6);opacity:0;z-index:4;background:#fff;color:#1b1e3a;border-radius:8px;padding:3px 7px;text-align:center;line-height:1.1;box-shadow:0 4px 12px rgba(10,14,60,.35);border:2px solid #f6c84c;transition:opacity .4s,transform .5s cubic-bezier(.2,1.4,.4,1);white-space:nowrap;pointer-events:none}
+#av .sign.on{opacity:1;transform:translateX(-50%) rotate(-4deg)}
+#av .sign b{display:block;font-size:1.15rem;color:#1c28bd}#av .sign small{display:block;font-size:.6rem;font-weight:700}
+#av .sign.lucky{border-color:#2bb673;animation:signWob 2.4s ease-in-out infinite}#av .sign.lucky b{font-size:.85rem;color:#14804a}
+@keyframes signWob{50%{transform:translateX(-50%) rotate(4deg)}}
+@media(max-width:860px){#av .sign{padding:2px 5px}#av .sign b{font-size:.9rem}#av .sign small{font-size:.5rem}}
+@media(prefers-reduced-motion:reduce){#av .sign.lucky{animation:none}.mo.ok{animation:none}}
+</style>
+<section class="fun" aria-label="משחקים וכלים"><div class="w"><div class="funr">
+<button class="funb" data-fun="mil"><span class="fe" aria-hidden="true">💰</span><span><b>מי רוצה להיות מיליונר</b><small>15 שאלות מהחומר – האווטאר מנחה</small></span></button>
+<button class="funb" data-fun="focus"><span class="fe" aria-hidden="true">🎧</span><span><b>מצב פוקוס</b><small>טיימר, צלילי רקע, והאווטאר לומד איתך</small></span></button>
+<button class="funb" data-fun="med"><span class="fe" aria-hidden="true">🏅</span><span><b>ההישגים שלי</b><small id="medc">&nbsp;</small></span></button>
+</div></div></section>
 <section class="dash" aria-label="הקורסים שלי"><div class="w"><div class="dh"><h2>הקורסים שלי</h2></div><div class="cg" id="cg"></div></div></section>
 <style>
 .as{display:grid;grid-template-columns:auto 8px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
@@ -986,7 +1131,7 @@ $('#plan').addEventListener('change',e=>{if(e.target.id==='pk'){PO.k=e.target.va
  drawPlan();$(`[data-pt="${CSS.escape(id)}"]`)?.focus()});
 $('#plan').addEventListener('click',e=>{const b=e.target.closest('button');
  if(b&&b.id==='pgo'){PO.k=$('#pk').value;PO.run=!PO.run;if(PO.run){try{AC=AC||new AudioContext()}catch(err){}PO.t=setInterval(pomoTick,1000)}else{clearInterval(PO.t);document.title=TITLE0}b.textContent=PO.run?'השהה':'המשך';return}
- if(b&&b.id==='prs'){clearInterval(PO.t);PO.run=false;PO.mode='work';PO.left=25*60;document.title=TITLE0;drawPlan();return}
+ if(b&&b.id==='prs'){clearInterval(PO.t);PO.run=false;PO.mode='work';PO.left=PO.wl*60;document.title=TITLE0;drawPlan();return}
  const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();const g=JSON.parse(a.dataset.go);const id=a.getAttribute('href').slice(1);jump(id,g[0],g[1])});
 function jump(id,t,arg){if(cur!==id){location.hash=id;cur=id;store.set('cur',id);resetState()}tab=t;
  if(t==='over'&&arg!=null){opened=new Set([arg])}
@@ -1034,7 +1179,7 @@ function drawGrades(){const G=store.get('grades',{});const g=(k,d)=>G[k]!=null&&
 $('#grades').addEventListener('change',e=>{const k=e.target.dataset.g;if(!k)return;const G=store.get('grades',{});G[k]=e.target.value;store.set('grades',G);drawGrades();$(`[data-g="${CSS.escape(k)}"]`)?.focus()});
 
 /* ===== pomodoro ===== */
-const PO={left:25*60,mode:'work',run:false,k:null,t:null};
+const PO={left:25*60,mode:'work',run:false,k:null,t:null,wl:25,bl:5};
 function pomoHTML(){const L=store.get('pomo',{})[TODAY]||{};const tot=Object.values(L).reduce((a,b)=>a+b,0);
  return `<div class="pomo"><div style="font-weight:600;display:flex;gap:8px;align-items:center">${I('tmr')}טיימר פומודורו <span class="mut" style="font-weight:400;font-size:.85rem">25 דקות לימוד · 5 הפסקה</span></div>
  <div class="clock" id="pclk" aria-live="off">${fmtT(PO.left)}</div><div class="mut" style="text-align:center;font-size:.85rem" id="pmode">${PO.mode==='work'?'זמן לימוד':'הפסקה ☕'}</div>
@@ -1042,7 +1187,8 @@ function pomoHTML(){const L=store.get('pomo',{})[TODAY]||{};const tot=Object.val
  <div class="log">${tot?`<span>היום: ${tot} דק׳</span>`+Object.entries(L).map(([k,m])=>`<span style="${cv(k)}">${esc(byK(k)?.name||k)}: ${m}</span>`).join(''):'<span class="mut" style="background:none">עוד לא נרשם זמן היום</span>'}</div></div>`}
 function pomoTick(){PO.left--;const el=$('#pclk');if(el)el.textContent=fmtT(Math.max(0,PO.left));document.title=(PO.mode==='work'?'⏱ ':'☕ ')+fmtT(Math.max(0,PO.left))+' · מאגר ידע';
  if(PO.mode==='work'&&PO.left%60===0){const P=store.get('pomo',{});P[TODAY]=P[TODAY]||{};P[TODAY][PO.k]=(P[TODAY][PO.k]||0)+1;store.set('pomo',P)}
- if(PO.left<=0){beep();PO.mode=PO.mode==='work'?'break':'work';PO.left=(PO.mode==='work'?25:5)*60;drawPlan()}}
+ if(PO.left<=0){beep();const was=PO.mode;PO.mode=PO.mode==='work'?'break':'work';PO.left=(PO.mode==='work'?PO.wl:PO.bl)*60;drawPlan();window.FUN&&FUN.pomoSwitch(was)}
+ window.FUN&&FUN.pomoTick()}
 let AC=null;function beep(){try{AC=AC||new AudioContext();[0,.25,.5].forEach(t=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+.15)})}catch(e){}}
 const TITLE0=document.title;
 /* ===== weak topics ===== */
@@ -1081,7 +1227,7 @@ function drawAsg(){const D=asgDone();const isDone=a=>D[a.id]!=null?D[a.id]:!!a.s
  $('#asg').innerHTML=`<h3 style="font-size:1.25rem;display:flex;gap:8px;align-items:center">${I('cal')}מטלות והגשות</h3><p class="mut" style="font-size:.84rem;margin:0 0 6px">מתיבות ההגשה במודל ומההקלטות · נבדק במודל ב־${esc(pd0(SCAN))}. סמן ✓ כשהגשת.</p>
  ${open.length?open.map(row).join(''):'<p>אין מטלות פתוחות 🎉</p>'}
  ${fin.length?`<details class="asd"><summary>הוגשו (${fin.length})</summary>${fin.map(row).join('')}</details>`:''}`}
-$('#asg').addEventListener('change',e=>{const id=e.target.dataset.as;if(!id)return;const D=asgDone();D[id]=e.target.checked;store.set('asg_done',D);if(e.target.checked){const x=ASG.find(z=>z.id===id);AV&&AV.done('asg',x&&x.t)}drawAsg();$(`[data-as="${id}"]`)?.focus()});
+$('#asg').addEventListener('change',e=>{const id=e.target.dataset.as;if(!id)return;const D=asgDone();D[id]=e.target.checked;store.set('asg_done',D);if(e.target.checked){const x=ASG.find(z=>z.id===id);AV&&AV.done('asg',x&&x.t)}window.FUN&&setTimeout(FUN.check,2600);drawAsg();$(`[data-as="${id}"]`)?.focus()});
 
 /* ===== daily review ===== */
 let dv=null;
@@ -1105,14 +1251,14 @@ function drawDaily(){if(!C.length){$('#daily').innerHTML='';return}const s=daily
  <p class="mut" style="font-size:.86rem;margin:4px 0 10px">${tot} פריטים מכל הקורסים: שאלות שטעית בהן, כרטיסיות שעוד לא ידעת, וחומר חדש. כ־5 דקות ביום.</p>
  <div class="dpb"><i style="width:${tot?dn/tot*100:0}%"></i></div><p style="font-size:.9rem;margin:6px 0 12px">${all?`<b style="color:var(--ok)">סיימת את החזרה של היום.</b> ${Object.values(s.r).filter(x=>x.ok).length}/${tot} נכונות. נתראה מחר.`:dn?`עשית ${dn} מתוך ${tot}.`:'עוד לא התחלת היום.'}</p>
  <div class="row2">${all?`<button data-dn="again">לעבור שוב</button>`:`<button class="prim" data-dn="go">${dn?'המשך':'התחל'}</button>`}</div>`}
-function dailyAV(s,ok){if(typeof AV==='undefined'||!AV)return;Object.keys(s.r).length===s.it.length?AV.done('daily'):AV.react(ok)}
+function dailyAV(s,ok){if(window.FUN){FUN.ans(ok,1);if(Object.keys(s.r).length===s.it.length)FUN.stat('daily')}if(typeof AV==='undefined'||!AV)return;Object.keys(s.r).length===s.it.length?AV.done('daily'):AV.react(ok)}
 function dailyMark(s){if(Object.keys(s.r).length===s.it.length){const st=dailyStreak();if(st.last!==TODAY){st.n=st.last===ds(addD(today,-1))?st.n+1:1;st.last=TODAY;store.set('dstreak',st)}}}
 $('#daily').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const s=dailyBuild();
  if(b.dataset.dn){const v=b.dataset.dn;if(v==='go'){dv=Math.max(0,s.it.findIndex((_,j)=>s.r[j]==null));if(dv<0)dv=0}else if(v==='again'){dv=0;s.r={};store.set('daily',s)}else if(v==='stop'){dv=null}else if(v==='prev'){dv=Math.max(0,dv-1)}else if(v==='next'){dv++;if(dv>=s.it.length){dv=null;drawCards();drawWeak()}}drawDaily();($('#daily .opt:not([disabled])')||$('#daily [data-dc]')||$('#daily [data-dn="next"]')||$('#daily [data-dn]'))?.focus();return}
  const [k,t,i]=s.it[dv];const c=C.find(z=>z.k===k);
  if(b.dataset.dq!=null){const v=+b.dataset.dq;const q=c.pool[i];const A=ans(c);A[i]=v;store.set('ans2_'+c.k,A);s.r[dv]={v,ok:v===q.a};store.set('daily',s);dailyMark(s);dailyAV(s,v===q.a);drawDaily();$('#daily [data-dn="next"]')?.focus();return}
  if(b.dataset.dc==='flip'){s.flip=dv;store.set('daily',s);drawDaily();$('#daily [data-dc="yes"]')?.focus();return}
- if(b.dataset.dc){const B=boxes(c);const ok=b.dataset.dc==='yes';B[i]=ok?2:1;store.set('box_'+c.k,B);s.r[dv]={ok};store.set('daily',s);dailyMark(s);dailyAV(s,ok);drawDaily();$('#daily [data-dn="next"]')?.focus()}});
+ if(b.dataset.dc){const B=boxes(c);const ok=b.dataset.dc==='yes';B[i]=ok?2:1;store.set('box_'+c.k,B);window.FUN&&FUN.stat('cards',1,1);s.r[dv]={ok};store.set('daily',s);dailyMark(s);dailyAV(s,ok);drawDaily();$('#daily [data-dn="next"]')?.focus()}});
 drawAsg();setTimeout(drawDaily,0);
 
 /* ===== avatar ===== */
@@ -1121,9 +1267,11 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
   const PR=['יפה מאוד! 👍','בול! 🎯','אלוף! 💪','נכון! ככה זה נראה','תותח 🔥','כל הכבוד!'];
   const EN=['לא נורא – תקרא את ההסבר ותזכור לפעם הבאה 🙂','טעות זה חלק מהלמידה. ממשיכים!','קרוב! שווה להציץ בהסבר.'];
   const pick=a=>a[Math.random()*a.length|0];
-  const lines=()=>{const L=[];const h=new Date().getHours();
-   const ex=C.filter(c=>act(c)&&days(act(c).d)===0)[0];
-   L.push(ex?`בהצלחה היום במבחן ב${esc(ex.name)}! 🍀 אתה מוכן.`:h<5?'עוד ער? 🦉 רק לא לשכוח לישון, יניר':h<12?'בוקר טוב, יניר! ☀️':h<17?'צהריים טובים, יניר!':h<21?'ערב טוב, יניר!':'לילה טוב, יניר 🌙');
+  /* exam awareness: exam today, an exam within a week, or an exam yesterday */
+  const EXS=()=>{const L=C.filter(c=>act(c)).map(c=>({c,n:days(act(c).d)})).sort((a,b)=>a.n-b.n);const after=C.find(c=>c.ex&&[c.ex.a,c.ex.b].some(d=>d&&days(d)===-1));return {today:(L.find(x=>x.n===0)||{}).c,soon:L.find(x=>x.n>0&&x.n<=7),after}};
+  const lines=()=>{const L=[];const h=new Date().getHours();const X=EXS();
+   const ex=X.today;
+   L.push(ex?`היום המבחן ב${esc(ex.name)}! 🍀 אתה מוכן, יניר. לנשום עמוק וקדימה.`:X.after?`נו, איך היה המבחן ב${esc(X.after.name)}? 🤞 עכשיו קצת מנוחה – מגיע לך.`:h<5?'עוד ער? 🦉 רק לא לשכוח לישון, יניר':h<12?'בוקר טוב, יניר! ☀️':h<17?'צהריים טובים, יניר!':h<21?'ערב טוב, יניר!':'לילה טוב, יניר 🌙');
    const nx=C.filter(c=>act(c)&&days(act(c).d)>0).sort((x,y)=>days(act(x).d)-days(act(y).d))[0];if(nx){const n=days(act(nx).d);L.push(`עוד <b>${dw(n)}</b> למבחן ב${esc(nx.name)}. ${n<=7?'זה הזמן לחזור על המבחנים לדוגמה 💪':'אתה בכיוון!'}`)}
    const D=store.get('asg_done',{});const op=ASG.filter(x=>x.d&&!(D[x.id]!=null?D[x.id]:x.sub)&&days(x.d)>=0).sort((x,y)=>x.d.localeCompare(y.d))[0];if(op){const n=days(op.d);L.push(`תזכורת: <b>${esc(op.t)}</b> – ${n===0?'היום':n===1?'מחר':'עוד '+dw(n)}.`)}
    const s=store.get('daily',null);if(!s||s.d!==TODAY||Object.keys(s.r||{}).length<(s.it||[]).length)L.push('יש לך <b>חזרה יומית</b> של 5 דקות שמחכה 😉');else{const st=store.get('dstreak',{n:0});L.push(`סיימת את החזרה היומית – ${st.n>1?`<b>${st.n} ימים ברצף</b>! 🔥`:'כל הכבוד! 🔥'}`)}
@@ -1182,7 +1330,8 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
   function done(kind,extra){if(!live())return;
    if(kind==='daily'){const st=store.get('dstreak',{n:1});doAct('cheer',`סיימת את החזרה היומית! ${st.n>1?`<b>${st.n} ימים ברצף</b> 🔥`:'🔥'}`)}
    else if(kind==='asg')doAct('cheer',`הוגש! ✔ ${extra?'<b>'+esc(extra)+'</b> ':''}מאחוריך.`);
-   else if(kind==='plan')doAct('thumbs','עוד משימה מהתוכנית – בוצע ✔')}
+   else if(kind==='plan')doAct('thumbs','עוד משימה מהתוכנית – בוצע ✔');
+   else if(kind==='medal')doAct('cheer',`🏅 <b>הישג חדש!</b> ${extra}`)}
   /* quick quiz inside the speech bubble */
   function quiz(){const cs=C.filter(c=>c.pool&&c.pool.length);if(!cs.length)return;const c=pick(cs);const qs=c.pool.filter(q=>q.o&&q.o.length>=2&&q.q.length<170&&q.o.every(o=>o.length<70));const q=pick(qs.length?qs:c.pool);qz={c,q};el.classList.add('quiz');
    say(`<div class="avqs">${esc(c.name)}</div><div class="avqq">${esc(q.q)}</div>${q.o.map((o,j)=>`<button class="avo" data-avo="${j}"><span>${q.o.length===2?(j?'✗':'✓'):'אבגדה'[j]}</span><bdi>${esc(o)}</bdi></button>`).join('')}`,0,1)}
@@ -1205,14 +1354,18 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
    'צווארי בקבוק? היחיד שאני מכיר הוא של הקולה 🥤','אני לא דוחה דברים. אני עושה ניהול תורים מתקדם ⏳','קפה ראשון: למידה. קפה שני: פרודוקטיביות. קפה שלישי: אני רואה צלילים ☕☕☕',
    'סטטיסטית, 100% מהסטודנטים שלמדו עברו את המבחן. אוקיי, ההנחה קצת חלשה 📊','מישהו ראה את המוטיבציה שלי? הייתה פה בתחילת הסמסטר 🔍','אני ממליץ על שיטת הפומודורו: 25 דקות לימוד, 5 דקות טיקטוק, 3 שעות טיקטוק 🍅'];
   let deck=[];const joke=()=>{if(!deck.length)deck=JOKES.slice().sort(()=>Math.random()-.5);return deck.pop()};
-  let lastK='',last=Date.now(),quiet=0;
+  let lastK='',last=Date.now(),quiet=0,mode=null,lastF=Date.now();
+  const FOCUS=['ממשיכים, אתה בזרם 💪','רק עוד קצת – אני כאן איתך 📚','שקט… אנחנו לומדים 🤫','כל הכבוד על הריכוז 👏','לשתות קצת מים? 💧']; 
   function fact(){const c0=cur&&byId(cur);const cs=c0?[c0]:C;const c=pick(cs);if(!c||!c.cards||!c.cards.length)return null;const ks=c.cards.filter(k=>k[1]&&k[1].length<150&&k[0].length<60);if(!ks.length)return null;const k=pick(ks);return `💡 <b>ידעת?</b> ${c0?'':`<span class="avqs" style="display:inline">${esc(c.name)} · </span>`}<b>${esc(k[0])}</b> – ${esc(k[1])}`}
   function courseLine(){const c=cur&&byId(cur);if(!c)return null;const a=act(c);if(a){const n=days(a.d);if(n>=0)return n===0?`היום המבחן ב${esc(c.name)}! בהצלחה 🍀`:`עוד <b>${dw(n)}</b> למבחן ב${esc(c.name)}. ${n<=10?'כל כרטיסייה עכשיו שווה זהב ✨':'בקצב הזה אתה מגיע מוכן 💪'}`}return `${esc(c.name)} – בוא נעבור על כמה כרטיסיות? 📇`}
   function auto(){if(!live()||qz||busy||el.classList.contains('talk'))return;
-   const inC=document.body.classList.contains('incourse');
-   const opts=[['joke',6],['talk',1.5],['fact',1.5],['tip',1],['hype',.7],['still',.8]];
+   if(mode==='game')return;
+   if(mode==='focus'){if(Date.now()-lastF<240000)return;lastF=Date.now();doAct(pick(['wink','thumbs','think']),pick(FOCUS));return}
+   const inC=document.body.classList.contains('incourse');const X=EXS();const tense=X.today||X.soon;
+   const opts=[['joke',tense?2:6],['talk',1.5],['fact',1.5],['tip',1],['hype',.7],['still',.8]].concat(tense?[['exam',5]]:[]);
    let r=Math.random()*opts.reduce((a,o)=>a+o[1],0),k='idle';for(const o of opts){if((r-=o[1])<0){k=o[0];break}}
    if(k===lastK&&k!=='joke')k='joke';lastK=k;
+   if(k==='exam'){const T=X.today,n=X.soon&&X.soon.n,nm=esc((T||X.soon.c).name);doAct(pick(['think','thumbs','wink']),T?pick([`היום המבחן ב${nm} 🍀 לא לשכוח תעודה מזהה!`,'לקרוא את כל השאלות לפני שמתחילים ✍️','קודם השאלות שאתה בטוח בהן, אחר כך הקשות 💡','מים, שוקולד – ונכנסים לקרוע את המבחן 🍫','זוכר? לא להיתקע על שאלה אחת. מסמנים וחוזרים אליה ⏱️']):pick([`עוד <b>${dw(n)}</b> למבחן ב${nm}. בוא נעשה מבחן לדוגמה בזמן אמת ⏱️`,'מצב מבחן הופעל: פחות בדיחות, יותר חזרות 😤 (טוב, אולי בדיחה אחת)',`${nm}: כל כרטיסייה עכשיו שווה נקודות במבחן 📇`,'טיפ: לפתור מבחן קודם בתנאי אמת – עם שעון ובלי להציץ בתשובות',`עוד ${dw(n)}… אני כבר מתחיל להזיע 😅 ואתה?`,'הלילה לפני המבחן – לישון, לא לחרוש 😴']));return}
    if(k==='talk'){const L=inC&&courseLine()?[courseLine()]:lines().slice(1);const m=pick(L.length?L:lines());doAct(Math.random()<.5?'wave':'wink',m)}
    else if(k==='fact'){const f=fact();doAct('think',f||pick(TIPS))}
    else if(k==='tip')doAct(Math.random()<.5?'thumbs':'wink',pick(TIPS));
@@ -1225,7 +1378,18 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qz){el.classList.remove('talk','quiz');qz=null}});
   const start=()=>{el.classList.add('in');idleGo();setTimeout(()=>doAct('wave',lines()[0],1),900);loop();setTimeout(()=>['wave','thumbs','wink','clap','think'].forEach(layer),4000)};
   const im=el.querySelector('img.i');(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>setTimeout(start,700));
-  return {act:doAct,say,react,done,quiz,ACTS}})();
+  /* exam sign he holds: countdown in the week before an exam, good luck on exam day */
+  const sg=document.createElement('div');sg.className='sign';sg.setAttribute('aria-hidden','true');el.appendChild(sg);
+  function sign(){const X=EXS();const SH={fin:'מימון',hr:'מש״א',ops:'תפעול',dec:'החלטות',wri:'כתיבה'};const short=c=>SH[c.k]||c.name.split(' ')[0];
+   if(X.today){sg.innerHTML=`<b>בהצלחה!</b><small>מבחן ב${esc(short(X.today))} 🍀</small>`;sg.className='sign on lucky'}
+   else if(X.soon){sg.innerHTML=`<b>${X.soon.n}</b><small>${X.soon.n===1?'יום':'ימים'} ל${esc(short(X.soon.c))}</small>`;sg.className='sign on'}
+   else sg.className='sign'}
+  sign();
+  /* host mode: the game and focus screens borrow him */
+  function resume(){if(V.idle&&!SAF&&ac==='idle'&&ready)V.idle.play().catch(()=>{});if(V[ac]&&ac!=='idle'&&!SAF)V[ac].play().catch(()=>{})}
+  function host(slot,m){mode=m;hide();slot.appendChild(el);el.classList.add('hosted','in');vis=true;resume();lastF=Date.now()}
+  function home(){mode=null;hide();const h=$('.hart');if(h&&el.parentNode!==h)h.appendChild(el);el.classList.remove('hosted');resume()}
+  return {act:doAct,say,react,done,quiz,ACTS,host,home,sign,confetti,hide}})();
 /* ===== backup / transfer ===== */
 const enc64=s=>btoa(unescape(encodeURIComponent(s))),dec64=s=>decodeURIComponent(escape(atob(s)));
 function dump(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('nac_'))o[k]=localStorage.getItem(k)}}catch(e){}return o}
@@ -1409,7 +1573,7 @@ function mock(c){
  <div class="ctl"><button class="prim" data-m="again">מבחן חדש</button></div>
  <h4>השאלות שטעית בהן (${r.wrong.length})</h4>${r.wrong.map(([gi,a])=>{const q=c.pool[gi];return `<div class="exr x" style="margin:10px 0"><div style="font-weight:600">${esc(q.q)}</div><div>ענית: ${a==null?'לא ענית':esc(q.o[a])} · הנכונה: <b>${esc(q.o[q.a])}</b></div><div class="mut" style="font-size:.92rem">${esc(q.e)}</div></div>`}).join('')||'<p>אין! כל הכבוד.</p>'}</div>`;
 }
-function mockFinish(c){clearInterval(timer);timer=null;const by={};let ok=0;const wrong=[];
+function mockFinish(c){clearInterval(timer);timer=null;window.FUN&&FUN.stat('mock',1,1);const by={};let ok=0;const wrong=[];
  mk.qs.forEach((gi,i)=>{const q=c.pool[gi];const t=q.t||'כללי';by[t]=by[t]||[0,0];by[t][1]++;if(mk.ans[i]===q.a){ok++;by[t][0]++}else wrong.push([gi,mk.ans[i]])});
  const s=Math.round(ok/mk.qs.length*100);const mb=store.get('mockby_'+c.k,{});Object.entries(by).forEach(([t,[o,n]])=>{mb[t]=mb[t]||[0,0];mb[t][0]+=o;mb[t][1]+=n});store.set('mockby_'+c.k,mb);const used=mk.dur?mk.dur*60-mk.left:Math.round((Date.now()-mk.t0)/1000);
  mk.res={s,ok,n:mk.qs.length,by,wrong,t:'זמן: '+fmtT(used)};mk.st='done';
@@ -1507,12 +1671,12 @@ $('#cv').addEventListener('click',e=>{
  if(b.id==='fc'){fFlip=!fFlip;b.classList.toggle('on',fFlip);const k=c.cards[fOrder[fi]];b.setAttribute('aria-label',fFlip?'תשובה: '+k[1]:'שאלה: '+k[0]+'. לחץ להפיכה');$('#lb').hidden=!fFlip;return}
  const f=b.dataset.f;
  if(f){const bx=boxes(c);
-  if(f==='yes'||f==='no'){const ci=fOrder[fi];bx[ci]=f==='yes'?2:1;store.set('box_'+c.k,bx);fi++;fFlip=false;render(true);($('#fc')||$('[data-f="round"]'))?.focus();return}
+  if(f==='yes'||f==='no'){const ci=fOrder[fi];bx[ci]=f==='yes'?2:1;store.set('box_'+c.k,bx);window.FUN&&FUN.stat('cards',1,1);fi++;fFlip=false;render(true);($('#fc')||$('[data-f="round"]'))?.focus();return}
   if(f==='next'){fi++;fFlip=false}if(f==='prev'&&fi>0){fi--;fFlip=false}
   if(f==='round'){onlyNew=false;fi=0;fFlip=false;deck(c)}if(f==='weak'){onlyNew=true;fi=0;fFlip=false;deck(c)}
   if(f==='resetbox'){store.set('box_'+c.k,{});onlyNew=false;fi=0;deck(c)}
   render(true);($(`[data-f="${f}"]`)||$('#fc'))?.focus();return}
- if(b.dataset.o!=null){flash='';const L=qlist(c);const A=ans(c);A[L[qi]]=+b.dataset.o;store.set('ans2_'+c.k,A);AV&&AV.react(+b.dataset.o===c.pool[L[qi]].a);render(true);$('[data-q="next"]').focus();return}
+ if(b.dataset.o!=null){flash='';const L=qlist(c);const A=ans(c);A[L[qi]]=+b.dataset.o;store.set('ans2_'+c.k,A);AV&&AV.react(+b.dataset.o===c.pool[L[qi]].a);window.FUN&&FUN.ans(+b.dataset.o===c.pool[L[qi]].a);render(true);$('[data-q="next"]').focus();return}
  const q=b.dataset.q;
  if(q){const L=qlist(c);
   if(q==='next')qi++;if(q==='prev')qi--;flash='';
@@ -1560,6 +1724,196 @@ document.addEventListener('keydown',e=>{if(tab!=='cards'||/INPUT|TEXTAREA|SELECT
 go();
 /* refresh countdowns when the app is reopened on a new day */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const n=new Date();if(ds(new Date(n.getFullYear(),n.getMonth(),n.getDate()))!==TODAY)location.reload()}});
+/* ===== fun: "Who wants to be a millionaire", focus mode, medals ===== */
+var FUN=(()=>{
+const pick=a=>a[Math.random()*a.length|0];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const nf0=n=>Number(n).toLocaleString('he-IL');
+/* ---------- sound ---------- */
+function ac(){try{AC=AC||new AudioContext();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
+function tone(f,d=.15,type='sine',v=.12,t0=0){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;const t=a.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+const SFX={ok(){[523,659,784,1047].forEach((f,i)=>tone(f,.22,'triangle',.1,i*.09))},no(){tone(220,.45,'sawtooth',.06);tone(165,.6,'sawtooth',.06,.18)},
+ lock(){tone(196,.5,'triangle',.08);tone(196,.5,'triangle',.06,.6)},win(){[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.35,'triangle',.11,i*.12))},
+ ll(){tone(880,.12,'sine',.08);tone(1175,.18,'sine',.08,.1)}};
+
+/* ---------- full-screen layer ---------- */
+let ovEl=null,ovKind=null,ovBack=null;
+function ovOpen(kind,html){if(ovEl)ovClose();ovBack=document.activeElement;ovEl=document.createElement('div');ovEl.className='fov fov-'+kind;ovEl.setAttribute('role','dialog');ovEl.setAttribute('aria-modal','true');
+ ovEl.innerHTML=html;document.body.appendChild(ovEl);document.body.classList.add('fovopen');ovKind=kind;requestAnimationFrame(()=>ovEl&&ovEl.classList.add('in'));return ovEl}
+function ovClose(){if(!ovEl)return;if(ovKind==='focus')focusOff();if(ovKind==='mil')M=null;AV&&AV.home();ovEl.remove();ovEl=null;ovKind=null;document.body.classList.remove('fovopen');
+ if(typeof drawPlan==='function')try{drawPlan()}catch(e){}if(ovBack&&ovBack.focus)ovBack.focus();medDraw()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ovEl){e.preventDefault();ovClose()}});
+
+/* ---------- stats & medals ---------- */
+const ST=()=>store.get('stats',{});
+function study(s){const h=new Date().getHours();if(h<5)s.owl=1;else if(h<7)s.bird=1}
+function stat(k,n=1,isStudy){const s=ST();s[k]=(s[k]||0)+n;if(isStudy)study(s);store.set('stats',s);check()}
+let run=0;
+function answer(ok,daily){const s=ST();s.qAll=(s.qAll||0)+1;if(ok){s.qOk=(s.qOk||0)+1;run++;s.bestRun=Math.max(s.bestRun||0,run)}else run=0;study(s);store.set('stats',s);check()}
+function statMax(k,v){const s=ST();if((s[k]||0)<v){s[k]=v;store.set('stats',s)}check()}
+const asgN=()=>Object.values(store.get('asg_done',{})).filter(Boolean).length;
+const dsN=()=>Math.max(store.get('dstreak',{n:0}).n||0,ST().bestD||0);
+const MED=[
+ ['q1','🎯','צעד ראשון','תשובה נכונה ראשונה בתרגול',s=>[s.qOk||0,1]],
+ ['q50','📗','50 נכונות','50 תשובות נכונות',s=>[s.qOk||0,50]],
+ ['q200','📚','מכונת תשובות','200 תשובות נכונות',s=>[s.qOk||0,200]],
+ ['run5','🔥','על הגל','5 תשובות נכונות ברצף',s=>[s.bestRun||0,5]],
+ ['run10','☄️','בלתי עציר','10 תשובות נכונות ברצף',s=>[s.bestRun||0,10]],
+ ['c50','📇','מכונת כרטיסיות','50 כרטיסיות',s=>[s.cards||0,50]],
+ ['c200','🃏','מאסטר כרטיסיות','200 כרטיסיות',s=>[s.cards||0,200]],
+ ['d1','☀️','חזרה ראשונה','סיימת חזרה יומית',s=>[s.daily||0,1]],
+ ['d3','📅','שלושה ברצף','חזרה יומית 3 ימים ברצף',s=>[dsN(),3]],
+ ['d7','🏆','שבוע שלם','חזרה יומית 7 ימים ברצף',s=>[dsN(),7]],
+ ['owl','🦉','ינשוף לילה','למדת אחרי חצות',s=>[s.owl?1:0,1]],
+ ['bird','🐦','ציפור מוקדמת','למדת לפני 7 בבוקר',s=>[s.bird?1:0,1]],
+ ['f1','🎧','פוקוס ראשון','סשן פוקוס שלם',s=>[s.focus||0,1]],
+ ['f10','🧘','זן מאסטר','10 סשנים של פוקוס',s=>[s.focus||0,10]],
+ ['mock','📝','כמו במבחן','סיימת מבחן לדוגמה',s=>[s.mock||0,1]],
+ ['asg','✅','הוגש!','סימנת מטלה כהוגשה',s=>[asgN(),1]],
+ ['m5','💰','אלף ראשון','עברת את שאלה 5 במיליונר',s=>[s.milBest||0,5]],
+ ['m10','💎','בדרך למיליון','עברת את שאלה 10 במיליונר',s=>[s.milBest||0,10]],
+ ['m15','👑','מיליונר!','ענית נכון על כל 15 השאלות',s=>[s.milBest||0,15]],
+ ['loyal','📆','נאמן','נכנסת לאתר ב־7 ימים שונים',s=>[(s.days||[]).length,7]]];
+let ckT=null,silent=true;
+function check(){clearTimeout(ckT);ckT=setTimeout(checkNow,250)}
+function checkNow(){const s=ST(),got=store.get('medals',{}),nw=[];
+ const d=store.get('dstreak',{n:0}).n||0;if(d>(s.bestD||0)){s.bestD=d;store.set('stats',s)}
+ MED.forEach(m=>{if(got[m[0]])return;const [c,g]=m[4](s);if(c>=g){got[m[0]]=TODAY;nw.push(m)}});
+ if(!nw.length)return;store.set('medals',got);medDraw();
+ if(silent){toast(`🏅 פתחת ${nw.length===1?'הישג':nw.length+' הישגים'}: ${nw.map(m=>m[1]+' '+m[2]).join(' · ')}`);return}
+ nw.forEach((m,i)=>setTimeout(()=>toast(`<span class="tm">${m[1]}</span><span><b>הישג חדש!</b> ${esc(m[2])}<small>${esc(m[3])}</small></span>`),i*1800));
+ if(AV&&!ovEl)AV.done('medal',nw.map(m=>m[1]+' '+esc(m[2])).join(', '));else if(AV&&ovKind!=='mil')AV.act('cheer',`🏅 <b>הישג חדש!</b> ${nw.map(m=>m[1]+' '+esc(m[2])).join(', ')}`)}
+let tq=Promise.resolve();
+function toast(html){const t=document.createElement('div');t.className='ftoast';t.setAttribute('role','status');t.innerHTML=html;document.body.appendChild(t);requestAnimationFrame(()=>t.classList.add('in'));setTimeout(()=>{t.classList.remove('in');setTimeout(()=>t.remove(),400)},4200)}
+function medDraw(){const got=store.get('medals',{});const n=MED.filter(m=>got[m[0]]).length;const el=$('#medc');if(el)el.textContent=`${n} מתוך ${MED.length} נפתחו`}
+function medHTML(){const s=ST(),got=store.get('medals',{});const n=MED.filter(m=>got[m[0]]).length;
+ return `<div class="fwin medw"><div class="fhd"><h2>🏅 ההישגים שלי <small>${n} מתוך ${MED.length}</small></h2><button class="fx" data-fun="close" aria-label="סגירה">✕</button></div>
+ <div class="medg">${MED.map(m=>{const [c,g]=m[4](s);const ok=!!got[m[0]];const p=Math.min(1,c/g);
+  return `<div class="med ${ok?'ok':''}"><div class="me">${m[1]}</div><b>${esc(m[2])}</b><small>${esc(m[3])}</small>${ok?`<span class="md">נפתח ב־${pd(got[m[0]]).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})}</span>`:g>1?`<span class="mp"><i style="width:${p*100}%"></i></span><span class="md">${Math.min(c,g)}/${g}</span>`:'<span class="md">🔒</span>'}</div>`}).join('')}</div>
+ <p class="mut" style="text-align:center;font-size:.85rem;margin:14px 0 0">ההישגים נשמרים בדפדפן (ומסתנכרנים בין מכשירים אם הפעלת סנכרון).</p></div>`}
+
+/* ---------- "Who wants to be a millionaire" ---------- */
+const PRZ=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];const SAFE=[4,9];
+let M=null;
+function bank(k){const out=[];C.forEach(c=>{if(k&&c.k!==k)return;
+ (c.lec||[]).forEach(l=>(l.quiz||[]).forEach(q=>{if(q.o&&q.o.length>=3&&q.q.length<240)out.push({q,c,d:q.q.length+q.o.join('').length*.4})}));
+ const A=ans(c);(c.pool||[]).forEach((q,i)=>{if(!q.o||q.o.length<3||q.q.length>260)return;const a=A[i];out.push({q,c,d:200+q.q.length+q.o.join('').length*.4+(a!=null&&a!==q.a?260:0)})})});
+ const seen=new Set();return out.filter(x=>{const t=x.q.q.trim();if(seen.has(t))return false;seen.add(t);return true})}
+function build15(k){const b=bank(k).sort((x,y)=>x.d-y.d);if(b.length<15)return null;const n=b.length,t=[b.slice(0,n/3|0),b.slice(n/3|0,2*n/3|0),b.slice(2*n/3|0)];
+ return [].concat(...t.map(g=>shuf(g).slice(0,5)))}
+const LET='אבגד';
+function milStartHTML(){const cs=C.filter(c=>bank(c.k).length>=15);const best=ST().milBest||0;
+ return `<div class="mil"><div class="milTop"><div class="milT">מי רוצה להיות <b>מיליונר</b>?</div><button class="fx" data-fun="close" aria-label="סגירה">✕</button></div>
+ <div class="milBody"><div class="milHost" id="milHost"></div><div class="milStage"><div class="milIntro">
+ <div class="milLogo"><span>💰</span><b>מיליונר</b><small>מהדורת מנהל עסקים</small></div>
+ <p>15 שאלות מהחומר שלך, מהקלה לקשה. שלושה גלגלי הצלה, ושתי נקודות ביטחון: אחרי שאלה 5 ואחרי שאלה 10.${best?` השיא שלך: ${best} שאלות.`:''}</p>
+ <div class="milPick" role="radiogroup" aria-label="על איזה חומר"><button class="on" data-mk="" role="radio" aria-checked="true">כל הקורסים</button>${cs.map(c=>`<button data-mk="${c.k}" role="radio" aria-checked="false" style="${cv(c.k)}">${esc(c.name)}</button>`).join('')}</div>
+ <button class="milGo" data-mil="go">מתחילים! 🎬</button></div></div></div></div>`}
+function milOpen(){ovOpen('mil',milStartHTML());AV&&AV.host($('#milHost'),'game');setTimeout(()=>AV&&AV.act('wave','ערב טוב וברוכים הבאים ל<b>מי רוצה להיות מיליונר</b>! 🎩 אני המנחה הערב. מוכן?',1),500)}
+function milGo(k){const qs=build15(k);if(!qs){toast('אין מספיק שאלות בקורס הזה – בחר "כל הקורסים"');return}
+ M={k,qs,i:0,ll:{ff:1,av:1,aud:1},hid:[],sel:null,state:'q'};milDraw();setTimeout(()=>AV&&AV.act('think',pick(['שאלה ראשונה, בשביל <b>100 ₪</b>. בהצלחה!','נתחיל בקטנה – <b>100 ₪</b> על השאלה הראשונה 😉']),0),300)}
+function ladHTML(){return `<ol class="milLad" reversed>${PRZ.map((p,i)=>`<li class="${i===M.i?'cur':''} ${i<M.i?'done':''} ${SAFE.includes(i)?'safe':''}"><span>${i+1}</span><b>${nf0(p)} ₪</b></li>`).reverse().join('')}</ol>`}
+function milDraw(){const x=M.qs[M.i],q=x.q;const st=$('.milStage');if(!st)return;
+ st.innerHTML=`<div class="milBar"><span class="milQn">שאלה <b>${M.i+1}</b>/15 · על <b>${nf0(PRZ[M.i])} ₪</b></span><span class="milLL">
+  <button data-ll="ff" ${M.ll.ff?'':'disabled'} title="מוחק שתי תשובות שגויות" aria-label="גלגל הצלה: 50:50">50:50</button>
+  <button data-ll="av" ${M.ll.av?'':'disabled'} title="האווטאר אומר מה הוא חושב" aria-label="גלגל הצלה: שאל את האווטאר">🧑‍💼</button>
+  <button data-ll="aud" ${M.ll.aud?'':'disabled'} title="הקהל מצביע" aria-label="גלגל הצלה: שאל את הקהל">👥</button></span></div>
+ <div class="milQ"><span class="milC" style="${cv(x.c.k)}">${esc(x.c.name)}</span><div class="milQt">${esc(q.q)}</div></div>
+ <div class="milO">${q.o.map((o,i)=>`<button class="mo ${M.hid.includes(i)?'gone':''}" data-mo="${i}" ${M.hid.includes(i)?'disabled aria-hidden="true"':''}><span>${LET[i]}:</span><bdi>${esc(o)}</bdi></button>`).join('')}</div>
+ <div class="milFb" aria-live="polite"></div>
+ <div class="milFoot"><button class="milQuit" data-mil="walk">${M.i?`לפרוש עם ${nf0(PRZ[M.i-1])} ₪`:'לפרוש'}</button></div>`;
+ const lad=$('.milLadW');if(lad)lad.innerHTML=ladHTML();else st.insertAdjacentHTML('afterend',`<aside class="milLadW" aria-label="סולם הפרסים">${ladHTML()}</aside>`);
+ st.querySelector('.mo:not(.gone)')?.focus({preventScroll:true})}
+function fb(h){const f=$('.milFb');if(f)f.innerHTML=h}
+function milPick(i){if(!M||M.state!=='q')return;M.sel=i;M.state='confirm';document.querySelectorAll('.mo').forEach((b,j)=>b.classList.toggle('sel',j===i));
+ fb(`<div class="milConf"><span>תשובה סופית? <b>${LET[i]}</b></span><button class="prim" data-mil="final">כן, סופית</button><button data-mil="undo">רגע, לא</button></div>`);
+ AV&&AV.act('think',pick(['<b>תשובה סופית?</b> 🤔','בטוח? אפשר עוד לשנות…','הממ… זאת התשובה שלך?']),0)}
+function milFinal(){if(!M||M.state!=='confirm')return;M.state='wait';fb('<div class="milWait">⏳ בודקים…</div>');SFX.lock();
+ document.querySelectorAll('.mo').forEach(b=>b.disabled=true);
+ setTimeout(()=>{const x=M.qs[M.i],q=x.q,ok=M.sel===q.a;const B=document.querySelectorAll('.mo');B[q.a]?.classList.add('ok');if(!ok)B[M.sel]?.classList.add('no');
+  if(ok){SFX.ok();M.i++;statMax('milBest',M.i);
+   if(M.i===15){M.state='end';SFX.win();AV&&AV.confetti(60);setTimeout(()=>AV&&AV.confetti(60),700);AV&&AV.act('cheer','<b>מיליונר!!!</b> 👑 ענית נכון על כל 15 השאלות! אני לא מאמין!');milEnd(PRZ[14],true);return}
+   const ms=SAFE.includes(M.i-1);if(ms){AV&&AV.act('cheer',`נקודת ביטחון! 🛟 <b>${nf0(PRZ[M.i-1])} ₪</b> כבר שלך, לא משנה מה.`)}else AV&&AV.act(M.i>=10?'clap':'thumbs',pick(['נכון!! 🎉','בדיוק! 💪','תותח! 🔥','ידעתי שתדע 😎','נכון! ממשיכים…']),1);
+   M.state='next';fb(`<div class="milOk"><b>נכון!</b> ${esc(q.e||'')}<div class="milNx"><span>עכשיו יש לך <b>${nf0(PRZ[M.i-1])} ₪</b></span><button class="prim" data-mil="next">לשאלה ${M.i+1} ←</button></div></div>`);
+   const lad=$('.milLadW');if(lad)lad.innerHTML=ladHTML();$('[data-mil="next"]')?.focus()}
+  else{SFX.no();M.state='end';const won=M.i>9?PRZ[9]:M.i>4?PRZ[4]:0;AV&&AV.act('think',`אוי… התשובה הנכונה הייתה <b>${LET[q.a]}</b>. ${won?`אבל נקודת הביטחון שומרת לך <b>${nf0(won)} ₪</b> 🛟`:'בפעם הבאה! 💪'}`,1);
+   fb(`<div class="milNo"><b>לא נכון.</b> התשובה הנכונה: ${LET[q.a]} – ${esc(q.o[q.a])}. ${esc(q.e||'')}</div>`);setTimeout(()=>milEnd(won,false,true),2600)}},1600)}
+function milEnd(won,win,lost){if(!M)return;const n=M.i;M.state='end';const s=ST();s.milGames=(s.milGames||0)+1;store.set('stats',s);
+ const f=$('.milFoot');const html=`<div class="milEnd"><div class="milWon">${win?'👑':'💰'} <b>${nf0(won)} ₪</b></div><div>${win?'ענית נכון על כל 15 השאלות – אתה מיליונר!':`ענית נכון על ${n} ${n===1?'שאלה':'שאלות'}${lost?'':' ופרשת בזמן'}.`} השיא שלך: ${Math.max(n,s.milBest||0)}.</div><div class="milNx"><button class="prim" data-mil="again">משחק חדש 🔁</button><button data-fun="close">סגירה</button></div></div>`;
+ if(f)f.innerHTML=html;check()}
+function milWalk(){if(!M||!['q','next'].includes(M.state))return;const won=M.i?PRZ[M.i-1]:0;document.querySelectorAll('.mo').forEach(b=>b.disabled=true);
+ AV&&AV.act(won>=16000?'clap':'thumbs',won?`פרישה חכמה! יוצא עם <b>${nf0(won)} ₪</b> 💼`:'פורש לפני שהתחלנו? 😅 בפעם הבאה!',1);fb('');milEnd(won,false,false)}
+function milLL(k){if(!M||M.state!=='q'||!M.ll[k])return;M.ll[k]=0;SFX.ll();const q=M.qs[M.i].q,band=M.i<5?0:M.i<10?1:2;
+ document.querySelector(`[data-ll="${k}"]`).disabled=true;
+ if(k==='ff'){const w=shuf(q.o.map((_,i)=>i).filter(i=>i!==q.a));M.hid=w.slice(0,q.o.length-2);document.querySelectorAll('.mo').forEach((b,i)=>{if(M.hid.includes(i)){b.classList.add('gone');b.disabled=true}});AV&&AV.act('wink','מחקנו שתי תשובות שגויות. נשארו שתיים 😉',0)}
+ if(k==='av'){const live=q.o.map((_,i)=>i).filter(i=>!M.hid.includes(i));const p=[.9,.75,.6][band];const g=Math.random()<p?q.a:pick(live.filter(i=>i!==q.a))??q.a;
+  const conf=g===q.a?pick(['אני די בטוח 👍','נראה לי שזה, 80 אחוז','זה מה שהמרצה אמר, אני כמעט בטוח']):pick(['אבל אני לא בטוח בכלל 😬','ככה נראה לי… אל תסמוך עליי ב־100%']);
+  AV&&AV.act('think',`הממ… אני חושב שזה <b>${LET[g]}</b>. ${conf}`,1)}
+ if(k==='aud'){const live=q.o.map((_,i)=>i).filter(i=>!M.hid.includes(i));const base=[62,48,38][band]+Math.random()*14;let rest=100-base;const v={};v[q.a]=base;const others=live.filter(i=>i!==q.a);others.forEach((i,j)=>{const r=j===others.length-1?rest:Math.random()*rest;v[i]=r;rest-=r});
+  fb(`<div class="milAud" aria-label="תוצאות הצבעת הקהל">${q.o.map((_,i)=>`<div><i style="height:${(v[i]||0)}%"></i><b>${Math.round(v[i]||0)}%</b><span>${LET[i]}</span></div>`).join('')}</div>`);AV&&AV.act('wink','הקהל הצביע 👥 תסתכל על הגרף.',0)}}
+
+/* ---------- focus mode ---------- */
+let FO=null;
+function snd(kind){sndOff();if(kind==='off')return;const a=ac();if(!a)return;const vol=a.createGain();vol.gain.value=(+store.get('focvol',.5))*.6;vol.connect(a.destination);
+ const len=2*a.sampleRate,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);let last=0;
+ const brown=kind!=='rain';for(let i=0;i<len;i++){const w=Math.random()*2-1;if(brown){last=(last+.02*w)/1.02;d[i]=last*3.5}else d[i]=w*.5}
+ const n=a.createBufferSource();n.buffer=buf;n.loop=true;const nodes=[n,vol];let iv=null;
+ if(kind==='rain'){const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=700;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6500;const g=a.createGain();g.gain.value=.35;n.connect(hp).connect(lp).connect(g).connect(vol);nodes.push(hp,lp,g);
+  iv=setInterval(()=>{const s=a.createBufferSource();s.buffer=buf;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800+Math.random()*4500;bp.Q.value=4;const gg=a.createGain();const t=a.currentTime;gg.gain.setValueAtTime(.0001,t);gg.gain.linearRampToValueAtTime(.25+Math.random()*.3,t+.004);gg.gain.exponentialRampToValueAtTime(.0001,t+.05);s.connect(bp).connect(gg).connect(vol);s.start(t,Math.random()*1.5,.08)},55)}
+ else if(kind==='cafe'){const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=650;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=420;bp.Q.value=.7;const g=a.createGain();g.gain.value=.9;
+  const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=.23;lg.gain.value=.35;lfo.connect(lg).connect(g.gain);lfo.start();n.connect(lp).connect(bp).connect(g).connect(vol);nodes.push(lp,bp,g,lfo,lg);
+  iv=setInterval(()=>{if(Math.random()<.35){const f=2200+Math.random()*1800;[0,.07].forEach(t0=>{const o=a.createOscillator(),gg=a.createGain();o.frequency.value=f*(1+t0);const t=a.currentTime+t0;gg.gain.setValueAtTime(.0001,t);gg.gain.linearRampToValueAtTime(.05,t+.005);gg.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(gg).connect(vol);o.start(t);o.stop(t+.55)})}},2500)}
+ else{const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;n.connect(lp).connect(vol);nodes.push(lp)}
+ n.start();FO&&(FO.snd={nodes,iv,vol})}
+function sndOff(){if(!FO||!FO.snd)return;clearInterval(FO.snd.iv);FO.snd.nodes.forEach(x=>{try{x.stop&&x.stop()}catch(e){}try{x.disconnect()}catch(e){}});FO.snd=null}
+const SND=[['off','🔇','שקט'],['rain','🌧️','גשם'],['cafe','☕','בית קפה'],['noise','🌊','רעש חום']];
+function focusHTML(){const L=store.get('pomo',{})[TODAY]||{};const mins=Object.values(L).reduce((a,b)=>a+b,0);const ses=(ST().focusDay||{})[TODAY]||0;const sk=store.get('focsnd','off');
+ return `<div class="foc"><div class="focTop"><span class="focTag">🎧 מצב פוקוס</span><button class="fx" data-fun="close" aria-label="יציאה ממצב פוקוס">✕ יציאה</button></div>
+ <div class="focMain"><div class="focHost" id="focHost"></div><div class="focBox">
+  <div class="focMode" id="fmode">${PO.mode==='work'?'זמן לימוד':'הפסקה ☕'}</div>
+  <div class="focRing"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="tr"/><circle cx="60" cy="60" r="54" class="pg" id="fpg"/></svg><div class="focClk" id="fclk" role="timer">${fmtT(PO.left)}</div></div>
+  <div class="focBtns"><button class="prim" data-foc="go">${PO.run?'השהה':'התחל'}</button><button data-foc="reset">איפוס</button><button data-foc="skip">${PO.mode==='work'?'דלג להפסקה':'דלג ללימוד'}</button></div>
+  <div class="focOpts">
+   <label>קורס <select id="fk">${C.map(c=>`<option value="${c.k}" ${PO.k===c.k?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+   <div class="seg2" role="radiogroup" aria-label="אורך סשן"><button data-flen="25" class="${PO.wl===25?'on':''}" role="radio" aria-checked="${PO.wl===25}">25/5</button><button data-flen="50" class="${PO.wl===50?'on':''}" role="radio" aria-checked="${PO.wl===50}">50/10</button></div>
+  </div>
+  <div class="focSnd" role="radiogroup" aria-label="צליל רקע">${SND.map(([k,e,t])=>`<button data-fsnd="${k}" class="${sk===k?'on':''}" role="radio" aria-checked="${sk===k}"><span>${e}</span>${t}</button>`).join('')}<input type="range" id="fvol" min="0" max="1" step="0.05" value="${store.get('focvol',.5)}" aria-label="עוצמת צליל"></div>
+  <div class="focLog" id="flog">היום: <b>${ses}</b> סשנים · <b>${mins}</b> דקות לימוד</div>
+ </div></div></div>`}
+function focusOpen(){FO={snd:null,wl:null};ovOpen('focus',focusHTML());AV&&AV.host($('#focHost'),'focus');focusTick();
+ const sk=store.get('focsnd','off');if(sk!=='off')snd(sk);setTimeout(()=>AV&&AV.act('wave',PO.run?'ממשיכים בפוקוס 💪':'מצב פוקוס! 🎧 בחר קורס, צליל רקע, ולחץ "התחל". אני לומד איתך.',1),400)}
+async function wake(on){try{if(on&&'wakeLock' in navigator){FO.wl=await navigator.wakeLock.request('screen')}else if(FO&&FO.wl){FO.wl.release();FO.wl=null}}catch(e){}}
+function focusGo(){if(PO.run){clearInterval(PO.t);PO.run=false;document.title=TITLE0;wake(false)}else{PO.k=$('#fk')?.value||PO.k||C[0]?.k;PO.run=true;ac();PO.t=setInterval(pomoTick,1000);wake(true);const s=ST();study(s);store.set('stats',s);check()}focusTick()}
+function focusTick(){if(ovKind!=='focus')return;const T=(PO.mode==='work'?PO.wl:PO.bl)*60;const c=$('#fclk');if(c)c.textContent=fmtT(Math.max(0,PO.left));
+ const pg=$('#fpg');if(pg){const L=2*Math.PI*54;pg.style.strokeDasharray=L;pg.style.strokeDashoffset=L*(PO.left/T)}
+ const m=$('#fmode');if(m)m.textContent=PO.mode==='work'?'זמן לימוד':'הפסקה ☕';ovEl&&ovEl.classList.toggle('brk',PO.mode!=='work');
+ const g=$('[data-foc="go"]');if(g)g.textContent=PO.run?'השהה':'התחל';const sk=$('[data-foc="skip"]');if(sk)sk.textContent=PO.mode==='work'?'דלג להפסקה':'דלג ללימוד'}
+function focusLog(){const el=$('#flog');if(!el)return;const L=store.get('pomo',{})[TODAY]||{};const mins=Object.values(L).reduce((a,b)=>a+b,0);const ses=(ST().focusDay||{})[TODAY]||0;el.innerHTML=`היום: <b>${ses}</b> סשנים · <b>${mins}</b> דקות לימוד`}
+function pomoSwitch(was){if(was==='work'){const s=ST();s.focusDay=s.focusDay||{};s.focusDay[TODAY]=(s.focusDay[TODAY]||0)+1;store.set('stats',s);stat('focus',1,1);
+  ovKind==='focus'&&AV&&AV.act('cheer',`סשן הושלם! 🎉 עכשיו <b>${PO.bl} דקות הפסקה</b> – לקום, למתוח, לשתות ☕`)}
+ else ovKind==='focus'&&AV&&AV.act('wave','ההפסקה נגמרה – חוזרים ללמוד 💪',1);focusTick();focusLog()}
+function focusOff(){sndOff();wake(false)}
+
+/* ---------- home strip + clicks ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-fun]');if(!b)return;
+ const f=b.dataset.fun;if(f==='mil'){milOpen();return}if(f==='focus'){focusOpen();return}if(f==='med'){ovOpen('med',medHTML());$('.fov [data-fun="close"]')?.focus();return}if(f==='close'){ovClose();return}
+ if(b.dataset.mk!=null){document.querySelectorAll('.milPick button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});return}
+ const m=b.dataset.mil;if(m==='go'){milGo($('.milPick .on')?.dataset.mk||'');return}if(m==='final'){milFinal();return}if(m==='undo'){if(M&&M.state==='confirm'){M.state='q';M.sel=null;document.querySelectorAll('.mo').forEach(x=>x.classList.remove('sel'));fb('')}return}
+ if(m==='next'){if(M&&M.state==='next'){M.state='q';M.hid=[];milDraw();if(M.i===5||M.i===10)AV&&AV.act('think',`שאלה ${M.i+1}… עכשיו זה נהיה רציני 😬`,0)}return}
+ if(m==='walk'){milWalk();return}if(m==='again'){const k=M?M.k:'';milGo(k);return}
+ if(b.dataset.mo!=null){milPick(+b.dataset.mo);return}if(b.dataset.ll){milLL(b.dataset.ll);return}
+ const fo=b.dataset.foc;if(fo==='go'){focusGo();return}if(fo==='reset'){clearInterval(PO.t);PO.run=false;PO.mode='work';PO.left=PO.wl*60;document.title=TITLE0;wake(false);focusTick();return}
+ if(fo==='skip'){PO.left=0;const was=PO.mode;PO.mode=PO.mode==='work'?'break':'work';PO.left=(PO.mode==='work'?PO.wl:PO.bl)*60;focusTick();if(was==='break')AV&&AV.act('wave','חוזרים ללמוד 💪',1);return}
+ if(b.dataset.flen){const w=+b.dataset.flen;PO.wl=w;PO.bl=w===50?10:5;if(!PO.run){PO.left=(PO.mode==='work'?PO.wl:PO.bl)*60}document.querySelectorAll('[data-flen]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});focusTick();return}
+ if(b.dataset.fsnd){store.set('focsnd',b.dataset.fsnd);document.querySelectorAll('[data-fsnd]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});snd(b.dataset.fsnd);return}});
+document.addEventListener('input',e=>{if(e.target.id==='fvol'){store.set('focvol',+e.target.value);if(FO&&FO.snd)FO.snd.vol.gain.value=+e.target.value*.6}});
+document.addEventListener('change',e=>{if(e.target.id==='fk')PO.k=e.target.value});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&FO&&PO.run&&ovKind==='focus')wake(true)});
+
+/* first run: count today's visit, unlock what was already earned without a fanfare */
+(()=>{const s=ST();s.days=s.days||[];if(!s.days.includes(TODAY)){s.days.push(TODAY);s.days=s.days.slice(-60);store.set('stats',s)}
+ checkNow();silent=false;medDraw()})();
+return {_a:()=>M&&M.qs[M.i]?.q.a,stat,ans:answer,check,pomoTick:focusTick,pomoSwitch,mil:milOpen,focus:focusOpen,medals:()=>ovOpen('med',medHTML()),MED}})();
 }
 </script><script>if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body></html>
