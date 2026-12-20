@@ -291,6 +291,78 @@ body.fovopen{overflow:hidden}
 @media(max-width:860px){#av .sign{padding:2px 5px}#av .sign b{font-size:.9rem}#av .sign small{font-size:.5rem}}
 @media(prefers-reduced-motion:reduce){#av .sign.lucky{animation:none}.mo.ok{animation:none}}
 </style>
+<style>
+/* ===== after the exam ===== */
+.pexs{padding:22px 0 0}.pexs .w{display:grid;gap:10px}
+.pxc{border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,var(--sur)),var(--sur));border:1px solid color-mix(in srgb,var(--c) 35%,var(--line))}
+.pxh{display:flex;gap:12px;align-items:center}.pxh>div{flex:1}.pxh b{display:block;font-size:1.05rem}.pxh small{color:var(--mut);font-size:.82rem}
+.pxe{font-size:2rem;animation:pxBounce 1.6s ease-in-out infinite}@keyframes pxBounce{50%{transform:translateY(-4px) rotate(-8deg)}}
+.pxx{min-height:0;border:0;background:none;color:var(--mut);cursor:pointer;font-size:1rem;padding:4px 8px}
+.pxf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.pxf input{width:84px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.pxr{margin-top:10px;font-size:.98rem}.pxr b{font-size:1.25rem;color:var(--cx)}
+/* ===== timeline ===== */
+.tls{padding:22px 0 0}
+.tlleg{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--mut)}.tlleg span{display:flex;gap:5px;align-items:center}
+.tlleg i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mut)}.tlleg i.asg{border-radius:2px;transform:rotate(45deg);background:#e7a91e}.tlleg i.exA{width:14px;height:14px;background:var(--hero)}.tlleg i.exB{width:14px;height:14px;background:none;border:2px solid var(--hero)}
+.tlw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--sur);padding:8px 0 10px;scrollbar-width:thin}
+.tli{position:relative;min-width:1100px;padding:24px 0 4px}
+.tlg{position:absolute;top:0;bottom:0;left:8px;right:150px;pointer-events:none}.tlmo{position:absolute;inset:0 0 auto 0;height:20px}.tlmo span{position:absolute;top:2px;font-size:.75rem;color:var(--mut);transform:translateX(50%);border-inline-start:1px solid var(--line);padding-inline-start:4px}
+.tlr{position:relative;height:38px;display:flex;align-items:center}
+.tln{position:sticky;right:0;z-index:4;width:142px;font-size:.78rem;font-weight:700;color:var(--cx);background:var(--sur);padding:2px 10px;border-radius:0 8px 8px 0;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:-6px 0 8px var(--sur)}
+.tlt{position:absolute;top:0;bottom:0;left:8px;right:150px}.tlt::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dotted color-mix(in srgb,var(--c) 30%,transparent)}
+.tlm{position:absolute;top:50%;transform:translate(50%,-50%);min-height:0;padding:0;border:0;cursor:pointer;width:11px;height:11px;border-radius:50%;background:var(--c);font:inherit;font-size:.68rem;font-weight:800;color:#fff;line-height:1}
+.tlm.past.lec{opacity:.55}
+.tlm.asg{width:12px;height:12px;border-radius:2px;transform:translate(50%,-50%) rotate(45deg);background:#e7a91e;box-shadow:0 0 0 2px var(--sur)}
+.tlm.exA{width:26px;height:26px;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.tlm.exB{width:24px;height:24px;background:var(--sur);border:2px solid var(--c);color:var(--cx)}
+.tlm:hover,.tlm:focus-visible{z-index:3;transform:translate(50%,-50%) scale(1.25)}.tlm.asg:hover{transform:translate(50%,-50%) rotate(45deg) scale(1.25)}
+.tltoday{position:absolute;top:18px;bottom:-4px;border-right:2px solid #e0466b;z-index:1}.tltoday span{position:absolute;top:-16px;transform:translateX(50%);background:#e0466b;color:#fff;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:99px;white-space:nowrap}
+/* ===== heat map ===== */
+.heat{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 16px;background:var(--sur)}
+.heat summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.heat summary b{font-size:1.08rem}.heat summary .mut{font-size:.8rem}
+.hm{display:grid;gap:9px;margin-top:12px}
+.hr{display:grid;grid-template-columns:minmax(0,1fr) 34%;gap:4px 12px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--bg)}
+.hn{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hn b{font-size:.92rem}.hl{font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:99px}
+.hr.hot .hl{background:#fde3e3;color:#b42318}.hr.warm .hl{background:#fff1d6;color:#a15c07}.hr.cool .hl{background:#e3f6ec;color:#14804a}
+[data-theme=dark] .hr.hot .hl{background:#4a1616;color:#ffb4b4}[data-theme=dark] .hr.warm .hl{background:#46300d;color:#ffd38a}[data-theme=dark] .hr.cool .hl{background:#12372a;color:#a8f0c4}
+.hb{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.hb i{display:block;height:100%;border-radius:99px}
+.hr.hot .hb i{background:linear-gradient(90deg,#ff9a3d,#e0466b)}.hr.warm .hb i{background:linear-gradient(90deg,#ffd36e,#ff9a3d)}.hr.cool .hb i{background:linear-gradient(90deg,#9be3b8,#3ac27a)}
+.hi{grid-column:1/-1;display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;font-size:.78rem;color:var(--mut)}.hi .g{color:var(--ok)}.hi .m{color:#a15c07}.hi .b{color:var(--bad)}
+.ha{margin-inline-start:auto;display:flex;gap:6px}.ha button{min-height:0;padding:3px 11px;border-radius:99px;font-size:.78rem}
+@media(max-width:640px){.hr{grid-template-columns:1fr}}
+/* ===== explain like a friend ===== */
+.exf{margin:10px auto 0;max-width:560px;text-align:center}
+.exb{min-height:0;border-radius:99px;padding:7px 16px;font-size:.88rem;background:color-mix(in srgb,var(--ac) 10%,var(--sur));border:1px solid color-mix(in srgb,var(--ac) 35%,var(--line));color:var(--ink);cursor:pointer}
+.ext{margin-top:8px;text-align:start;background:var(--sur);border:1px dashed color-mix(in srgb,var(--ac) 45%,var(--line));border-radius:14px;padding:10px 14px;line-height:1.65;font-size:.95rem}
+.exall .tb{display:grid;gap:8px}.exi{padding:8px 0;border-top:1px solid var(--line)}.exi:first-child{border-top:0}.exi b{display:block;margin-bottom:2px}.exi p{margin:0;line-height:1.6;color:var(--ink)}
+/* ===== season layer ===== */
+.hero{position:relative}.ssn{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}.hero>.w{position:relative;z-index:1}
+.ssn i{position:absolute;top:-8%;font-style:normal;color:#fff;opacity:.75;animation:ssnFall linear infinite;will-change:transform}
+@keyframes ssnFall{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dr),118vh) rotate(260deg)}}
+.ssn.winter i{opacity:.55}.ssn.summer i{color:#ffe9a8;animation-name:ssnTwinkle;top:auto;bottom:auto}
+.ssn.summer i:nth-child(odd){top:20%}.ssn.summer i:nth-child(even){top:60%}
+@keyframes ssnTwinkle{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:.85;transform:scale(1.1)}}
+.ssn.rain i{width:1.5px;height:18px;background:linear-gradient(transparent,rgba(255,255,255,.55));font-size:0!important;animation-name:ssnRain;opacity:.7}
+@keyframes ssnRain{from{transform:translate(0,0)}to{transform:translate(-30px,118vh)}}
+.ssnb{min-height:0;width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font-size:1.05rem;cursor:pointer;padding:0}
+.ssnb[aria-pressed=false]{opacity:.45;filter:grayscale(1)}
+@media(prefers-reduced-motion:reduce){.ssn{display:none}.pxe{animation:none}}
+/* ===== avatar mood props ===== */
+#av .props{position:absolute;inset:0;pointer-events:none;z-index:2}
+#av .prop{position:absolute;opacity:0;transition:opacity .35s}
+#av.gest .prop,#av.hosted .prop{opacity:0!important}
+#av .mug{width:24%;left:72%;top:45%;fill:#fff;stroke:#c2410c;stroke-width:1.6}#av .mug .bd{fill:#c2410c;stroke:none}#av .mug .st{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;animation:steam 2.4s ease-in-out infinite;opacity:.9}
+@keyframes steam{0%,100%{transform:translateY(0);opacity:.2}50%{transform:translateY(-2px);opacity:.95}}
+#av.m-morning .mug{opacity:1}
+#av .umb{width:100%;left:0;top:-25%;height:100%;overflow:visible}#av .umb .cp{fill:#e0466b;stroke:#9d1f3b;stroke-width:1.2}#av .umb .sh,#av .umb .hk{fill:none;stroke:#333;stroke-width:1.6;stroke-linecap:round}
+#av.m-rain .umb{opacity:1}
+#av .zz{left:66%;top:-2%;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}#av .zz i{position:absolute;font-style:normal;animation:zz 3s ease-in-out infinite;opacity:0}
+#av .zz i:nth-child(1){font-size:.7rem}#av .zz i:nth-child(2){font-size:.9rem;animation-delay:1s}#av .zz i:nth-child(3){font-size:1.1rem;animation-delay:2s}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(14px,-26px)}}
+#av.m-night .zz{opacity:1}
+@media(prefers-reduced-motion:reduce){#av .zz i,#av .mug .st{animation:none;opacity:.8}}
+</style>
+<section class="pexs" aria-label="אחרי המבחן" hidden><div class="w" id="pex"></div></section>
 <section class="fun" aria-label="משחקים וכלים"><div class="w"><div class="funr">
 <button class="funb" data-fun="mil"><span class="fe" aria-hidden="true">💰</span><span><b>מי רוצה להיות מיליונר</b><small>15 שאלות מהחומר – האווטאר מנחה</small></span></button>
 <button class="funb" data-fun="focus"><span class="fe" aria-hidden="true">🎧</span><span><b>מצב פוקוס</b><small>טיימר, צלילי רקע, והאווטאר לומד איתך</small></span></button>
@@ -322,6 +394,7 @@ button.lnk{background:none;border-color:transparent;color:var(--mut)}
  #printArea .ds h2{font-size:10.5pt;margin:4pt 0 2pt;padding-bottom:1pt}#printArea .ds p{margin:1.5pt 0;font-size:9pt;line-height:1.35}
  #printArea .dsf{direction:ltr;text-align:center;font-family:Consolas,monospace;font-size:9pt;border:.8pt solid #888;border-radius:3pt;padding:1.5pt 4pt;margin:2pt 0;unicode-bidi:plaintext}}
 </style>
+<section class="tls" aria-label="ציר הזמן של הסמסטר"><div class="w" id="tl"></div></section>
 <section class="plan" aria-label="מטלות וחזרה יומית"><div class="w"><div class="wk2"><div class="panel" id="asg"></div><div class="panel" id="daily"></div></div></div></section>
 <section class="plan" aria-label="תוכנית הלימוד"><div class="w"><div class="pl" id="plan"></div></div></section>
 <style>
@@ -378,8 +451,13 @@ main{padding:22px 0 40px;scroll-margin-top:10px}
 .warn{background:light-dark(#fff6dd,#2d2614)}.warn svg{color:#b07800}
 </style>
 <style>
-body.incourse .dash,body.incourse section.plan,body.incourse section.rules,body.incourse .hgrid{display:none}
+body.incourse .dash,body.incourse .tls,body.incourse .pexs,body.incourse section.plan,body.incourse section.rules,body.incourse .hgrid{display:none}
 body.incourse .hero .bar0{margin-bottom:0}
+body.nosem footer,body.nosem .hgrid,body.nosem .dash,body.nosem section.plan,body.nosem section.rules,body.nosem .fun,body.nosem .pexs,body.nosem .tls,body.nosem #crumb,body.nosem .backbar{display:none!important}
+body.nosem .hero .bar0{margin-bottom:0}
+.soonx{min-height:58vh;display:grid;place-items:center}.soonx b{font-size:clamp(4rem,16vw,11rem);font-weight:900;letter-spacing:-.02em;background:linear-gradient(135deg,var(--hero),#7b8cff);-webkit-background-clip:text;background-clip:text;color:transparent;animation:soonIn .8s cubic-bezier(.2,1.2,.4,1)}
+@keyframes soonIn{from{opacity:0;transform:scale(.85)}}
+@media(prefers-reduced-motion:reduce){.soonx b{animation:none}}
 body.incourse #course{padding-top:18px}
 .cbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}
 .cback{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--sur);border:1px solid var(--line);border-radius:12px;padding:8px 14px 8px 12px;box-shadow:var(--sh)}
@@ -1277,6 +1355,7 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
    const nx=C.filter(c=>act(c)&&days(act(c).d)>0).sort((x,y)=>days(act(x).d)-days(act(y).d))[0];if(nx){const n=days(act(nx).d);L.push(`עוד <b>${dw(n)}</b> למבחן ב${esc(nx.name)}. ${n<=7?'זה הזמן לחזור על המבחנים לדוגמה 💪':'אתה בכיוון!'}`)}
    const D=store.get('asg_done',{});const op=ASG.filter(x=>x.d&&!(D[x.id]!=null?D[x.id]:x.sub)&&days(x.d)>=0).sort((x,y)=>x.d.localeCompare(y.d))[0];if(op){const n=days(op.d);L.push(`תזכורת: <b>${esc(op.t)}</b> – ${n===0?'היום':n===1?'מחר':'עוד '+dw(n)}.`)}
    const s=store.get('daily',null);if(!s||s.d!==TODAY||Object.keys(s.r||{}).length<(s.it||[]).length)L.push('יש לך <b>חזרה יומית</b> של 5 דקות שמחכה 😉');else{const st=store.get('dstreak',{n:0});L.push(`סיימת את החזרה היומית – ${st.n>1?`<b>${st.n} ימים ברצף</b>! 🔥`:'כל הכבוד! 🔥'}`)}
+   if(window.AVX)try{L.push(...AVX())}catch(e){}
    return L};
   const bub=$('#avb');
   const hide=()=>{el.classList.remove('talk','quiz');qz=null};let hov=false,left=0;
@@ -1293,7 +1372,7 @@ const AV=(()=>{const el=$('#av');if(!el)return null;
   function layer(n){if(V[n])return V[n];let x;if(!SAF){x=document.createElement('video');x.muted=true;x.playsInline=true;x.preload='auto';x.src=src(n,'webm');x.disablePictureInPicture=true}else{x=document.createElement('img');x.alt=''}
    x.className='ly';x.dataset.c=n;x.setAttribute('aria-hidden','true');fig.appendChild(x);return V[n]=x}
   let ac='idle',busy=false,queued=null,gT=null,ready=false;
-  function show(x){fig.querySelectorAll('.ly').forEach(y=>{if(y!==x)y.classList.remove('on')});x.classList.add('on');el.classList.add('playing')}
+  function show(x){el.classList.toggle('gest',x.dataset.c!=='idle');fig.querySelectorAll('.ly').forEach(y=>{if(y!==x)y.classList.remove('on')});x.classList.add('on');el.classList.add('playing')}
   function idleGo(){if(RM)return;const v=layer('idle');
    if(!SAF){v.onended=()=>{if(queued){const q=queued;queued=null;begin(q.n,q.cb)}else if(ac==='idle'&&live()){v.currentTime=0;v.play().catch(()=>{})}};
     v.play().then(()=>{ready=true;if(ac==='idle')show(v);if(!live())v.pause()}).catch(()=>{})}
@@ -1515,6 +1594,7 @@ function overview(c){
  let h=`<div class="ctl" style="justify-content:flex-start;margin:0 0 12px"><button data-pr="1">${I('file')}דף נוסחאות ומושגים להדפסה</button>${(c.lec||[]).some(l=>(l.hl||[]).length)?`<button data-pr="hl">${I('vol')}"המרצה הדגיש" – כל ההרצאות בדף אחד</button>`:''}${c.k==='dec'?`<button data-pr="ds">${I('calc')}טיוטת דף עזר למבחן (להדפסה ולהשלמה)</button>`:''}<span class="mut" id="prn" style="font-size:.85rem"></span></div><div class="info">${I('info')}<div>${esc(c.info)}</div></div>`;
  if(c.note)h+=`<div class="info warn">${I('info')}<div>${esc(c.note)}</div></div>`;
  if(c.tasks)h+=`<h3 style="font-size:1.294rem">המטלות</h3><div class="tasks">${c.tasks.map(t=>`<div><em>${esc(t[2])}</em><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join('')}</div>`;
+ h+=typeof heatHTML==='function'?heatHTML(c):'';
  if(c.lec&&c.lec.length)h+=`<div class="ph"><h3>מההרצאות</h3><span class="mut" style="font-size:.85rem">סיכום מהכתוביות של ההקלטות במודל</span></div>`+hlAll(c)+c.lec.slice().reverse().map(l=>`<details class="tp lec"><summary><span class="n">${I('vol')}</span><span><span class="wk">הרצאה ${esc(pd0(l.d))}${l.len?' · '+esc(l.len)+' שעות':''}</span><br><span class="tt">${esc(l.t)}</span></span>${I('chev','chev')}</summary><div class="bd">
   ${l.hl&&l.hl.length?`<div class="ls hl"><h5>${I('info')}המרצה הדגיש – חשוב למבחן</h5>${l.hl.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
   <div class="ls"><h5>${I('book')}עיקרי השיעור</h5><ul>${l.sum.map(p=>`<li>${p}</li>`).join('')}</ul></div>
@@ -1523,6 +1603,7 @@ function overview(c){
   ${(l.cards||[]).length||(l.quiz||[]).length?`<div class="ls prc"><h5>${I('card')}נוסף לתרגול</h5><p>${(l.cards||[]).length} כרטיסיות ו־${(l.quiz||[]).length} שאלות מההרצאה הזו נוספו ללשוניות "כרטיסיות" ו"תרגול".</p></div>`:''}
   <p class="mut" style="font-size:.78rem;margin:8px 0 0">נכתב מכתוביות אוטומטיות של ההקלטה – ייתכנו אי־דיוקים.</p></div></details>`).join('');
  h+=`<div class="ph"><h3>נושאי הקורס</h3><span class="mut">חזרת על ${got} מתוך ${tot} נושאים שנלמדו</span></div><div class="pp" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${got}"><i style="width:${tot?got/tot*100:0}%"></i></div>`;
+ h+=typeof explainAll==='function'?explainAll(c):'';
  let k=0;
  h+=c.topics.map((t,i)=>{const num=t.later?'·':++k;const n=nt[i]||'';return `<details class="tp ${dn[i]?'done':''} ${t.later?'later':''}" ${opened.has(i)?'open':''}><summary><span class="n">${dn[i]?'✓':num}</span><span><span class="wk">${esc(t.w)}${t.later?' · טרם נלמד':''}${n?' · יש הערה':''}</span><br><span class="tt">${esc(t.t)}</span></span>${I('chev','chev')}</summary><div class="bd"><ul>${t.p.map(p=>`<li>${p}</li>`).join('')}</ul><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${t.later?'':`<label><input type="checkbox" data-t="${i}" ${dn[i]?'checked':''}> חזרתי על הנושא</label>`}<button class="sp" data-tts="${i}" aria-label="השמע את הסיכום של ${esc(t.t)}">${I('vol')}השמע</button></div><details class="note" ${n?'open':''}><summary>${I('note')}הערות שלי</summary><textarea data-n="${i}" aria-label="הערות שלי על ${esc(t.t)}" placeholder="מה חשוב לזכור, מה לא הבנתי, דוגמה מהשיעור…">${esc(n)}</textarea><span class="saved" aria-live="polite"></span></details></div></details>`}).join('');
  return h;
@@ -1537,6 +1618,7 @@ function cards(c){
  if(fi>=fOrder.length){return h+`<div class="fl" style="text-align:center"><h3>${fOrder.length?'סיימת סבב!':'אין כרטיסים לתרגול – הכול מסומן "יודע".'}</h3><p class="mut">הכרטיסים שלא ידעת יופיעו ראשונים בסבב הבא.</p><div class="ctl"><button class="prim" data-f="round">סבב חדש</button><button data-f="weak">רק מה שלא ידעתי</button><button data-f="resetbox">איפוס הסימונים</button></div></div>`}
  const ci=fOrder[fi],k=c.cards[ci];
  return h+`<div class="fl"><button class="fc ${fFlip?'on':''}" id="fc" aria-label="${fFlip?'תשובה: '+esc(k[1]):'שאלה: '+esc(k[0])+'. לחץ להפיכה'}"><div class="fr">${esc(k[0])}<small>לחץ או רווח להפיכה</small></div><div class="bk">${esc(k[1])}<small class="mut">ידעת?</small></div></button></div>
+ <div class="exw" ${fFlip?'':'hidden'}>${typeof explainFor==='function'?explainFor(c,k[0]):''}</div>
  <div class="lb" ${fFlip?'':'hidden'} id="lb"><button class="no" data-f="no">לא ידעתי</button><button class="yes" data-f="yes">ידעתי ✓</button></div>
  <div class="ctl"><button data-f="prev" ${fi?'':'disabled'}>→ הקודם</button><b aria-live="polite">${fi+1} / ${fOrder.length}</b><button data-f="next">דלג ←</button><button data-f="round">ערבב מחדש</button></div>`;
 }
@@ -1662,7 +1744,7 @@ function backbar(){return `<nav class="cbar" aria-label="ניווט בין קו�
 function goHome(push){if(!cur){window.scrollTo({top:0,behavior:'smooth'});return}if(push)history.pushState(null,'',location.pathname+location.search);cur=null;resetState();render();window.scrollTo({top:0})}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-home]');if(!a)return;e.preventDefault();goHome(true)});
 function resetState(){tab='over';fi=0;fFlip=false;qi=0;qset='all';fOrder=[];onlyNew=false;opened=null;flash='';if(timer){clearInterval(timer);timer=null}if(mk&&mk.st==='run')mk.st='setup';mk=null}
-function go(){if(!C.length){document.body.classList.remove('incourse');$('#course').hidden=false;drawCards();drawPlan();drawWeak();$('#cv').innerHTML=`<div class="panel"><h2 style="font-size:1.6rem">${esc(SEM.name)}</h2><p>הקורסים של הסמסטר הזה עוד לא נוספו. כשיעלו סילבוסים וחומרים למודל, בקש ממני לעדכן את האתר ואבנה כאן את כל הקורסים – באותו מבנה.</p>${SEM.soon?`<p style="margin-bottom:4px"><b>קורסים שכבר מופיעים במודל לסמסטר הזה</b> <span class="mut">(רשימה חלקית)</span>:</p><ul>${SEM.soon.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}<div class="ctl" style="justify-content:flex-start"><button class="prim" data-sem-back="1">חזרה ל${esc(SEMS[0].name)}</button></div></div>`;return}
+function go(){if(!C.length){document.body.classList.remove('incourse');document.body.classList.add('nosem');$('#course').hidden=false;$('#cv').innerHTML=`<div class="soonx" role="status"><b>בקרוב</b></div>`;return}
  const h=location.hash.slice(1);const s=store.get('cur','');cur=order.includes(h)?h:null;if(cur)store.set('cur',cur);resetState();render()}
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h){goHome();return}if(!order.includes(h)){if(cur)$('#course').focus();return}if(h===cur)return;go();$('#course').focus({preventScroll:true});$('#course').scrollIntoView({block:'start'})});
 function tick(c){mk.left--;const el=$('#tl');if(el)el.textContent=fmtT(Math.max(0,mk.left));if(mk.left===299)render(true);if(mk.left<=0){mockFinish(c);render()}}
@@ -1670,7 +1752,7 @@ $('#cv').addEventListener('click',e=>{
  const c=byId(cur);const b=e.target.closest('button');if(!b)return;
  if(b.dataset.semBack){store.set('sem',SEMS[0].id);location.reload();return}
  if(b.dataset.tab){if(tab==='mock'&&mk&&mk.st==='run'&&b.dataset.tab!=='mock'){mk.paused=true}tab=b.dataset.tab;flash='';if(tab==='cards'){fOrder=[];fi=0;onlyNew=false;fFlip=false}render(true);$(`[data-tab="${tab}"]`).focus();return}
- if(b.id==='fc'){fFlip=!fFlip;b.classList.toggle('on',fFlip);const k=c.cards[fOrder[fi]];b.setAttribute('aria-label',fFlip?'תשובה: '+k[1]:'שאלה: '+k[0]+'. לחץ להפיכה');$('#lb').hidden=!fFlip;return}
+ if(b.id==='fc'){fFlip=!fFlip;b.classList.toggle('on',fFlip);const k=c.cards[fOrder[fi]];b.setAttribute('aria-label',fFlip?'תשובה: '+k[1]:'שאלה: '+k[0]+'. לחץ להפיכה');$('#lb').hidden=!fFlip;const xw=$('.exw');if(xw)xw.hidden=!fFlip;return}
  const f=b.dataset.f;
  if(f){const bx=boxes(c);
   if(f==='yes'||f==='no'){const ci=fOrder[fi];bx[ci]=f==='yes'?2:1;store.set('box_'+c.k,bx);window.FUN&&FUN.stat('cards',1,1);fi++;fFlip=false;render(true);($('#fc')||$('[data-f="round"]'))?.focus();return}
@@ -1723,11 +1805,108 @@ $('#cv').addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.clas
 document.addEventListener('keydown',e=>{if(tab!=='cards'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||!$('#fc'))return;const c=byId(cur);
  if(e.key==='ArrowLeft'){fi++;fFlip=false;render(true);($('#fc')||$('[data-f="round"]'))?.focus()}
  if(e.key==='ArrowRight'&&fi>0){fi--;fFlip=false;render(true);$('#fc')?.focus()}});
-go();
 /* every link to another site opens in a new tab */
 document.addEventListener('click',e=>{const l=e.target.closest('a[href]');if(!l||l.target||e.defaultPrevented)return;let u;try{u=new URL(l.href,location.href)}catch(err){return}if(!/^https?:$/.test(u.protocol)||u.origin===location.origin)return;l.target='_blank';l.rel='noopener'},true);
 /* refresh countdowns when the app is reopened on a new day */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const n=new Date();if(ds(new Date(n.getFullYear(),n.getMonth(),n.getDate()))!==TODAY)location.reload()}});
+/* ===== extras: exam heat map, friend explanations, semester timeline, post-exam, season, weather mood ===== */
+const EXPL={"fin": {"עלות אלטרנטיבית": "נגיד שיש לך ערב פנוי: אתה יכול לעבוד משמרת ב־300 ₪ או ללכת לסרט. אם הלכת לסרט, הסרט \"עלה\" לך גם את הכרטיס וגם את ה־300 ₪ שוויתרת עליהם. זאת העלות האלטרנטיבית: מה שהפסדת מהאפשרות הכי טובה שלא בחרת.", "נוסחת הערך העתידי": "שמת 1,000 ₪ בפיקדון ב־5% לשנה. אחרי שנה יש 1,050, ובשנה השנייה הריבית כבר על 1,050, לא על 1,000. ככה הכסף \"מתגלגל\" כמו כדור שלג. ערך עתידי = כמה הכסף של היום יהיה שווה בעוד כמה שנים.", "נוסחת הערך הנוכחי": "אם מבטיחים לך 1,100 ₪ בעוד שנה, כמה זה שווה היום? אם בבנק היית מקבל 10%, אז 1,000 ₪ היום = 1,100 בעוד שנה. ערך נוכחי זה ה\"תרגום\" של כסף עתידי לכסף של היום.", "מהו NPV?": "קונה עגלת קפה ב־50,000 ₪ ומעריך כמה היא תכניס כל שנה. מתרגמים את כל ההכנסות העתידיות לשקלים של היום ומורידים את ה־50,000. אם נשאר פלוס – העסק שווה יותר ממה ששילמת. NPV חיובי = כדאי.", "מהו IRR?": "ה־IRR הוא ה\"ריבית\" שההשקעה עצמה נותנת לך. אם עגלת הקפה מחזירה כמו פיקדון של 18%, וההלוואה שלקחת עולה 8% – אתה מרוויח על ההפרש. IRR גבוה מעלות ההון = כדאי.", "Payback": "שאלה של חבר: \"תוך כמה זמן אני מחזיר את הכסף?\". קנית מכונת כביסה ב־2,000 וחוסך 500 בשנה על מכבסה – תוך 4 שנים החזרת. פשוט, אבל לא מתחשב במה שקורה אחרי ובערך הזמן של הכסף.", "מה קורה למחיר אג״ח כשהתשואה לפדיון עולה?": "נדנדה: כשהריבית בשוק עולה, אג״ח ישנה עם קופון נמוך פחות אטרקטיבית – אז כדי שמישהו יקנה אותה, המחיר שלה יורד. תשואה עולה ← מחיר יורד.", "קופון מול תשואה לפדיון": "הקופון זה מה שכתוב על ה\"פתק\" – כמה ריבית האג״ח משלמת על הערך הנקוב. התשואה לפדיון זה מה שאתה באמת מרוויח לפי המחיר ששילמת. קנית בהנחה? התשואה שלך גבוהה מהקופון.", "מרווח אשראי": "למה חבר שתמיד מחזיר חובות מקבל ממך הלוואה בלי ריבית, וחבר שמבריז צריך \"לשלם\" יותר? מרווח אשראי = הריבית הנוספת שחברה מסוכנת משלמת מעבר לריבית של המדינה, בגלל הסיכון שלא תחזיר.", "מה ההבדל בין סיכון לאי־ודאות?": "סיכון זה כמו להטיל קובייה – אתה לא יודע מה ייצא, אבל יודע את הסיכויים. אי־ודאות זה כמו לפתוח עסק בתחום חדש לגמרי – אתה אפילו לא יודע מה הסיכויים.", "מה עושה מינוף לתשואה?": "קנית דירה ב־1,000,000 עם 250,000 שלך ו־750,000 משכנתא. הדירה עלתה 10%? הרווחת 100,000 על 250,000 שלך – 40%! אבל אם ירדה 10% – הפסדת 40%. מינוף מגדיל גם את הרווח וגם את ההפסד.", "מה ההבדל בין צבירה להיוון?": "צבירה = הולכים קדימה בזמן: כמה יהיה לי בעתיד? היוון = הולכים אחורה: כמה שווה היום סכום שאקבל בעתיד? אותה נוסחה, כיוון הפוך."}, "hr": {"Job Analysis": "לפני שמחפשים שחקן לקבוצה, צריך לדעת לאיזו עמדה. ניתוח תפקיד = לפרק את התפקיד: מה עושים בו כל יום, ואילו כישורים צריך. ממנו נגזרים תיאור התפקיד ודרישות המועמד.", "Strategic HRM": "במקום שמשאבי אנוש רק יטפלו בתלושים וחופשות, הם יושבים ליד השולחן של ההנהלה: \"החברה רוצה להתרחב לחו״ל? אז צריך לגייס ולהכשיר אנשים כבר עכשיו\".", "Validity": "תוקף = האם המבחן בודק את מה שהוא אמור לבדוק. לבחון נהג אוטובוס על ידיעת שירה – מבחן לא תקף. לבחון אותו בנסיעת מבחן – תקף.", "Reliability": "מהימנות = עקביות. משקל שכל פעם מראה משקל אחר – לא מהימן. אם אותו מועמד מקבל ציון אחר בכל פעם שהוא עושה את המבחן, אי אפשר לסמוך על המבחן.", "360-degree Feedback": "משוב שמגיע מכל הכיוונים: מהמנהל, מהעמיתים, מהעובדים שמתחתיך וגם ממך. כמו לקבל ביקורת על מסעדה מהשף, מהמלצרים ומהסועדים – תמונה הרבה יותר מלאה.", "Onboarding": "היום הראשון בעבודה: מישהו מחכה לך, יש מחשב, מכירים לך את הצוות ומסבירים איך הדברים עובדים. קליטה טובה = עובד שמרגיש שייך מהר ולא עוזב אחרי חודש.", "Employee Retention": "למצוא עובד טוב זה יקר. שימור = כל מה שגורם לו להישאר: יחס, התפתחות, שכר הוגן, אווירה. עדיף לשמור על העובד הטוב מאשר לחפש חדש כל חצי שנה.", "Turnover": "תחלופה = כמה עובדים עוזבים ומוחלפים. כמו בקבוצת כדורגל שכל עונה מחליפה חצי סגל – קשה לבנות משהו יציב. תחלופה גבוהה עולה כסף וידע.", "Employee Engagement": "יש עובד שבא, עושה את המינימום והולך, ויש עובד שאכפת לו ונותן מעל ומעבר. מעורבות = כמה העובד באמת \"בתוך זה\", רגשית ולא רק פיזית.", "Resistance to Change": "כשאפליקציה אהובה משנה עיצוב, כולם מתלוננים – גם אם החדש טוב יותר. אנשים מתנגדים לשינוי כי הוא מפחיד ולא מוכר. התפקיד של המנהל: להסביר, לשתף ולהקשיב.", "Human Capital": "הון אנושי = הידע, הניסיון והכישורים של העובדים. המחשבים והמשרד שווים כסף, אבל מה שבאמת עושה את ההבדל זה מה שיש לאנשים בראש.", "Assessment Center": "מרכז הערכה = \"יום סימולציה\" למועמדים: תרגילים, משחקי תפקידים, דיון קבוצתי – ובודקים איך מתנהגים בפועל, לא רק מה כתוב בקורות החיים."}, "ops": {"יעילות מול אפקטיביות": "יעילות = לעשות את הדברים נכון (מהר וזול). אפקטיביות = לעשות את הדברים הנכונים. מפעל שמייצר מהר מאוד מוצר שאף אחד לא רוצה – יעיל, אבל לא אפקטיבי.", "PDCA": "כמו לנסות מתכון חדש: מתכננים (Plan), מבשלים (Do), טועמים (Check), ומתקנים לפעם הבאה (Act). ואז שוב מההתחלה – שיפור מתמיד בסבבים.", "Ishikawa": "עצם הדג = שרטוט שבו הבעיה היא ראש הדג, וכל \"עצם\" היא סוג סיבה: אנשים, מכונות, חומרים, שיטות... עוזר לא לקפוץ למסקנה ולבדוק את כל הסיבות האפשריות.", "5 Whys": "הרכב לא מניע. למה? הסוללה גמורה. למה? האלטרנטור לא טוען. למה? הרצועה קרועה. למה? לא החליפו בזמן. למה? אין לוח טיפולים. שואלים \"למה\" עד שמגיעים לשורש, לא רק לסימפטום.", "קיבולת אפקטיבית": "מכונת קפה יכולה בתיאוריה 100 כוסות בשעה, אבל צריך לנקות אותה, להחליף פולים ולעשות הפסקות. מה שבאמת אפשר להוציא במציאות – זאת הקיבולת האפקטיבית.", "ניצולת": "כמה מהקיבולת המלאה באמת ניצלת. אולם של 100 מקומות עם 60 סטודנטים – ניצולת של 60%.", "JIT": "כמו סושייה שמכינה כל רול רק כשמזמינים: אין מלאי שמתקלקל ואין בזבוז. Just In Time = מביאים חומרים ומייצרים בדיוק כשצריך. החיסרון: תקלה אצל ספק אחד עוצרת הכול.", "Kaizen": "במקום מהפכה גדולה פעם בשנה – שיפורים קטנים כל יום. להזיז את המדפסת קרוב יותר, לקצר טופס בשדה אחד. כל שיפור קטן, ויחד זה מצטבר להמון.", "TOC": "שרשרת חזקה רק כמו החוליה החלשה שלה. תורת האילוצים: מוצאים את צוואר הבקבוק, ומנצלים ומשפרים דווקא אותו – כי שיפור בכל מקום אחר לא יזרז את התהליך כולו.", "מהו צוואר בקבוק?": "בקופה בסופר יש 10 עמדות אבל רק קופאי אחד – לא משנה כמה מהר אנשים בוחרים מוצרים, כולם נתקעים בתור לקופה. החלק האיטי ביותר קובע את הקצב של כל התהליך.", "מה תפקיד מלאי הביטחון?": "כמו להחזיק עוד חבילת קפה בארון, למקרה שהמשלוח מתעכב או שפתאום שותים יותר. מלאי ביטחון מגן מפני הפתעות בביקוש או באספקה.", "Benchmarking": "להסתכל על מי שעושה את זה הכי טוב וללמוד ממנו. כמו לבדוק איך הסניף הכי מצליח ברשת מסדר את המשמרות – ולהעתיק את מה שעובד."}, "dec": {"שיפוע קו התקציב": "יש לך 100 ₪, פיצה עולה 50 ושווארמה 25. כל פיצה נוספת \"עולה\" לך 2 שווארמות. השיפוע = כמה מהמוצר השני אתה מוותר עליו כדי לקבל עוד יחידה מהראשון.", "מהי עקומת אדישות?": "כל הסלים שבהם אתה מרגיש \"אותו דבר\": 2 פיצות ושווארמה אחת או פיצה אחת ו־3 שווארמות – אכפת לך באותה מידה. כל הנקודות האלה יושבות על אותה עקומה.", "מהו MRS?": "כמה שווארמות אתה מוכן לתת בשביל עוד פיצה אחת, ועדיין להרגיש אותו דבר. כשיש לך כבר הרבה פיצות – אתה מוכן לוותר על פחות בשביל עוד אחת.", "מה התנאי לסל האופטימלי?": "קונים עד הנקודה שבה מה שאתה \"מוכן לשלם\" על המוצר (MRS) שווה למה שהשוק \"גובה\" (יחס המחירים). אם פיצה שווה לך יותר ממחירה – תקנה עוד פיצה.", "משחק הוגן": "הטלת מטבע: עץ – מרוויח 10, פלי – מפסיד 10. בממוצע יוצאים אפס. משחק הוגן = התוחלת שלו אפס, לא מרוויחים ולא מפסידים בממוצע.", "שונא סיכון": "מישהו שמעדיף 100 ₪ בטוחים על הגרלה של 50% ל־200 ₪ ו־50% לכלום – למרות שהתוחלת זהה. רוב האנשים שונאי סיכון, ובגלל זה קונים ביטוח.", "שווה ערך ודאי (CE)": "הסכום הבטוח שבשבילו תוותר על ההגרלה. אם תמכור את כרטיס ההגרלה (50% ל־200) ב־80 ₪ – ה־CE שלך הוא 80.", "פרמיית סיכון": "ההפרש בין התוחלת של ההגרלה (100) לבין הסכום הבטוח שתסתפק בו (80): 20 ₪. זה ה\"מחיר\" שאתה מוכן לשלם כדי להיפטר מהסיכון.", "ברירה שלילית": "חברת ביטוח מציעה מחיר אחיד – ומי שהכי ממהר לקנות? דווקא מי שיודע שהוא בסיכון גבוה. כשצד אחד יודע יותר, \"הרעים\" נשארים בשוק והטובים בורחים.", "מה המחיר של שעת פנאי?": "אם אתה מרוויח 50 ₪ לשעה, כל שעה ב־נטפליקס \"עולה\" לך 50 ₪ שלא הרווחת. המחיר של שעת פנאי = השכר שוויתרת עליו.", "מגבלת תקציב בין־זמנית": "החלטה בין עכשיו לאחר כך: לבזבז את כל המשכורת היום, או לחסוך ולקבל עם ריבית בשנה הבאה. כמו קו תקציב רגיל, רק שה\"מוצרים\" הם צריכה היום וצריכה מחר."}, "wri": {"3 הקריאות של מאמר": "כמו להכיר עיר חדשה: קודם מסתכלים על המפה (כותרת ותקציר), אחר כך עוברים ברחובות הראשיים (מבוא ודיון), ורק בסוף נכנסים לסמטאות (שיטה ונתונים).", "מה ההבדל בין מיזוג לסיכום?": "סיכום = לספר מה כתוב בכל מאמר, אחד אחרי השני. מיזוג = לבנות סיפור אחד לפי נושאים: \"שני מחקרים מצאו X, ומחקר שלישי דווקא מצא Y\". כמו שיחה בין המאמרים.", "מה ההבדל בין שאלת מחקר להשערה?": "שאלה: \"האם יש קשר בין שינה לציונים?\" – אין כיוון. השערה: \"ככל שישנים יותר, הציונים גבוהים יותר\" – יש ניחוש עם כיוון, שבא מתיאוריה.", "מהו מאמר סקירה?": "במקום לערוך ניסוי בעצמם, החוקרים קוראים עשרות מחקרים ומסכמים מה ידוע על הנושא. כמו \"המדריך המלא\" ולא \"יומן ניסוי\".", "מהו DOI?": "תעודת זהות של מאמר: מספר קבוע שתמיד מוביל לאותו מאמר, גם אם הקישור באתר השתנה. מדביקים אותו ב־doi.org ומגיעים ישר.", "ירוק / צהוב / אדום בדיון": "שיטת רמזור לקריאת דיון: ירוק – מה המחברים מצאו ומסיקים, צהוב – הסתייגויות ומגבלות, אדום – מה עוד לא ידוע ומה מציעים לבדוק בהמשך.", "דיאגרמת פיזור": "כל נקודה היא בן אדם אחד: כמה הוא ישן (ציר אחד) ומה הציון שלו (ציר שני). כשהנקודות \"מטפסות\" יחד – יש קשר. כשהן מפוזרות בלי כיוון – אין קשר.", "פער בין מצוי לרצוי": "מה שאנשים רוצים מול מה שקורה בפועל: 76% רוצים לעבוד מהבית, רק 35% באמת עובדים מהבית. הפער – 41 נקודות אחוז – הוא הסיפור."}};
+function explainFor(c,term){const t=(EXPL[c.k]||{})[term];if(!t)return '';return `<div class="exf"><button class="exb" data-exf="1" aria-expanded="false">🤝 הסבר כמו לחבר</button><div class="ext" hidden>${esc(t)}</div></div>`}
+function explainAll(c){const E=EXPL[c.k];if(!E)return '';const ks=Object.keys(E);return `<details class="tp exall"><summary><span class="n">🤝</span><span><span class="wk">${ks.length} מושגים</span><b>הסבר כמו לחבר – המושגים המרכזיים בשפה פשוטה</b></span></summary><div class="tb">${ks.map(k=>`<div class="exi"><b>${esc(k)}</b><p>${esc(E[k])}</p></div>`).join('')}</div></details>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-exf]');if(!b)return;e.preventDefault();e.stopPropagation();const t=b.nextElementSibling;t.hidden=!t.hidden;b.setAttribute('aria-expanded',!t.hidden)},true);
+
+/* --- exam heat map --- */
+const HSTOP=new Set('של את על עם מה זה או גם כי לא הוא היא בין מול לפי כל איך למה מתי אם רק יש אין שלב שיעור מבוא סקירה כללית the and of to in for vs'.split(' '));
+const isExamQ=q=>q.g&&q.g!==MINE&&!/^מההרצאה/.test(q.g);
+function heatData(c){const T=c.topics.map((t,i)=>({t,i})).filter(x=>!x.t.later);if(!T.length)return [];
+ const corpus=[];(c.lec||[]).forEach(l=>{(l.hl||[]).forEach(x=>corpus.push([norm(x),3]));(l.sum||[]).forEach(x=>corpus.push([norm(x),1]));(l.quiz||[]).forEach(q=>corpus.push([norm(q.q+' '+q.o[q.a]),2]))});
+ c.pool.filter(isExamQ).forEach(q=>corpus.push([norm(q.q+' '+q.o.join(' ')),3]));
+ const A=ans(c);
+ const R=T.map(({t,i})=>{const bold=[...(t.p||[]).join(' ').matchAll(/<b>(.*?)<\/b>/g)].map(m=>norm(m[1])).filter(k=>k.length>=3&&k.length<40);
+  const words=norm(t.t).split(/\s+/).filter(w=>w.length>=3&&!HSTOP.has(w));const kws=[...new Set(bold.concat(words))];
+  let s=0;corpus.forEach(([x,w])=>{let h=0;kws.forEach(k=>{if(x.includes(k))h++});if(h)s+=w*Math.min(h,3)});
+  const tag=c.pool.map((q,qi)=>({q,qi})).filter(x=>x.q.t===t.t);const exN=tag.filter(x=>isExamQ(x.q)).length;s+=exN*8;
+  const rel=tag.length?tag:c.pool.map((q,qi)=>({q,qi})).filter(x=>{const n=norm(x.q.q);return kws.some(k=>n.includes(k))});
+  const tried=rel.filter(x=>A[x.qi]!=null),ok=tried.filter(x=>A[x.qi]===x.q.a).length;
+  return {t,i,s,exN,tag:tag.length,tried:tried.length,ok}});
+ const mx=Math.max(...R.map(r=>r.s),1);R.forEach(r=>r.v=r.s/mx);return R.sort((a,b)=>b.s-a.s)}
+function heatHTML(c){const R=heatData(c);if(R.length<2)return '';const anyEx=R.some(r=>r.exN);
+ return `<details class="heat" open><summary><b>🔥 מפת חום: מה הכי חשוב למבחן</b><span class="mut">${anyEx?'לפי שאלות המרצה, המבחנים לדוגמה ומה שהמרצה הדגיש':'לפי מה שהמרצה הדגיש וחזר עליו בהרצאות'}</span></summary>
+ <div class="hm">${R.map(r=>{const lv=r.v>=.66?'hot':r.v>=.33?'warm':'cool';const lab={hot:'🔥 חובה',warm:'⚠️ חשוב',cool:'✅ פחות מרכזי'}[lv];const pct=r.tried?Math.round(r.ok/r.tried*100):null;
+  return `<div class="hr ${lv}"><div class="hn"><b>${esc(r.t.t)}</b><span class="hl">${lab}</span></div><div class="hb"><i style="width:${Math.max(6,r.v*100)}%"></i></div>
+  <div class="hi">${r.exN?`<span>חזר ב־${r.exN} שאלות של המרצה</span>`:''}${pct!=null?`<span class="${pct>=70?'g':pct>=50?'m':'b'}">הצלחת ${r.ok}/${r.tried} (${pct}%)</span>`:'<span>עוד לא תרגלת</span>'}<span class="ha">${r.tag?`<button data-hq="${esc(r.t.t)}">לתרגל</button>`:''}<button data-ht="${r.i}">לנושא</button></span></div></div>`}).join('')}</div>
+ <p class="mut" style="font-size:.78rem;margin:8px 0 0">הערכה לפי החומר שיש באתר – לא מידע על המבחן עצמו.</p></details>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hq],[data-ht]');if(!b||!cur)return;if(b.dataset.hq!=null)jump(cur,'quiz','t:'+b.dataset.hq);else jump(cur,'over',+b.dataset.ht)});
+
+/* --- semester timeline --- */
+function tlItems(){const it=[];C.forEach(c=>{(c.lec||[]).forEach(l=>it.push({d:l.d,k:c.k,c,ty:'lec',t:'הרצאה: '+l.t}));
+  if(c.ex){it.push({d:c.ex.a,k:c.k,c,ty:'exA',t:'מבחן מועד א׳ – '+c.name});it.push({d:c.ex.b,k:c.k,c,ty:'exB',t:'מועד ב׳ – '+c.name})}});
+ (typeof ASG!=='undefined'?ASG:[]).forEach(a=>{const c=byK(a.k);if(a.d&&c)it.push({d:a.d,k:a.k,c,ty:'asg',t:'הגשה: '+a.t})});return it}
+function drawTL(){const el=$('#tl');if(!el)return;if(!C.length){el.innerHTML='';return}const it=tlItems();if(!it.length){el.innerHTML='';return}
+ const ds0=it.map(x=>pd(x.d));const t0=addD(new Date(Math.min(...ds0)),-4),t1=addD(new Date(Math.max(...ds0,today)),6);const span=(t1-t0)/864e5;
+ const X=d=>((pd(d)-t0)/864e5/span*100).toFixed(2);const tx=((today-t0)/864e5/span*100).toFixed(2);
+ const months=[];for(let m=new Date(t0.getFullYear(),t0.getMonth()+1,1);m<t1;m=new Date(m.getFullYear(),m.getMonth()+1,1))months.push(m);
+ const rows=C.map(c=>`<div class="tlr" style="${cv(c.k)}"><span class="tln">${esc(c.name)}</span><div class="tlt">${it.filter(x=>x.k===c.k).map(x=>`<button class="tlm ${x.ty} ${pd(x.d)<today?'past':''}" style="right:${X(x.d)}%" data-tl="${c.id}" title="${esc(x.t)} · ${pd(x.d).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})}" aria-label="${esc(x.t)}, ${esc(fmt(x.d))}">${x.ty==='exA'?'א׳':x.ty==='exB'?'ב׳':''}</button>`).join('')}</div></div>`).join('');
+ el.innerHTML=`<div class="ph"><h3 style="display:flex;gap:8px;align-items:center">🗓️ ציר הזמן של הסמסטר</h3><span class="tlleg"><span><i class="lec"></i>הרצאה</span><span><i class="asg"></i>הגשה</span><span><i class="exA"></i>מועד א׳</span><span><i class="exB"></i>מועד ב׳</span></span></div>
+ <div class="tlw" tabindex="0" aria-label="ציר הזמן – אפשר לגלול"><div class="tli"><div class="tlg"><div class="tlmo">${months.map(m=>`<span style="right:${X(ds(m))}%">${m.toLocaleDateString('he-IL',{month:'short'})}</span>`).join('')}</div><div class="tltoday" style="right:${tx}%"><span>היום</span></div></div>${rows}</div></div>`;
+ const w=el.querySelector('.tlw');requestAnimationFrame(()=>{const i=el.querySelector('.tli');const px=150+(i.scrollWidth-150)*(+tx/100);w.scrollLeft=-(px-w.clientWidth/2)})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tl]');if(!b)return;location.hash=b.dataset.tl});
+
+/* --- after the exam --- */
+const XR=()=>store.get('examres',{});
+function pexList(){const h=new Date().getHours();return C.flatMap(c=>c.ex?[['a','א׳'],['b','ב׳']].map(([m,l])=>({c,m,l,d:c.ex[m],key:c.k+'_'+m})):[]).filter(x=>{const n=days(x.d);const r=XR()[x.key]||{};if(r.x)return false;if(r.act!=null&&r.at&&days(r.at)<-4)return false;return (n<0&&n>=-21)||(n===0&&h>=19)})}
+function drawPEX(){const el=$('#pex');if(!el)return;const L=pexList();if(!L.length){el.innerHTML='';el.closest('.pexs')?.setAttribute('hidden','');return}el.closest('.pexs')?.removeAttribute('hidden');
+ el.innerHTML=L.map(x=>{const r=XR()[x.key]||{};let body;
+  if(r.act!=null){const up=r.est!=null&&r.act>=r.est;body=`<div class="pxr">קיבלת <b>${r.act}</b>${r.est!=null?` (העריכת ${r.est})`:''} – ${r.act>=60?(up?'מעל ההערכה שלך! 🎉':'עברת! 👏'):x.m==='a'&&x.c.ex.b?`לא נורא. מועד ב׳ ב־${pd(x.c.ex.b).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})} (הרשמה עד 5 ימים לפני) 💪`:'לא נורא – לומדים מזה וממשיכים 💪'}</div>`}
+  else if(r.est!=null)body=`<div class="pxf"><span>העריכת <b>${r.est}</b>. קיבלת כבר ציון?</span><input type="number" min="0" max="100" inputmode="numeric" data-pxa="${x.key}" aria-label="הציון שקיבלת"><button class="prim" data-pxs="${x.key}" data-pxk="act">שמור ציון</button></div>`;
+  else body=`<div class="pxf"><span>כמה אתה מעריך שקיבלת?</span><input type="number" min="0" max="100" inputmode="numeric" data-pxa="${x.key}" aria-label="הציון שאתה מעריך"><button class="prim" data-pxs="${x.key}" data-pxk="est">שמור</button></div>`;
+  return `<div class="pxc" style="${cv(x.c.k)}"><div class="pxh"><span class="pxe">🎉</span><div><b>המבחן ב${esc(x.c.name)} (מועד ${x.l}) מאחוריך!</b><small>${esc(fmt(x.d))}</small></div><button class="pxx" data-pxx="${x.key}" aria-label="הסתרה">✕</button></div>${body}</div>`}).join('');
+ const R=XR();const fresh=L.find(x=>!(R[x.key]||{}).seen);if(fresh){R[fresh.key]={...(R[fresh.key]||{}),seen:1};store.set('examres',R);setTimeout(()=>{AV&&AV.act('cheer',`המבחן ב${esc(fresh.c.name)} מאחוריך! 🎉 איך הלך?`)},1800)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pxs],[data-pxx]');if(!b)return;const R=XR();
+ if(b.dataset.pxx){R[b.dataset.pxx]={...(R[b.dataset.pxx]||{}),x:1};store.set('examres',R);drawPEX();return}
+ const key=b.dataset.pxs,inp=document.querySelector(`[data-pxa="${key}"]`);const v=Math.round(+inp.value);if(!inp.value||isNaN(v)||v<0||v>100){inp.focus();return}
+ const r=R[key]||{};if(b.dataset.pxk==='est'){r.est=v;AV&&AV.act('thumbs',`${v}? מקווה שזה יהיה אפילו יותר 🤞`)}else{r.act=v;r.at=TODAY;
+  if(r.est!=null&&v>=r.est)AV&&AV.act('cheer',`<b>${v}!</b> מעל ההערכה שלך 🎉🎉`);else if(v>=60)AV&&AV.act('cheer',`<b>${v}</b> – עברת! 👏`);else AV&&AV.act('think','לא נורא. לומדים מזה ומגיעים חזקים יותר למועד ב׳ 💪',1)}
+ R[key]=r;store.set('examres',R);drawPEX()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.pxa){e.preventDefault();e.target.parentElement.querySelector('[data-pxs]')?.click()}});
+
+/* --- seasons & holidays --- */
+const HOL=[['tubishvat','2027-01-21','2027-01-23','ט״ו בשבט שמח! 🌳'],['purim','2027-03-20','2027-03-24','פורים שמח! 🎭 התחפשתי לסטודנט שלמד בזמן'],['pesach','2027-04-21','2027-04-28','חג פסח שמח! 🍷'],['hanukkah','2027-12-24','2028-01-01','חנוכה שמח! 🕎 סופגנייה על כל פרק שסיימת']];
+function season(){const h=HOL.find(x=>TODAY>=x[1]&&TODAY<=x[2]);if(h)return {k:h[0],line:h[3]};const m=today.getMonth()+1;return {k:m===12||m<=2?'winter':m<=5?'spring':m<=8?'summer':'autumn'}}
+const SFX_={winter:['❄','❅','•'],spring:['🌸','🌼','🌸'],summer:['✦','✧','·'],autumn:['🍂','🍁','🍂'],tubishvat:['🌱','🌸','🍃'],purim:['🎭','🎉','✨'],pesach:['🌷','🌸','🌼'],hanukkah:['✨','🕎','✨'],rain:['','','']};
+const SNAME={winter:'חורף',spring:'אביב',summer:'קיץ',autumn:'סתיו',tubishvat:'ט״ו בשבט',purim:'פורים',pesach:'פסח',hanukkah:'חנוכה',rain:'גשם'};
+let WX=null;
+function drawSeason(){const hero=$('.hero');if(!hero)return;let L=hero.querySelector('.ssn');if(!L){L=document.createElement('div');L.className='ssn';L.setAttribute('aria-hidden','true');hero.prepend(L)}
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const off=store.get('ssn_off',false);const S=season();const k=WX&&WX.rain?'rain':S.k;
+ const tb=$('#ssnb');if(tb){tb.textContent=k==='rain'?'🌧️':(SFX_[k]||['✨'])[0];tb.setAttribute('aria-pressed',!off);tb.title=(off?'הפעלת':'כיבוי')+' אפקט '+SNAME[k]}
+ if(off||RM){L.innerHTML='';L.className='ssn';return}
+ L.className='ssn '+k;const n=k==='rain'?46:16;let h='';for(let i=0;i<n;i++){const ch=SFX_[k][i%3];const x=Math.random()*100,dl=-Math.random()*16,du=k==='rain'?(.6+Math.random()*.5):(9+Math.random()*9),sz=k==='winter'?(.5+Math.random()*.9):(.8+Math.random()*.7),dr=(Math.random()*60-30);
+  h+=`<i style="left:${x}%;animation-delay:${dl}s;animation-duration:${du}s;font-size:${sz}rem;--dr:${dr}px">${ch}</i>`}L.innerHTML=h}
+(()=>{const ht=$('.htools');if(ht&&!$('#ssnb')){const b=document.createElement('button');b.id='ssnb';b.className='ssnb';b.type='button';ht.appendChild(b);b.addEventListener('click',()=>{store.set('ssn_off',!store.get('ssn_off',false));drawSeason()})}})();
+
+/* --- weather + time of day mood for the avatar --- */
+async function getWX(){try{const c=JSON.parse(localStorage.getItem('nacx_wx')||'null');if(c&&Date.now()-c.t<30*60e3)return c;
+ const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=32.33&longitude=34.86&current=weather_code,temperature_2m&timezone=Asia%2FJerusalem');if(!r.ok)return c;const j=await r.json();const code=j.current.weather_code;
+ const o={t:Date.now(),code,temp:Math.round(j.current.temperature_2m),rain:(code>=51&&code<=67)||(code>=80&&code<=82)||code>=95};localStorage.setItem('nacx_wx',JSON.stringify(o));return o}catch(e){return null}}
+function moodState(){const h=new Date().getHours();if(WX&&WX.rain)return 'rain';if(h>=22||h<5)return 'night';if(h>=5&&h<10)return 'morning';return ''}
+function drawMood(){const av=$('#av');if(!av)return;let P=av.querySelector('.props');if(!P){P=document.createElement('div');P.className='props';P.setAttribute('aria-hidden','true');
+  P.innerHTML=`<svg class="prop mug" viewBox="0 0 24 30"><path class="st" d="M8 9c-2-2 2-3 0-6M13 9c-2-2 2-3 0-6"/><rect x="3" y="11" width="14" height="15" rx="3"/><path d="M17 14h2.5a3 3 0 010 6H17" fill="none"/><rect x="3" y="15" width="14" height="3" class="bd"/></svg>
+  <svg class="prop umb" viewBox="0 -40 92 160"><path class="cp" d="M38 -6 Q82 -46 126 -6 Q115 -12 104 -6 Q93 -12 82 -6 Q71 -12 60 -6 Q49 -12 38 -6Z"/><path class="sh" d="M82 -7 L81 99" /><path class="hk" d="M81 99 q1 6 -4 6 q-4 0 -4 -4"/></svg>
+  <div class="prop zz"><i>z</i><i>z</i><i>Z</i></div>`;av.appendChild(P)}
+ av.classList.remove('m-rain','m-night','m-morning');const m=moodState();if(m)av.classList.add('m-'+m)}
+window.AVX=()=>{const L=[];const m=moodState(),S=season();
+ if(S.line)L.push(S.line);
+ if(m==='morning')L.push(pick2(['☕ קפה של בוקר, ומתחילים','בוקר זה הזמן הכי טוב לחומר הקשה 💪','☕ בלי קפה אני רק ציור. עם קפה – ציור ער']));
+ if(m==='night')L.push(pick2(['🥱 כבר מאוחר…','עוד כרטיסייה אחת ולישון? 😴','המוח מקבע את החומר בשינה – לך לישון, אלוף 🌙']));
+ if(m==='rain')L.push(pick2(['☔ גשם בחוץ – מזג אוויר מושלם ללמוד','שומע את הגשם? אווירה של סמסטר 🌧️','☔ מחזיק לך מטרייה, אתה תחזיק את הכרטיסיות']));
+ if(WX&&WX.temp>=30)L.push(`🥵 ${WX.temp}° בחוץ! לשתות מים ולשבת במזגן`);if(WX&&WX.temp<=12)L.push(`🥶 ${WX.temp}° בחוץ… שמיכה, תה, וכרטיסיות`);return L};
+const pick2=a=>a[Math.random()*a.length|0];
+
+/* --- start --- */
+drawTL();drawPEX();drawSeason();drawMood();
+getWX().then(w=>{WX=w;drawSeason();drawMood()});
+setInterval(drawMood,10*60e3);
+
 /* ===== fun: "Who wants to be a millionaire", focus mode, medals ===== */
 var FUN=(()=>{
 const pick=a=>a[Math.random()*a.length|0];
@@ -1918,6 +2097,8 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 (()=>{const s=ST();s.days=s.days||[];if(!s.days.includes(TODAY)){s.days.push(TODAY);s.days=s.days.slice(-60);store.set('stats',s)}
  checkNow();silent=false;medDraw()})();
 return {_a:()=>M&&M.qs[M.i]?.q.a,stat,ans:answer,check,pomoTick:focusTick,pomoSwitch,mil:milOpen,focus:focusOpen,medals:()=>ovOpen('med',medHTML()),MED}})();
+
+go();
 }
 </script><script>if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body></html>
