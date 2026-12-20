@@ -277,6 +277,7 @@ body.fovopen{overflow:hidden}
 .seg2{display:flex;gap:4px}.seg2 button{padding:7px 13px}.seg2 button.on,.focSnd button.on{background:#fff;color:#0b1033;border-color:#fff;font-weight:700}
 .focSnd{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}.focSnd button{padding:7px 12px;font-size:.88rem;display:flex;gap:5px;align-items:center}
 .focSnd input{width:110px;accent-color:#8ea0ff}
+.focSnd button.ld{animation:sndLd .8s ease-in-out infinite alternate}@keyframes sndLd{to{opacity:.45}}
 .focLog{font-size:.88rem;opacity:.75}
 @media(max-width:760px){.focMain{grid-template-columns:1fr;justify-items:center;gap:6px}.focHost{order:2;padding-top:110px}
  .fov-focus #av.hosted{width:76px;height:152px}
@@ -2012,20 +2013,72 @@ function milLL(k){if(!M||M.state!=='q'||!M.ll[k])return;M.ll[k]=0;SFX.ll();const
 
 /* ---------- focus mode ---------- */
 let FO=null;
-function snd(kind){sndOff();if(kind==='off')return;const a=ac();if(!a)return;const vol=a.createGain();vol.gain.value=(+store.get('focvol',.5))*.6;vol.connect(a.destination);
- const len=2*a.sampleRate,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);let last=0;
- const brown=kind!=='rain';for(let i=0;i<len;i++){const w=Math.random()*2-1;if(brown){last=(last+.02*w)/1.02;d[i]=last*3.5}else d[i]=w*.5}
- const n=a.createBufferSource();n.buffer=buf;n.loop=true;const nodes=[n,vol];let iv=null;
- if(kind==='rain'){const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=700;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6500;const g=a.createGain();g.gain.value=.35;n.connect(hp).connect(lp).connect(g).connect(vol);nodes.push(hp,lp,g);
-  iv=setInterval(()=>{const s=a.createBufferSource();s.buffer=buf;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800+Math.random()*4500;bp.Q.value=4;const gg=a.createGain();const t=a.currentTime;gg.gain.setValueAtTime(.0001,t);gg.gain.linearRampToValueAtTime(.25+Math.random()*.3,t+.004);gg.gain.exponentialRampToValueAtTime(.0001,t+.05);s.connect(bp).connect(gg).connect(vol);s.start(t,Math.random()*1.5,.08)},55)}
- else if(kind==='cafe'){const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=650;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=420;bp.Q.value=.7;const g=a.createGain();g.gain.value=.9;
-  const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=.23;lg.gain.value=.35;lfo.connect(lg).connect(g.gain);lfo.start();n.connect(lp).connect(bp).connect(g).connect(vol);nodes.push(lp,bp,g,lfo,lg);
-  iv=setInterval(()=>{if(Math.random()<.35){const f=2200+Math.random()*1800;[0,.07].forEach(t0=>{const o=a.createOscillator(),gg=a.createGain();o.frequency.value=f*(1+t0);const t=a.currentTime+t0;gg.gain.setValueAtTime(.0001,t);gg.gain.linearRampToValueAtTime(.05,t+.005);gg.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(gg).connect(vol);o.start(t);o.stop(t+.55)})}},2500)}
- else{const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;n.connect(lp).connect(vol);nodes.push(lp)}
- n.start();FO&&(FO.snd={nodes,iv,vol})}
-function sndOff(){if(!FO||!FO.snd)return;clearInterval(FO.snd.iv);FO.snd.nodes.forEach(x=>{try{x.stop&&x.stop()}catch(e){}try{x.disconnect()}catch(e){}});FO.snd=null}
-const SND=[['off','🔇','שקט'],['rain','🌧️','גשם'],['cafe','☕','בית קפה'],['noise','🌊','רעש חום']];
-function focusHTML(){const L=store.get('pomo',{})[TODAY]||{};const mins=Object.values(L).reduce((a,b)=>a+b,0);const ses=(ST().focusDay||{})[TODAY]||0;const sk=store.get('focsnd','off');
+/* ambient sounds: each one is rendered once (offline) into a seamless loop, then played from memory */
+const SR=32000,LOOP=24,XF=2.5;const BUF={};
+const R0=()=>Math.random();const rr=(a,b)=>a+R0()*(b-a);
+function nbuf(ctx,sec,type){const n=Math.floor(sec*ctx.sampleRate),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);let l=0,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+ for(let i=0;i<n;i++){const w=R0()*2-1;if(type==='brown'){l=(l+.02*w)/1.02;d[i]=l*3.5}else if(type==='pink'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}else d[i]=w}return b}
+function irbuf(ctx,sec,dec){const n=Math.floor(sec*ctx.sampleRate),b=ctx.createBuffer(2,n,ctx.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(R0()*2-1)*Math.pow(1-i/n,dec)}return b}
+function src(ctx,buf,loop=true){const s=ctx.createBufferSource();s.buffer=buf;s.loop=loop;return s}
+function filt(ctx,type,f,q=.7){const x=ctx.createBiquadFilter();x.type=type;x.frequency.value=f;x.Q.value=q;return x}
+function gn(ctx,v){const g=ctx.createGain();g.gain.value=v;return g}
+function pan(ctx,p){const s=ctx.createStereoPanner?ctx.createStereoPanner():null;if(s)s.pan.value=p;return s||gn(ctx,1)}
+function burst(ctx,white,t,dur,dst){const s=src(ctx,white,false);s.start(t,R0()*1.5,dur+.05);return s}
+function evbuf(ctx,T,each){const n=Math.floor(T*ctx.sampleRate),b=ctx.createBuffer(2,n,ctx.sampleRate),L=b.getChannelData(0),R=b.getChannelData(1),fs=ctx.sampleRate;
+ const put=(t,p,sig)=>{const i0=Math.floor(t*fs),gl=Math.sqrt((1-p)/2),gr=Math.sqrt((1+p)/2);for(let k=0;k<sig.length&&i0+k<n;k++){L[i0+k]+=sig[k]*gl;R[i0+k]+=sig[k]*gr}};
+ const nb=(f,q,dec,a,len)=>{const m=Math.floor(len*fs),o=new Float32Array(m),w=2*Math.PI*f/fs,al=Math.sin(w)/(2*q),a0=1+al,b0=al/a0,b2=-al/a0,a1=-2*Math.cos(w)/a0,a2=(1-al)/a0;let x1=0,x2=0,y1=0,y2=0;const att=Math.max(1,Math.floor(.0015*fs));
+  for(let k=0;k<m;k++){const x=R0()*2-1;const y=b0*x+b2*x2-a1*y1-a2*y2;x2=x1;x1=x;y2=y1;y1=y;const env=(k<att?k/att:1)*Math.exp(-k/(dec*fs));o[k]=y*env*a*3}return o};
+ const sn=(f0,f1,dec,a,len)=>{const m=Math.floor(len*fs),o=new Float32Array(m);let ph=0;const att=Math.max(1,Math.floor(.002*fs));for(let k=0;k<m;k++){const f=f0*Math.pow(f1/f0,Math.min(1,k/(len*fs)));ph+=2*Math.PI*f/fs;o[k]=Math.sin(ph)*a*(k<att?k/att:1)*Math.exp(-k/(dec*fs))}return o};
+ each(put,nb,sn);return b}
+const GEN={
+ rain(ctx,out){const T=LOOP+XF,white=nbuf(ctx,2,'white'),pink=nbuf(ctx,4,'pink');
+  // soft patter bed
+  const bed=src(ctx,pink);const g=gn(ctx,.16);bed.connect(filt(ctx,'highpass',150)).connect(filt(ctx,'lowpass',1100,.5)).connect(g).connect(out);bed.start(0);
+  for(let t=0;t<T;t+=10){g.gain.setTargetAtTime(rr(.13,.19),t,3)}
+  // individual drops and a few heavier drips, synthesized straight into a buffer
+  const ev=evbuf(ctx,T,(put,nb,sn)=>{let t=0;while(t<T){t+=-Math.log(1-R0())/85;const a=.015+Math.pow(R0(),3)*.16,p=rr(-.9,.9);
+    if(R0()<.65)put(t,p,nb(rr(700,2600),rr(1.2,3.5),rr(.004,.012),a,.05));else{const f=rr(900,2400);put(t,p,sn(f,f*.6,rr(.012,.025),a*.6,.08))}}
+   for(let u=rr(.5,2);u<T;u+=rr(1.2,3.5)){const f=rr(420,720);put(u,rr(-.7,.7),sn(f,f*.55,.035,rr(.04,.08),.14))}});
+  const es=src(ctx,ev,false);es.connect(out);es.start(0);
+  return {lp:4200,wet:.32}},
+ waves(ctx,out){const T=LOOP+XF,brown=nbuf(ctx,6,'brown'),pink=nbuf(ctx,4,'pink');
+  const s=src(ctx,brown);const lp=filt(ctx,'lowpass',300,.4);const g=gn(ctx,.12);const P=pan(ctx,0);s.connect(lp).connect(g).connect(P).connect(out);s.start(0);
+  const f=src(ctx,pink);const fb=filt(ctx,'bandpass',2600,.5);const fg=gn(ctx,0);f.connect(fb).connect(fg).connect(P);f.start(0);
+  let t=-2;while(t<T){const per=rr(7,10.5),up=per*rr(.38,.48),pk=t+up,end=t+per;
+   lp.frequency.setValueAtTime(260,Math.max(0,t));lp.frequency.linearRampToValueAtTime(rr(1100,1600),Math.max(0,pk));lp.frequency.linearRampToValueAtTime(260,Math.max(0,end));
+   g.gain.setValueAtTime(.1,Math.max(0,t));g.gain.linearRampToValueAtTime(rr(.5,.7),Math.max(0,pk));g.gain.linearRampToValueAtTime(.1,Math.max(0,end));
+   fg.gain.setValueAtTime(0,Math.max(0,pk-.6));fg.gain.linearRampToValueAtTime(rr(.03,.05),Math.max(0,pk+.4));fg.gain.linearRampToValueAtTime(0,Math.max(0,pk+per*.4));
+   if(P.pan){P.pan.setValueAtTime(rr(-.35,.35),Math.max(0,t))}t=end}
+  return {lp:5000,wet:.35}},
+ cafe(ctx,out){const T=LOOP+XF,brown=nbuf(ctx,4,'brown'),pink=nbuf(ctx,4,'pink');
+  const room=src(ctx,brown);room.connect(filt(ctx,'lowpass',300,.5)).connect(gn(ctx,.035)).connect(out);room.start(0);
+  for(let v=0;v<7;v++){const s=src(ctx,pink);const f1=filt(ctx,'bandpass',500,4),f2=filt(ctx,'bandpass',1500,5);const m=gn(ctx,1),e=gn(ctx,0);s.connect(f1).connect(m);s.connect(f2).connect(m);m.connect(e).connect(pan(ctx,rr(-.8,.8))).connect(out);s.start(0,rr(0,3));
+   const base=rr(.6,1.4);let t=rr(0,2);while(t<T){if(R0()<.18){t+=rr(.6,2.2);continue}const d=rr(.12,.28);const a=rr(.09,.22)*base;
+    f1.frequency.setValueAtTime(rr(320,820),t);f2.frequency.setValueAtTime(rr(1000,2300),t);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(a,t+d*.35);e.gain.linearRampToValueAtTime(0,t+d);t+=d+rr(.02,.12)}}
+  for(let u=rr(1,3);u<T;u+=rr(2.5,6.5)){const n=R0()<.3?2:1;for(let k=0;k<n;k++){const t0=u+k*rr(.08,.16);const b=rr(.9,1.1);[[2200,1],[3420,.5],[5100,.25]].forEach(([fr,am])=>{const o=ctx.createOscillator();o.frequency.value=fr*b;const e=gn(ctx,0);e.gain.setValueAtTime(0,t0);e.gain.linearRampToValueAtTime(rr(.02,.04)*am,t0+.003);e.gain.exponentialRampToValueAtTime(.0001,t0+rr(.3,.6));o.connect(e).connect(pan(ctx,rr(-.6,.6))).connect(out);o.start(t0);o.stop(t0+.7)})}}
+  return {lp:3200,wet:.5}},
+ fire(ctx,out){const T=LOOP+XF,brown=nbuf(ctx,5,'brown'),pink=nbuf(ctx,3,'pink'),white=nbuf(ctx,2,'white');
+  const r=src(ctx,brown);const rg=gn(ctx,.07);r.connect(filt(ctx,'lowpass',260,.5)).connect(rg).connect(out);r.start(0);for(let t=0;t<T;t+=1.5)rg.gain.setTargetAtTime(rr(.05,.09),t,.8);
+  const h=src(ctx,pink);h.connect(filt(ctx,'bandpass',2200,.6)).connect(gn(ctx,.018)).connect(out);h.start(0);
+  const ev=evbuf(ctx,T,(put,nb)=>{let t=0;while(t<T){t+=-Math.log(1-R0())/5;const n=1+Math.floor(R0()*4);const p=rr(-.6,.6);for(let k=0;k<n;k++){const t0=t+k*rr(.01,.05);const a=Math.pow(R0(),2)*.6+.06;
+    put(t0,p,R0()<.75?nb(rr(1800,3800),1,rr(.0015,.006),a,.03):nb(rr(400,900),1.2,rr(.005,.015),a,.06))}}});
+  const es=src(ctx,ev,false);es.connect(out);es.start(0);
+  return {lp:6000,wet:.25}}};
+async function renderSnd(kind){if(BUF[kind])return BUF[kind];const n=Math.floor(SR*(LOOP+XF));const ctx=new OfflineAudioContext(2,n,SR);
+ const mix=gn(ctx,1);const cfg=GEN[kind](ctx,mix);const lp=filt(ctx,'lowpass',cfg.lp,.5);const dry=gn(ctx,1-cfg.wet*.5),wet=gn(ctx,cfg.wet);const cv=ctx.createConvolver();cv.buffer=irbuf(ctx,2.4,3.2);
+ mix.connect(lp);lp.connect(dry).connect(ctx.destination);lp.connect(cv).connect(wet).connect(ctx.destination);
+ const raw=await ctx.startRendering();const L=Math.floor(SR*LOOP),X=Math.floor(SR*XF);const a=ac();const outb=a.createBuffer(2,L,SR);let pk=0;
+ for(let c=0;c<2;c++){const d=raw.getChannelData(c),o=outb.getChannelData(c);for(let i=0;i<L;i++){let v=d[i];if(i<X){const k=i/X;v=d[i]*Math.sqrt(k)+d[i+L]*Math.sqrt(1-k)}o[i]=v;pk=Math.max(pk,Math.abs(v))}}
+ let ss=0;for(let c=0;c<2;c++){const o=outb.getChannelData(c);for(let i=0;i<L;i++)ss+=o[i]*o[i]}const rms=Math.sqrt(ss/(2*L))||1;const gk=0.085/rms;
+ for(let c=0;c<2;c++){const o=outb.getChannelData(c);for(let i=0;i<L;i++){const v=o[i]*gk;o[i]=Math.tanh(v*1.2)/1.2}}
+ return BUF[kind]=outb}
+let sndTok=0;
+async function snd(kind){sndOff();if(kind==='off')return;const a=ac();if(!a)return;const tok=++sndTok;const btn=document.querySelector(`[data-fsnd="${kind}"]`);btn&&btn.classList.add('ld');
+ let buf;try{buf=await renderSnd(kind)}catch(e){btn&&btn.classList.remove('ld');return}btn&&btn.classList.remove('ld');if(tok!==sndTok||!FO)return;
+ const s=a.createBufferSource();s.buffer=buf;s.loop=true;const vol=a.createGain();const v=(+store.get('focvol',.5));vol.gain.setValueAtTime(0,a.currentTime);vol.gain.linearRampToValueAtTime(v,a.currentTime+1.8);s.connect(vol).connect(a.destination);s.start();FO.snd={s,vol}}
+function sndOff(){sndTok++;if(!FO||!FO.snd)return;const a=ac(),{s,vol}=FO.snd;try{vol.gain.cancelScheduledValues(a.currentTime);vol.gain.setValueAtTime(vol.gain.value,a.currentTime);vol.gain.linearRampToValueAtTime(0,a.currentTime+.6);s.stop(a.currentTime+.7)}catch(e){}FO.snd=null}
+const SND=[['off','🔇','שקט'],['rain','🌧️','גשם'],['waves','🌊','גלים'],['cafe','☕','בית קפה'],['fire','🔥','אח בוערת']];
+function focusHTML(){if(store.get('focsnd','off')==='noise')store.set('focsnd','waves');const L=store.get('pomo',{})[TODAY]||{};const mins=Object.values(L).reduce((a,b)=>a+b,0);const ses=(ST().focusDay||{})[TODAY]||0;const sk=store.get('focsnd','off');
  return `<div class="foc"><div class="focTop"><span class="focTag">🎧 מצב פוקוס</span><button class="fx" data-fun="close" aria-label="יציאה ממצב פוקוס">✕ יציאה</button></div>
  <div class="focMain"><div class="focHost" id="focHost"></div><div class="focBox">
   <div class="focMode" id="fmode">${PO.mode==='work'?'זמן לימוד':'הפסקה ☕'}</div>
@@ -2039,7 +2092,7 @@ function focusHTML(){const L=store.get('pomo',{})[TODAY]||{};const mins=Object.v
   <div class="focLog" id="flog">היום: <b>${ses}</b> סשנים · <b>${mins}</b> דקות לימוד</div>
  </div></div></div>`}
 function focusOpen(){FO={snd:null,wl:null};ovOpen('focus',focusHTML());AV&&AV.host($('#focHost'),'focus');focusTick();
- const sk=store.get('focsnd','off');if(sk!=='off')snd(sk);setTimeout(()=>AV&&AV.act('wave',PO.run?'ממשיכים בפוקוס 💪':'מצב פוקוס! 🎧 בחר קורס, צליל רקע, ולחץ "התחל". אני לומד איתך.',1),400)}
+ let sk=store.get('focsnd','off');if(sk==='noise'){sk='waves';store.set('focsnd',sk)}if(sk!=='off')snd(sk);setTimeout(()=>AV&&AV.act('wave',PO.run?'ממשיכים בפוקוס 💪':'מצב פוקוס! 🎧 בחר קורס, צליל רקע, ולחץ "התחל". אני לומד איתך.',1),400)}
 async function wake(on){try{if(on&&'wakeLock' in navigator){FO.wl=await navigator.wakeLock.request('screen')}else if(FO&&FO.wl){FO.wl.release();FO.wl=null}}catch(e){}}
 function focusGo(){if(PO.run){clearInterval(PO.t);PO.run=false;document.title=TITLE0;wake(false)}else{PO.k=$('#fk')?.value||PO.k||C[0]?.k;PO.run=true;ac();PO.t=setInterval(pomoTick,1000);wake(true);const s=ST();study(s);store.set('stats',s);check()}focusTick()}
 function focusTick(){if(ovKind!=='focus')return;const T=(PO.mode==='work'?PO.wl:PO.bl)*60;const c=$('#fclk');if(c)c.textContent=fmtT(Math.max(0,PO.left));
@@ -2064,14 +2117,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-fun
  if(fo==='skip'){PO.left=0;const was=PO.mode;PO.mode=PO.mode==='work'?'break':'work';PO.left=(PO.mode==='work'?PO.wl:PO.bl)*60;focusTick();if(was==='break')AV&&AV.act('wave','חוזרים ללמוד 💪',1);return}
  if(b.dataset.flen){const w=+b.dataset.flen;PO.wl=w;PO.bl=w===50?10:5;if(!PO.run){PO.left=(PO.mode==='work'?PO.wl:PO.bl)*60}document.querySelectorAll('[data-flen]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});focusTick();return}
  if(b.dataset.fsnd){store.set('focsnd',b.dataset.fsnd);document.querySelectorAll('[data-fsnd]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});snd(b.dataset.fsnd);return}});
-document.addEventListener('input',e=>{if(e.target.id==='fvol'){store.set('focvol',+e.target.value);if(FO&&FO.snd)FO.snd.vol.gain.value=+e.target.value*.6}});
+document.addEventListener('input',e=>{if(e.target.id==='fvol'){store.set('focvol',+e.target.value);if(FO&&FO.snd){const a=ac();FO.snd.vol.gain.cancelScheduledValues(a.currentTime);FO.snd.vol.gain.setTargetAtTime(+e.target.value,a.currentTime,.05)}}});
 document.addEventListener('change',e=>{if(e.target.id==='fk')PO.k=e.target.value});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&FO&&PO.run&&ovKind==='focus')wake(true)});
 
 /* first run: count today's visit, unlock what was already earned without a fanfare */
 (()=>{const s=ST();s.days=s.days||[];if(!s.days.includes(TODAY)){s.days.push(TODAY);s.days=s.days.slice(-60);store.set('stats',s)}
  checkNow();silent=false;medDraw()})();
-return {_a:()=>M&&M.qs[M.i]?.q.a,stat,ans:answer,check,pomoTick:focusTick,pomoSwitch,mil:milOpen,focus:focusOpen,medals:()=>ovOpen('med',medHTML()),MED}})();
+return {_render:renderSnd,_a:()=>M&&M.qs[M.i]?.q.a,stat,ans:answer,check,pomoTick:focusTick,pomoSwitch,mil:milOpen,focus:focusOpen,medals:()=>ovOpen('med',medHTML()),MED}})();
 
 go();
 }
