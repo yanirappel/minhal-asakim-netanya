@@ -154,7 +154,7 @@ body:not(.incourse) .homeb{background:#fff;color:var(--hero)}body:not(.incourse)
 
 <style>
 /* ===== fun strip ===== */
-.fun{padding:22px 0 0}.funr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}@media(max-width:1180px){.funr{grid-template-columns:repeat(6,minmax(0,1fr))}.funr>*{grid-column:span 2}.funr>:nth-child(4),.funr>:nth-child(5){grid-column:span 3}}@media(max-width:760px){.funr{grid-template-columns:minmax(0,1fr)}.funr>*,.funr>:nth-child(4),.funr>:nth-child(5){grid-column:auto}}
+.fun{padding:22px 0 0}.funr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:760px){.funr{grid-template-columns:minmax(0,1fr)}}
 .funb{display:flex;gap:12px;align-items:center;text-align:start;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--sur);color:var(--ink);font:inherit;cursor:pointer;min-height:0;transition:transform .15s,box-shadow .15s,border-color .15s}
 .funb:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,24,80,.12);border-color:var(--ac)}
 .funb .fe{font-size:1.9rem;line-height:1;flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--ac) 12%,transparent)}
@@ -503,6 +503,7 @@ body.incourse .misss,body.nosem .misss{display:none!important}
 <button class="funb" data-fun="focus"><span class="fe" aria-hidden="true">🎧</span><span><b>מצב פוקוס</b><small>טיימר, צלילי רקע, והאווטאר לומד איתך</small></span></button>
 <button class="funb" data-fun="med"><span class="fe" aria-hidden="true">🏅</span><span><b>ההישגים שלי</b><small id="medc">&nbsp;</small></span></button>
 <button class="funb" data-fun="wr"><span class="fe" aria-hidden="true">👕</span><span><b>הארון של האווטאר</b><small id="wrcnt">&nbsp;</small></span></button>
+<button class="funb" data-fxopen="dec"><span class="fe" aria-hidden="true">📄</span><span><b>דף הנוסחאות שלי</b><small>בוחרים, מסדרים ומדפיסים למבחן</small></span></button>
 <button class="funb fwrap" data-fun="wrap"><span class="fe" aria-hidden="true">🎬</span><span><b>הסמסטר שלי</b><small>סיכום בסגנון Wrapped</small></span></button>
 </div></div></section>
 <section class="dash" aria-label="הקורסים שלי"><div class="w"><div class="dh"><h2>הקורסים שלי</h2></div><div class="cg" id="cg"></div></div></section>
@@ -773,6 +774,42 @@ footer{padding:0 0 34px;font-size:0.824rem;color:var(--mut)}
 @media(max-width:900px){.milLogo span{font-size:2rem;line-height:1.1}.milLogo b{font-size:1.35rem;line-height:1.2}.milLogo small{font-size:.68rem;line-height:1.25;max-width:104px;text-align:center}}
 :root[data-dk] .wri .wim{background:radial-gradient(closest-side,rgba(255,255,255,.34),rgba(255,255,255,0));border-radius:14px}
 .wrb{padding:5px}
+/* formula sheet builder */
+.fov-fx{background:rgba(8,10,40,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;grid-template-columns:minmax(0,1fr)}
+.fxw{max-width:1180px;width:100%;justify-self:center;height:min(900px,calc(100dvh - 40px));display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.fxtop{display:grid;gap:8px;margin-bottom:10px}.fxcs{display:flex;gap:6px;flex-wrap:wrap}
+.fxw button:not(.fx){min-height:36px;padding:5px 13px;font-size:.88rem}
+.fxcs button[aria-pressed=true],.fxseg button[aria-pressed=true],.fxtabs button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:light-dark(#fff,#0c0e20)}
+.fxn{border-radius:12px;padding:8px 12px;font-size:.88rem;line-height:1.45;background:color-mix(in srgb,#2bb673 13%,var(--sur))}.fxn.no{background:color-mix(in srgb,#e5484d 13%,var(--sur))}.fxn.q{background:color-mix(in srgb,#f2b134 16%,var(--sur))}
+.fxtabs{display:none;gap:6px;margin-bottom:10px}
+.fxb{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px}
+.fxa,.fxr{min-width:0;min-height:0;overflow:auto;padding:3px}
+.fxbar{display:flex;gap:6px;position:sticky;top:-3px;background:var(--sur);padding:3px 0 8px;z-index:2}.fxbar .inp{flex:1;min-width:0}
+.fxg{margin-bottom:14px}.fxg header{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:4px}.fxg h3{margin:0;font-size:.98rem}
+.fxw .fxg header button{min-height:30px;padding:2px 10px;font-size:.78rem;flex:none}
+.fxl{display:flex;gap:10px;align-items:flex-start;padding:7px 6px;border-radius:10px;cursor:pointer}.fxl:hover{background:color-mix(in srgb,var(--ac) 7%,transparent)}
+.fxl input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--ac)}.fxl>span{min-width:0;flex:1}.fxl b{display:block;font-size:.88rem;font-weight:600;color:var(--mut)}.fxl small{display:block;font-size:.86rem;line-height:1.5}
+.fm{display:inline-block;font-family:Cambria,"Times New Roman",serif;font-size:1.12em;line-height:1.5;white-space:normal;unicode-bidi:isolate}
+.fm sub,.fm sup,bdi sub,bdi sup{font-size:.68em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em}.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .25em .06em}.fr>span:last-child{padding:.06em .25em 0}
+.gp{display:inline-block;width:1.3em}
+.fxo{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 6px;font-size:.92rem}.fxo span{min-width:0;overflow-wrap:anywhere}.fxw .fxo button{min-height:30px;padding:0 9px;flex:none}
+.fxadd{display:flex;gap:6px;margin-top:6px}.fxadd .inp{flex:1;min-width:0}
+.fxopt{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:.88rem}.fxopt>label{display:inline-flex;gap:7px;align-items:center}.fxseg{display:inline-flex;gap:4px}
+.fxck{display:inline-flex;flex-wrap:wrap;gap:6px 14px}.fxck label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}.fxck input{width:18px;height:18px;accent-color:var(--ac)}
+.fxmsg{font-size:.86rem;margin:8px 0;color:var(--mut)}.fxmsg.warn{color:light-dark(#8a5a00,#ffd38a)}.fxmsg.bad{color:var(--bad)}
+.fxsc{position:relative;overflow:hidden;border-radius:6px;box-shadow:0 4px 22px rgba(10,14,60,.25);margin-bottom:14px;direction:ltr}.fxsc .fxp{transform-origin:0 0}
+.fxno{padding:80px 0;text-align:center;color:var(--mut)}
+.fxft{display:flex;gap:14px;align-items:center;padding-top:12px;border-top:1px solid var(--line);margin-top:10px}.fxft small{color:var(--mut)}.fxft .prim{min-height:44px;font-size:.96rem;flex:none}
+.fxlab{position:fixed;left:-3000px;top:0;visibility:hidden;pointer-events:none}
+.fxp{box-sizing:border-box;width:794px;height:1122px;padding:26px 30px;background:#fff;color:#111;color-scheme:light;direction:rtl;font:400 var(--fs)/1.38 Assistant,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden;text-align:right}
+.fxp .xt{display:flex;justify-content:space-between;font:700 15px/1.3 Rubik,Arial,sans-serif;border-bottom:2px solid #111;padding-bottom:5px;margin-bottom:9px}.fxp .xt span+span{font-weight:400;font-size:12px}
+.fxp .xc{flex:1;min-height:0;columns:var(--cols);column-gap:20px;column-fill:auto;column-rule:1px solid #ccc}
+.fxp .xg{font:700 1.08em/1.3 Rubik,Arial,sans-serif;background:#e9ebf6;border-radius:4px;padding:.18em .5em;margin:.1em 0 .35em;break-after:avoid}
+.fxp .xw{break-inside:avoid}.fxp .xi{break-inside:avoid;padding:0 .3em .5em}.fxp .xi b{font-weight:700;margin-inline-end:.45em}.fxp .xi p{margin:.05em 0 0;line-height:1.36;overflow-wrap:anywhere}
+.fxp .xi>.fm{font-size:1.16em;line-height:1.45}.fxp .xs{color:#444;font-size:.92em}.fxp .xe{color:#333;font-size:.92em;border-inline-start:2px solid #999;padding-inline-start:.45em}
+@media(max-width:860px){.fov-fx{padding:0}.fxw{height:100dvh;border-radius:0;max-width:none}.fxtabs{display:flex}.fxtabs button{flex:1}.fxb{grid-template-columns:minmax(0,1fr)}.v-pick .fxr,.v-see .fxa{display:none}.fxft small{display:none}.fxft .prim{flex:1}}
+@media print{#printArea.fxpa{font:inherit}#printArea.fxpa .fxp{break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}#printArea.fxpa .fxp:last-child{break-after:auto}}
 </style>
 <div id="printArea" aria-hidden="true"></div>
 <footer><div class="w">מקורות: פורטל הסטודנט ואתרי הקורסים במודל, נכון ל־12.12.2026. הסיכומים, הכרטיסיות ו"שאלות התרגול" נכתבו על בסיס החומרים; שאלות "בחינה לדוגמא" הן של המרצה. ההתקדמות נשמרת בדפדפן הזה בלבד.</div></footer>
@@ -1489,7 +1526,7 @@ function head(c){
 function overview(c){
  const dn=done(c);const nt=(store.get('notes',{})[c.k])||{};
  if(!opened){const f=c.topics.findIndex((x,j)=>!x.later&&!dn[j]);opened=new Set(f<0?[]:[f])}const tot=c.topics.filter(t=>!t.later).length;const got=c.topics.filter((t,i)=>!t.later&&dn[i]).length;
- let h=`<div class="ctl" style="justify-content:flex-start;margin:0 0 12px"><button data-pr="1">${I('file')}דף נוסחאות ומושגים להדפסה</button>${(c.lec||[]).some(l=>(l.hl||[]).length)?`<button data-pr="hl">${I('vol')}"המרצה הדגיש" – כל ההרצאות בדף אחד</button>`:''}${c.k==='dec'?`<button data-pr="ds">${I('calc')}טיוטת דף עזר למבחן (להדפסה ולהשלמה)</button>`:''}<span class="mut" id="prn" style="font-size:.85rem"></span></div><div class="info">${I('info')}<div>${esc(c.info)}</div></div>`;
+ let h=`<div class="ctl" style="justify-content:flex-start;margin:0 0 12px"><button data-pr="1">${I('file')}דף נוסחאות ומושגים להדפסה</button>${typeof FXS!=='undefined'&&FXS.has(c.k)?`<button data-fxopen="${c.k}">${I('calc')}בניית דף נוסחאות משלי</button>`:''}${(c.lec||[]).some(l=>(l.hl||[]).length)?`<button data-pr="hl">${I('vol')}"המרצה הדגיש" – כל ההרצאות בדף אחד</button>`:''}${c.k==='dec'?`<button data-pr="ds">${I('calc')}טיוטת דף עזר למבחן (להדפסה ולהשלמה)</button>`:''}<span class="mut" id="prn" style="font-size:.85rem"></span></div><div class="info">${I('info')}<div>${esc(c.info)}</div></div>`;
  if(c.note)h+=`<div class="info warn">${I('info')}<div>${esc(c.note)}</div></div>`;
  if(c.tasks)h+=`<h3 style="font-size:1.294rem">המטלות</h3><div class="tasks">${c.tasks.map(t=>`<div><em>${esc(t[2])}</em><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join('')}</div>`;
  h+=typeof heatHTML==='function'?heatHTML(c):'';
@@ -2188,7 +2225,7 @@ setTimeout(()=>{try{MISS.draw()}catch(e){}},0);
 const SKY=(()=>{const hero=document.querySelector('header.hero');if(!hero)return {draw(){}};
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const sky=document.createElement('div');sky.className='sky';sky.setAttribute('aria-hidden','true');
- let stars='';for(let i=0;i<70;i++){const x=(i*137.5)%100,y=(i*61.7)%62,s=(i%7===0?2.6:i%3===0?1.8:1.2),d=(i*0.37)%4;stars+=`<i style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${s}px;height:${s}px;animation-delay:-${d.toFixed(2)}s"></i>`}
+ let stars='';for(let i=0;i<70;i++){const rn=k=>{const v=Math.sin(i*k+k)*43758.5453;return v-Math.floor(v)},x=rn(12.9898)*100,y=rn(78.233)*62,s=(i%7===0?2.6:i%3===0?1.8:1.2),d=(i*0.37)%4;stars+=`<i style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${s}px;height:${s}px;animation-delay:-${d.toFixed(2)}s"></i>`}
  const cloud=(c,st)=>`<svg class="cl ${c}" style="${st}" viewBox="0 0 220 96"><circle cx="62" cy="58" r="26"/><circle cx="104" cy="44" r="36"/><circle cx="150" cy="56" r="28"/><circle cx="182" cy="70" r="18"/><rect x="40" y="60" width="160" height="28" rx="14"/></svg>`;
  sky.innerHTML=`<div class="sg"></div><div class="stars">${stars}</div><i class="shoot"></i><div class="sun"></div><div class="moon"></div>
   <div class="clouds">${cloud('c1','top:12%;animation-duration:190s;animation-delay:-40s')}${cloud('c2','top:30%;animation-duration:260s;animation-delay:-150s')}${cloud('c3','top:4%;animation-duration:320s;animation-delay:-250s')}${cloud('c4','top:46%;animation-duration:230s;animation-delay:-60s')}</div><div class="rain"></div>`;
@@ -2336,6 +2373,172 @@ const WRAP=(()=>{
   show(0);ov.querySelector('.wnext').focus()}
  document.addEventListener('keydown',e=>{if(!ov||!document.body.contains(ov))return;if(e.key==='ArrowLeft')show(i+1);else if(e.key==='ArrowRight')show(i-1)});
  return {open,_data:data}})();
+
+/* ===== formula sheet builder: pick formulas → one tidy A4 page, auto-fitted, printable ===== */
+const FXS=(()=>{
+ /* markup: {a|b} fraction, _x or _{..} subscript, ^x or ^{..} superscript. m = recommended for the exam */
+ const LIB={
+ dec:{note:['ok','מותר להביא למבחן דף נוסחאות שהכנת בעצמך. המרצה: אפשר לשים בו כל דבר.'],g:[
+  ['מגבלת התקציב',[
+   {i:'bl',n:'קו התקציב',f:'P_x·X + P_y·Y = I',s:'I הכנסה, P מחיר',m:1},
+   {i:'bl2',n:'קו התקציב, Y מבודד',f:'Y = {I|P_y} − {P_x|P_y}·X',m:1},
+   {i:'ic',n:'חותכים',f:'X_{max} = {I|P_x}    Y_{max} = {I|P_y}',e:'I = 1000, P_x = 10 ⇐ X_{max} = 100',m:1},
+   {i:'sl',n:'שיפוע (מחיר יחסי)',f:'{P_x|P_y}',s:'כמה Y מוותרים על עוד יחידת X',e:'פיצה 10, פפסי 2 ⇐ שיפוע 5',m:1},
+   {i:'mv',n:'תזוזות של הקו',t:'I עולה: הזזה מקבילה החוצה. P_x יורד: סיבוב החוצה סביב החותך של Y. הכול באותו אחוז: אין שינוי.',m:1},
+   {i:'tx',n:'מסים והובלה',f:'P_x·(1+t)    I·(1−t)    P+s',s:'מס קנייה, מס הכנסה, עלות הובלה ליחידה'}]],
+  ['הכנסה במוצרים (סל התחלתי)',[
+   {i:'en',n:'ערך הסל',f:'I = P_x·X_0 + P_y·Y_0',m:1},
+   {i:'enx',n:'מקסימום X',f:'X_{max} = X_0 + {P_y·Y_0|P_x}',e:'סל (10,10), P_x = 2, P_y = 1 ⇐ 15',m:1},
+   {i:'eny',n:'מקסימום Y',f:'Y_{max} = Y_0 + {P_x·X_0|P_y}',e:'אותו סל ⇐ 30',m:1},
+   {i:'ent',n:'שינוי מחיר',t:'הקו תמיד עובר דרך הסל ההתחלתי. שינוי מחיר מסובב אותו סביב הסל ("נדנדה").',m:1},
+   {i:'tm',n:'תקציב בזמן',t:'מחיר = כמה זמן משלמים ליחידה. 30 עמודים בשעה: 1/30 שעה (2 דקות) לעמוד. כמה מגבלות יחד: השטח המשותף לכולן.'}]],
+  ['העדפות והסל האופטימלי',[
+   {i:'mrs',n:'שיעור התחלופה השולי',f:'MRS = {MU_x|MU_y}',s:'השיפוע של עקומת האדישות',m:1},
+   {i:'op',n:'תנאי ההשקה',f:'MRS = {P_x|P_y}    ⇔    {MU_x|P_x} = {MU_y|P_y}',m:1},
+   {i:'ra',n:'העדפות רציונליות',t:'שלמות (אפשר להשוות כל שני סלים) + טרנזיטיביות (A עדיף על B ו־B על C, ולכן A על C).'},
+   {i:'in',n:'עקומות אדישות',t:'כל הסלים עם אותה תועלת. גבוהה יותר = טובה יותר. תחליפים מושלמים: קווים ישרים. משלימים מושלמים: צורת L.'}]],
+  ['קוב־דאגלס',[
+   {i:'cu',n:'פונקציית התועלת',f:'U = X^a·Y^b',s:'החזקות הן המשקל של כל מוצר',m:1},
+   {i:'cm',n:'MRS',f:'MRS = {a·Y|b·X}',m:1},
+   {i:'cx',n:'הביקוש ל־X',f:'X* = {a|a+b}·{I|P_x}',e:'a = 0.4, b = 0.6, I = 600, P_x = 10 ⇐ 24',m:1},
+   {i:'cy',n:'הביקוש ל־Y',f:'Y* = {b|a+b}·{I|P_y}',e:'אותם נתונים, P_y = 20 ⇐ 18',m:1},
+   {i:'ct',n:'כדאי לזכור',t:'חלק ההוצאה על כל מוצר קבוע. Y* לא תלוי ב־P_x. חזקות באותה פרופורציה = אותן העדפות.',m:1}]],
+  ['תעסוקה: פנאי (L) מול צריכה (Y)',[
+   {i:'lb',n:'קו התקציב',f:'Y = W·(R − L) + W_0',s:'R שעות זמינות, W שכר לשעה, W_0 הכנסה שלא מעבודה',m:1},
+   {i:'lh',n:'שעות עבודה',f:'H = R − L',e:'לכל היותר 8 שעות עבודה מתוך 24 ⇐ פנאי 16–24',m:1},
+   {i:'lt',n:'מסים',f:'W·(1−t)    W_0 − T',s:'מס הכנסה: שכר נטו. מס קבוע: הזזה מקבילה',e:'שכר 10, מס 25% ⇐ 7.5',m:1},
+   {i:'lo',n:'תנאי ההשקה',f:'MRS = W',s:'בקוב־דאגלס U = L^a·Y^b: {a·Y|b·L} = W',m:1},
+   {i:'ll',n:'פנאי אופטימלי',f:'L* = {a|a+b}·{W·R + W_0|W}',e:'a = b, W = 50, R = 16, W_0 = 200 ⇐ L* = 10, H = 6',m:1},
+   {i:'lw',n:'עליית שכר',t:'לא בהכרח מגדילה את שעות העבודה. תלוי בהעדפות.'}]],
+  ['צריכה בין־זמנית',[
+   {i:'ti',n:'קו התקציב',f:'C_0 + {C_1|1+r} = Y_0 + {Y_1|1+r}',s:'0 היום, 1 בעתיד',m:1},
+   {i:'tx0',n:'מקסימום היום',f:'Y_0 + {Y_1|1+r}',e:'Y_0 = 100, Y_1 = 200, r = 20% ⇐ 266.67',m:1},
+   {i:'tx1',n:'מקסימום בעתיד',f:'Y_0·(1+r) + Y_1',e:'אותם נתונים ⇐ 320',m:1},
+   {i:'to',n:'תנאי ההשקה',f:'MRS = 1 + r',s:'1+r הוא גם שיפוע הקו',m:1},
+   {i:'tc',n:'קוב־דאגלס',f:'{a|b}·{C_1|C_0} = 1+r    ⇒    C_1 = {b|a}·(1+r)·C_0',s:'U = C_0^a·C_1^b. אם a גדול מ־b: מעדיף את ההווה',m:1},
+   {i:'tc0',n:'צריכה אופטימלית היום',f:'C_0* = {a|a+b}·(Y_0 + {Y_1|1+r})',m:1},
+   {i:'ts',n:'חיסכון',f:'S = Y_0 − C_0',s:'חיובי: חוסך. שלילי: לווה',m:1},
+   {i:'tg',n:'הגרף',t:'הקו תמיד עובר בנקודת ההכנסה (Y_0, Y_1). ריבית עולה: הקו תלול יותר. עליית ריבית לא בהכרח מגדילה חיסכון.',m:1}]],
+  ['אי־ודאות (מצגת 6, טרם נלמד)',[
+   {i:'ev',n:'תוחלת',f:'EV = Σ p_i·x_i',e:'64 או 16, חצי־חצי ⇐ 40',m:1},
+   {i:'eu',n:'תוחלת התועלת',f:'EU = Σ p_i·U(x_i)',e:'U = √x ⇐ 0.5·8 + 0.5·4 = 6',m:1},
+   {i:'ce',n:'שווה ערך ודאי',f:'U(CE) = EU',e:'√CE = 6 ⇐ CE = 36',m:1},
+   {i:'rp',n:'פרמיית סיכון',f:'EV − CE',e:'40 − 36 = 4',m:1},
+   {i:'rk',n:'יחס לסיכון',f:'U(EV) > EU',s:'שונא סיכון (U קעורה). שוויון: אדיש. קטן מ־: אוהב סיכון',m:1}]]]},
+ fin:{note:['no','המבחן בחומר סגור, ואסור להביא דף אישי. דף נוסחאות יסופק במבחן, אז הדף הזה הוא לתרגול בבית.'],g:[
+  ['ערך הזמן',[
+   {i:'fv',n:'ערך עתידי',f:'FV = PV·(1+r)^n',e:'10,000 ב־8% ל־3 שנים ⇐ 12,597',m:1},
+   {i:'pv',n:'ערך נוכחי',f:'PV = {FV|(1+r)^n}',m:1}]],
+  ['הערכת השקעות',[
+   {i:'npv',n:'ערך נוכחי נקי',f:'NPV = Σ {CF_t|(1+r)^t} − I_0',s:'I_0 ההשקעה היום. חיובי: כדאי',e:'השקעה 50,000, פעמיים 30,000, 8% ⇐ 3,498',m:1},
+   {i:'irr',n:'IRR',f:'NPV(IRR) = 0',s:'כדאי אם IRR גדול מ־r. בסתירה הולכים לפי NPV',e:'אותם נתונים ⇐ 13.07%',m:1},
+   {i:'pb',n:'תקופת החזר',t:'כמה זמן עד שהתקבולים מכסים את ההשקעה, בלי היוון. מדד גס לנזילות וסיכון.',e:'50,000 מול 30,000 בשנה ⇐ 1.67 שנים',m:1}]],
+  ['אג"ח והלוואות',[
+   {i:'bp',n:'מחיר אג"ח',f:'P = Σ {C|(1+y)^t} + {F|(1+y)^n}',s:'C קופון, F ערך נקוב, y תשואה לפדיון',e:'נקוב 100, קופון 4%, y = 5%, שנתיים ⇐ 98.14',m:1},
+   {i:'br',n:'מחיר, קופון ותשואה',t:'קופון = תשואה: מחיר = נקוב. תשואה גבוהה מהקופון: מחיר נמוך מהנקוב. קופון גבוה מהתשואה: מחיר גבוה מהנקוב.',m:1},
+   {i:'sp',n:'תשלום קבוע (שפיצר)',f:'PMT = {PV·i|1 − (1+i)^{−n}}',s:'i ריבית לתקופה, n מספר תשלומים',e:'מיליון, 5% שנתי, 240 חודשים ⇐ 6,600'},
+   {i:'cs',n:'מרווח אשראי',f:'ריבית הלווה − ריבית חסרת סיכון',m:1}]],
+  ['מניות',[
+   {i:'go',n:'מודל גורדון',f:'P_0 = {D_1|k − g}',s:'D_1 הדיבידנד הבא, k מחיר ההון, g צמיחה',e:'4, 10%, 3% ⇐ 57.14',m:1},
+   {i:'dd',n:'DDM עם ערך סופי',f:'P_0 = Σ {D_t|(1+k)^t} + {P_N|(1+k)^N}',m:1},
+   {i:'tv',n:'ערך סופי',f:'P_N = {D_{N+1}|k − g}',m:1},
+   {i:'kg',n:'מה מזיז את המחיר',t:'g עולה: המחיר עולה. k (פרמיית הסיכון) עולה: המחיר יורד.',m:1}]],
+  ['מאזן',[
+   {i:'bs',n:'משוואת המאזן',f:'נכסים = התחייבויות + הון עצמי',m:1},
+   {i:'roe',n:'תשואה על ההון (העשרה)',f:'ROE = {רווח נקי|הון עצמי}'}]]]},
+ ops:{note:['q','לא מצאתי בסילבוס או בהרצאות אם מותר להביא דף נוסחאות. כדאי לשאול את המרצה.'],g:[
+  ['קיבולת',[
+   {i:'ut',n:'ניצולת',f:'{תפוקה בפועל|קיבולת תכנונית}',e:'700 מתוך 1,000 ⇐ 70%',m:1},
+   {i:'ef',n:'יעילות',f:'{תפוקה בפועל|קיבולת אפקטיבית}',e:'700 מתוך 800 ⇐ 87.5%',m:1},
+   {i:'bn',n:'צוואר בקבוק',t:'תפוקת המערכת = הקיבולת של התחנה האיטית ביותר. שיפור תחנה אחרת לא מגדיל תפוקה.',e:'120, 80, 100, 150 ⇐ 80',m:1}]],
+  ['מלאי',[
+   {i:'no',n:'מספר הזמנות בשנה',f:'{D|Q}',s:'D ביקוש שנתי, Q גודל הזמנה',e:'10,000 / 800 ⇐ 12.5',m:1},
+   {i:'tcs',n:'הפשרה בגודל ההזמנה',t:'הזמנות גדולות ומעטות: עלות הזמנה נמוכה, עלות אחזקה גבוהה. הזמנות קטנות ורבות: להפך.',m:1},
+   {i:'rop',n:'נקודת הזמנה (נוסחה מקובלת)',f:'ROP = d·L + SS',s:'d צריכה יומית, L ימי אספקה, SS מלאי ביטחון',e:'50·6 + 60 ⇐ 360',m:1},
+   {i:'eoq',n:'גודל הזמנה אופטימלי (השלמה, לא הוצג בכיתה)',f:'EOQ = √({2·D·S|H})',s:'S עלות הזמנה, H עלות אחזקת יחידה לשנה',e:'D = 10,000, S = 50, H = 4 ⇐ 500'}]]]}};
+ const KS=['dec','fin','ops'];
+ const H=x=>esc(x);
+ /* typeset */
+ function tex(s){let o='',i=0;const grp=()=>{/* s[i]=='{' */let d=0,j=i;for(;j<s.length;j++){if(s[j]==='{')d++;if(s[j]==='}'&&--d===0)break}const t=s.slice(i+1,j);i=j+1;return t};
+  while(i<s.length){const ch=s[i];
+   if(ch==='{'){const t=grp();let d=0,k=-1;for(let j=0;j<t.length;j++){if(t[j]==='{')d++;else if(t[j]==='}')d--;else if(t[j]==='|'&&!d){k=j;break}}o+=k<0?tex(t):`<span class="fr"><span>${tex(t.slice(0,k))}</span><span>${tex(t.slice(k+1))}</span></span>`}
+   else if((ch==='_'||ch==='^')&&i+1<s.length){i++;let t;if(s[i]==='{')t=grp();else t=s[i++];o+=`<${ch==='_'?'sub':'sup'}>${tex(t)}</${ch==='_'?'sub':'sup'}>`}
+   else if(ch===' '&&s.slice(i,i+4)==='    '){o+='<span class="gp"></span>';i+=4}
+   else{o+=H(ch);i++}}return o}
+ /* Hebrew text with maths inside: isolate each latin/maths run */
+ const mixed=s=>s.split(' ⇐ ').map(w=>w.split(', ').map(p=>p.replace(/(?:[^\u0590-\u05FF.:"]|\.(?=\d))*[A-Za-z0-9√Σ](?:[^\u0590-\u05FF.:"]|\.(?=\d))*/g,m=>{let a=m.match(/^[\s,]*/)[0],b=m.slice(a.length).match(/[\s,־]*$/)[0],c=m.slice(a.length,m.length-b.length);
+  /* a bracket that opens or closes in the Hebrew part stays outside the maths run */
+  const bal=()=>[...c].reduce((n,x)=>n+(x==='('?1:x===')'?-1:0),0);while(c&&bal()>0&&c[0]==='('){a+='(';c=c.slice(1)}while(c&&bal()<0&&c.endsWith(')')){b=')'+b;c=c.slice(0,-1)}
+  while(c&&/[\s(]$/.test(c)&&bal()>0){b=c.slice(-1)+b;c=c.slice(0,-1)}{const w=c.match(/\s+$/);if(w){c=c.slice(0,-w[0].length);b=w[0]+b}}
+  if(/^\([A-Za-z]\)$/.test(c)){a+='(';b=')'+b;c=c.slice(1,-1)}
+  return c?H(a)+'<bdi dir="ltr">'+tex(c)+'</bdi>'+H(b):H(m)})).join(', ')).join(' ⇐ ');
+ const isHe=f=>/[\u0590-\u05FF]/.test(f);
+ const fHTML=f=>`<span class="fm" dir="${isHe(f)?'rtl':'ltr'}">${tex(f)}</span>`;
+ const DEF={p:1,c:2,s:1,e:0,t:1};
+ let k='dec',q='',view='pick';
+ const all=()=>store.get('fxs',{});
+ const rec=x=>LIB[x].g.flatMap(g=>g[1]).filter(z=>z.m).map(z=>z.i);
+ function st(){const a=all();const s=a[k]||{};return {sel:s.sel||rec(k),own:s.own||[],o:{...DEF,...(s.o||{})}}}
+ function put(s){const a=all();a[k]=s;store.set('fxs',a)}
+ /* flat list of blocks that go on the sheet */
+ function blocks(s){const B=[];LIB[k].g.forEach(([g,L])=>L.forEach(z=>{if(!s.sel.includes(z.i))return;if(z.t&&!s.o.t)return;B.push({g,h:`<div class="xi"><b>${mixed(z.n)}</b>${z.f?fHTML(z.f):''}${z.t?`<p>${mixed(z.t)}</p>`:''}${z.s&&s.o.s?`<p class="xs">${mixed(z.s)}</p>`:''}${z.e&&s.o.e?`<p class="xe">דוגמה: ${mixed(z.e)}</p>`:''}</div>`})}));
+  s.own.forEach(w=>B.push({g:'הוספתי בעצמי',h:`<div class="xi own"><p dir="auto">${H(w)}</p></div>`}));return B}
+ const cName=()=>(C.find(x=>x.k===k)||{}).name||'';
+ function pageHTML(B,from,to,s,fs,n){let last=from>0?B[from-1].g:null,first=true,h='';for(let i=from;i<to;i++){const b=B[i];let head='';if(b.g!==last||first)head=`<div class="xg">${mixed(b.g)}${first&&b.g===last?' (המשך)':''}</div>`;first=false;last=b.g;h+=head?`<div class="xw">${head}${b.h}</div>`:b.h}
+  return `<div class="fxp" style="--fs:${fs}px;--cols:${s.o.c}"><div class="xt"><span>${H(cName())} · דף נוסחאות</span>${n?`<span>${n}</span>`:''}</div><div class="xc">${h}</div></div>`}
+ /* largest font that fits in the requested number of A4 pages */
+ function layout(s){const B=blocks(s);if(!B.length)return {html:[],fs:0,B};const lab=document.createElement('div');lab.className='fxlab';document.body.appendChild(lab);
+  const fits=(a,b,fs)=>{lab.innerHTML=pageHTML(B,a,b,s,fs,'');const c=lab.querySelector('.xc');return c.scrollWidth<=c.clientWidth+2&&c.scrollHeight<=c.clientHeight+2};
+  const cut=(a,fs)=>{if(fits(a,B.length,fs))return B.length;let lo=a,hi=B.length;while(hi-lo>1){const m=(lo+hi)>>1;fits(a,m,fs)?lo=m:hi=m}return lo};
+  const pack=fs=>{const P=[];let a=0;while(a<B.length&&P.length<s.o.p){const b=cut(a,fs);if(b===a)break;P.push([a,b]);a=b}return {P,ok:a>=B.length}};
+  let lo=8.5,hi=s.o.c>2?14:17,best=pack(lo),fs=lo;if(best.ok){for(let i=0;i<7;i++){const m=(lo+hi)/2,r=pack(m);if(r.ok){best=r;fs=m;lo=m}else hi=m}}
+  lab.remove();const left=best.ok?0:B.length-(best.P.length?best.P[best.P.length-1][1]:0);
+  return {html:best.P.map(([a,b],i)=>pageHTML(B,a,b,s,fs,best.P.length>1?`עמוד ${i+1} מתוך ${best.P.length}`:'')),fs,B,left}}
+ let L=null;
+ function preview(){const box=document.querySelector('.fxpv');if(!box)return;const s=st();L=layout(s);
+  const pt=L.fs*.75,m=document.querySelector('.fxmsg');
+  m.className='fxmsg'+(L.left?' bad':pt&&pt<7.5?' warn':'');
+  m.innerHTML=!L.B.length?'עוד לא סימנת נוסחאות.':L.left?`<b>${L.left} פריטים לא נכנסים.</b> עבור לשני עמודים, הורד דוגמאות או הסר נוסחאות.`:`${L.B.length} פריטים · גודל כתב ${pt.toFixed(1)} נק'${pt<7.5?' – קטן לקריאה, שווה להוריד קצת':' ✓'}`;
+  box.innerHTML=L.html.map(h=>`<div class="fxsc">${h}</div>`).join('')||'<div class="fxno">הדף ריק</div>';fit();
+  document.querySelector('[data-fx=print]').disabled=!L.B.length}
+ function fit(){document.querySelectorAll('.fxsc').forEach(e=>{const w=e.clientWidth;if(!w)return;const z=w/794;e.style.height=1123*z+'px';e.firstElementChild.style.transform=`scale(${z})`})}
+ function list(){const s=st(),t=norm(q);const Q=z=>!t||norm([z.n,z.f||'',z.t||'',z.s||''].join(' ').replace(/[_^{}]/g,'')).includes(t);
+  const h=LIB[k].g.map(([g,I_],gi)=>{const V=I_.filter(z=>Q(z)||(t&&norm(g).includes(t)));if(!V.length)return '';const on=I_.filter(z=>s.sel.includes(z.i)).length;
+   return `<section class="fxg"><header><h3>${H(g)}</h3><button data-fxg="${gi}">${on===I_.length?'הסר הכול':'סמן הכול'}</button></header>${V.map(z=>`<label class="fxl"><input type="checkbox" data-fxi="${z.i}" ${s.sel.includes(z.i)?'checked':''}><span><b>${mixed(z.n)}</b>${z.f?fHTML(z.f):`<small>${mixed(z.t)}</small>`}</span></label>`).join('')}</section>`}).join('');
+  return h||'<p class="mut">לא נמצאה נוסחה כזאת. אפשר להוסיף אותה למטה.</p>'}
+ const own=()=>st().own.map((w,i)=>`<div class="fxo"><span dir="auto">${H(w)}</span><button data-fxd="${i}" aria-label="מחיקה">✕</button></div>`).join('');
+ const seg=(n,V,cur)=>`<span class="fxseg" role="group">${V.map(([v,l])=>`<button data-fxs="${n}:${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</span>`;
+ function html(){const s=st(),n=LIB[k].note;return `<div class="fwin fxw"><div class="fhd"><h2>📄 דף הנוסחאות שלי</h2><button class="fx" data-fun="close" aria-label="סגירה">✕</button></div>
+  <div class="fxtop"><div class="fxcs" role="group" aria-label="קורס">${KS.filter(x=>C.some(c=>c.k===x)).map(x=>`<button data-fxk="${x}" aria-pressed="${x===k}">${H(C.find(c=>c.k===x).name)}</button>`).join('')}</div><div class="fxn ${n[0]}">${n[0]==='ok'?'✅':n[0]==='no'?'⚠️':'❓'} ${H(n[1])}</div></div>
+  <div class="fxtabs">${[['pick','בחירת נוסחאות'],['see','איך הדף נראה']].map(([v,l])=>`<button data-fxv="${v}" aria-pressed="${view===v}">${l}</button>`).join('')}</div>
+  <div class="fxb v-${view}"><div class="fxa"><div class="fxbar"><input class="inp" id="fxq" type="search" placeholder="חיפוש נוסחה…" aria-label="חיפוש נוסחה" value="${H(q)}"><button data-fx="rec">מומלץ למבחן</button><button data-fx="none">נקה</button></div>
+   <div id="fxlist">${list()}</div><section class="fxg"><header><h3>הוספה משלי</h3></header><div id="fxown">${own()}</div><form class="fxadd" id="fxadd"><input class="inp" id="fxnew" maxlength="220" placeholder="נוסחה, הערה או דוגמה" aria-label="שורה חדשה לדף"><button class="prim">הוסף</button></form></section></div>
+   <div class="fxr"><div class="fxopt"><label>עמודים ${seg('p',[[1,'1'],[2,'2']],s.o.p)}</label><label>טורים ${seg('c',[[2,'2'],[3,'3']],s.o.c)}</label><span class="fxck">${[['s','הסבר סימנים'],['t','כללים במילים'],['e','דוגמאות']].map(([v,l])=>`<label><input type="checkbox" data-fxo="${v}" ${s.o[v]?'checked':''}> ${l}</label>`).join('')}</span></div>
+    <div class="fxmsg" role="status"></div><div class="fxpv"></div></div></div>
+  <div class="fxft"><button class="prim" data-fx="print">🖨️ הדפסה או שמירה כ־PDF</button><small>הבחירה נשמרת אוטומטית. הכתב גדל או קטן לבד כדי למלא את הדף.</small></div></div>`}
+ function draw(){const ov=document.querySelector('.fov-fx');if(!ov)return;ov.innerHTML=html();preview()}
+ function open(kk){if(KS.includes(kk))k=kk;else if(cur){const c=byId(cur);if(c&&KS.includes(c.k))k=c.k}q='';view='pick';FUN.ov('fx',html());preview();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(preview)}
+ function print(){if(!L||!L.html.length)return;const pa=$('#printArea');pa.innerHTML=L.html.join('');pa.classList.add('fxpa');const ps=document.createElement('style');ps.textContent='@page{size:A4;margin:0}';document.body.appendChild(ps);const ti=document.title;document.title='דף נוסחאות - '+cName();
+  let done=false;const end=()=>{if(done)return;done=true;ps.remove();pa.classList.remove('fxpa');pa.innerHTML='';document.title=ti};addEventListener('afterprint',()=>setTimeout(end,300),{once:true});try{window.print()}catch(e){end()}}
+ let pt=0;const soon=()=>{clearTimeout(pt);pt=setTimeout(preview,120)};
+ const relist=()=>{const e=$('#fxlist');if(e)e.innerHTML=list()};
+ document.addEventListener('click',e=>{const o=e.target.closest('[data-fxopen]');if(o){open(o.dataset.fxopen);return}
+  const b=e.target.closest('.fov-fx button');if(!b)return;const d=b.dataset,s=st();
+  if(d.fxk){k=d.fxk;q='';draw();document.querySelector(`[data-fxk=${k}]`)?.focus()}
+  else if(d.fxv){view=d.fxv;const w=document.querySelector('.fxb');w.className='fxb v-'+view;document.querySelectorAll('[data-fxv]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.fxv===view));fit()}
+  else if(d.fxg){const I_=LIB[k].g[+d.fxg][1].map(z=>z.i),full=I_.every(i=>s.sel.includes(i));s.sel=full?s.sel.filter(i=>!I_.includes(i)):[...new Set([...s.sel,...I_])];put(s);relist();soon();document.querySelector(`[data-fxg="${d.fxg}"]`)?.focus()}
+  else if(d.fxs){const [n,v]=d.fxs.split(':');s.o[n]=+v;put(s);b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));soon()}
+  else if(d.fxd){s.own.splice(+d.fxd,1);put(s);$('#fxown').innerHTML=own();soon()}
+  else if(d.fx==='rec'){s.sel=rec(k);put(s);relist();soon()}
+  else if(d.fx==='none'){s.sel=[];put(s);relist();soon()}
+  else if(d.fx==='print')print()});
+ document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('.fov-fx'))return;const s=st();
+  if(t.dataset.fxi){s.sel=t.checked?[...new Set([...s.sel,t.dataset.fxi])]:s.sel.filter(i=>i!==t.dataset.fxi);put(s);soon();const g=LIB[k].g.findIndex(x=>x[1].some(z=>z.i===t.dataset.fxi)),gb=document.querySelector(`[data-fxg="${g}"]`);if(gb)gb.textContent=LIB[k].g[g][1].every(z=>s.sel.includes(z.i))?'הסר הכול':'סמן הכול'}
+  else if(t.dataset.fxo){s.o[t.dataset.fxo]=t.checked?1:0;put(s);soon()}});
+ document.addEventListener('input',e=>{if(e.target.id==='fxq'){q=e.target.value.trim();relist()}});
+ document.addEventListener('submit',e=>{if(e.target.id!=='fxadd')return;e.preventDefault();const i=$('#fxnew'),v=i.value.trim();if(!v)return;const s=st();s.own.push(v);put(s);i.value='';$('#fxown').innerHTML=own();soon();i.focus()});
+ addEventListener('resize',fit);
+ return {open,has:x=>KS.includes(x),LIB}})();
 
 go();
 }
