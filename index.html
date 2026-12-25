@@ -2518,7 +2518,7 @@ const FXS=(()=>{
   <div class="fxft"><button class="prim" data-fx="print">🖨️ הדפסה או שמירה כ־PDF</button><small>הבחירה נשמרת אוטומטית. הכתב גדל או קטן לבד כדי למלא את הדף.</small></div></div>`}
  function draw(){const ov=document.querySelector('.fov-fx');if(!ov)return;ov.innerHTML=html();preview()}
  function open(kk){if(KS.includes(kk))k=kk;else if(cur){const c=byId(cur);if(c&&KS.includes(c.k))k=c.k}q='';view='pick';FUN.ov('fx',html());preview();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(preview)}
- function print(){if(!L||!L.html.length)return;const pa=$('#printArea');pa.innerHTML=L.html.join('');pa.classList.add('fxpa');const ps=document.createElement('style');ps.textContent='@page{size:A4;margin:0}';document.body.appendChild(ps);const ti=document.title;document.title='דף נוסחאות - '+cName();
+ function print(){clearTimeout(pt);preview();if(!L||!L.html.length)return;const pa=$('#printArea');pa.innerHTML=L.html.join('');pa.classList.add('fxpa');const ps=document.createElement('style');ps.textContent='@page{size:A4;margin:0}';document.body.appendChild(ps);const ti=document.title;document.title='דף נוסחאות - '+cName();
   let done=false;const end=()=>{if(done)return;done=true;ps.remove();pa.classList.remove('fxpa');pa.innerHTML='';document.title=ti};addEventListener('afterprint',()=>setTimeout(end,300),{once:true});try{window.print()}catch(e){end()}}
  let pt=0;const soon=()=>{clearTimeout(pt);pt=setTimeout(preview,120)};
  const relist=()=>{const e=$('#fxlist');if(e)e.innerHTML=list()};
