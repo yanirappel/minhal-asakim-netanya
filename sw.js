@@ -1,7 +1,7 @@
 // Offline support.
 // Pages: network first (with a short timeout), cached copy when offline or slow.
 // Images, icons and fonts: served from cache at once and refreshed in the background.
-const CACHE='nac-v37';
+const CACHE='nac-v38';
 const ART=['hero','fin','hr','ops','dec','wri','av_idle'].map(k=>'./art/'+k+'.webp');
 const WRI=['cap','crown','glasses','headphones','scarf'].map(k=>'./art/wr/'+k+'.webp').concat([0,1,2,3,4,5,6].map(k=>'./art/plant/p'+k+'.webp'),['./art/hero_t.webp']);
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'].concat(ART,WRI);
