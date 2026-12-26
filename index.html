@@ -1451,9 +1451,24 @@ var SYNC=(()=>{const LS=localStorage,F='nac-sync.json',DESC='מאגר ידע מ�
  const api=(path,opt={})=>fetch('https://api.github.com'+path,{...opt,headers:{Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json','Content-Type':'application/json'}}).then(r=>{if(r.status===401||r.status===403)throw new Error('auth');if(!r.ok)throw new Error('http '+r.status);return r.json()});
  function local(){const T=kt(),o={};for(let i=0;i<LS.length;i++){const k=LS.key(i);if(k&&k.startsWith('nac_')&&!SKIP.has(k))o[k]={v:g(k),t:T[k]||1}}return o}
  async function remote(){const j=await api('/gists/'+gid());const f=j.files&&j.files[F];if(!f)return {};let txt=f.content;if(f.truncated)txt=await fetch(f.raw_url).then(r=>r.text());try{return JSON.parse(txt).keys||{}}catch(e){return {}}}
- function merge(R){const L=local(),T=kt();let changed=false;const out={...L};
-  for(const [k,r] of Object.entries(R)){const l=L[k];if(!l||r.t>l.t){out[k]=r;if(!l||l.v!==r.v){s(k,r.v);changed=true}T[k]=r.t}}
-  s('nacsync_kt',JSON.stringify(T));return {out,changed,needPush:Object.entries(L).some(([k,l])=>!R[k]||l.t>R[k].t)}}
+ /* progress that only grows is combined, never overwritten; on a first connection everything is combined */
+ const J=x=>{try{return JSON.parse(x)}catch(e){return undefined}},isO=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ const canon=x=>Array.isArray(x)?'['+x.map(canon).join()+']':isO(x)?'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canon(x[k])).join()+'}':String(JSON.stringify(x));
+ const uniq=a=>{const S=new Set();return a.filter(x=>{const c=canon(x);return S.has(c)?false:S.add(c)})};
+ const each=(a,b,f)=>{const o={...a};for(const k in b)o[k]=k in a?f(a[k],b[k],k):b[k];return o};
+ const grow=(a,b,k)=>typeof a==='number'&&typeof b==='number'?Math.max(a,b):Array.isArray(a)&&Array.isArray(b)?(k==='hr'?Array.from({length:Math.max(a.length,b.length)},(_,i)=>Math.max(a[i]||0,b[i]||0)):uniq([...a,...b]).sort()):isO(a)&&isO(b)?each(a,b,grow):typeof a==='string'&&typeof b==='string'?(a>b?a:b):b;
+ const join=(a,b,k)=>isO(a)&&isO(b)?each(a,b,(x,y)=>join(x,y,k)):Array.isArray(a)&&Array.isArray(b)?uniq([...a,...b]):k==='nac_notes'&&typeof a==='string'&&typeof b==='string'?(!a||b.includes(a)?b:!b||a.includes(b)?a:a+'\n'+b):b;
+ function combine(k,lv,rv,first){const a=J(lv),b=J(rv);if(a==null||b==null)return;
+  if(k==='nac_medals')return each(a,b,(x,y)=>x<y?x:y);
+  if(k==='nac_stats')return grow(a,b);
+  if(k==='nac_wr_seen'&&Array.isArray(a)&&Array.isArray(b))return uniq([...a,...b]).sort();
+  if(k==='nac_dstreak')return (a.last||'')===(b.last||'')?((a.n||0)>(b.n||0)?a:b):(a.last||'')>(b.last||'')?a:b;
+  if(first&&/^nac_(done_|ans2_|box_|mock_|asg_done|plan_done|chk_wri|notes|grades|examres)/.test(k))return join(a,b,k)}
+ function merge(R){const L=local(),T=kt();let changed=false,mixed=false;const out={...L};
+  for(const [k,r] of Object.entries(R)){const l=L[k];if(l&&l.v!==r.v){const c=combine(k,l.v,r.v,l.t===1);if(c!==undefined){const cc=canon(c),toL=cc!==canon(J(l.v)),toR=cc!==canon(J(r.v)),t=toR?Date.now():r.t,v=toL?JSON.stringify(c):l.v;
+     if(toL){s(k,v);changed=true}if(toR)mixed=true;out[k]=toR?{v,t}:r;T[k]=t;continue}}
+   if(!l||r.t>l.t){out[k]=r;if(!l||l.v!==r.v){s(k,r.v);changed=true}T[k]=r.t}}
+  s('nacsync_kt',JSON.stringify(T));return {out,changed,needPush:mixed||Object.entries(out).some(([k,l])=>!R[k]||l.t>R[k].t)}}
  async function push(keys){await api('/gists/'+gid(),{method:'PATCH',keepalive:true,body:JSON.stringify({files:{[F]:{content:JSON.stringify({v:1,at:Date.now(),keys})}}})})}
  async function sync(reloadOnChange){if(!tok()||!gid()||busy)return;busy=true;err='';
   try{const R=await remote();const m=merge(R);if(m.needPush)await push(m.out);last=Date.now();s('nacsync_last',String(last));s('nacsync_dirty',null);
@@ -1486,7 +1501,7 @@ var SYNC=(()=>{const LS=localStorage,F='nac-sync.json',DESC='מאגר ידע מ�
  document.addEventListener('visibilitychange',()=>{if(!tok())return;if(document.visibilityState==='hidden'){if(g('nacsync_dirty')){clearTimeout(timer);sync(false)}}else if(Date.now()-last>30000)sync(true)});
  addEventListener('online',()=>{if(tok()&&g('nacsync_dirty'))sync(false)});
  setTimeout(()=>{draw();if(tok()&&gid())sync(true)},50);
- return {touch,sync}})();
+ return {touch,sync,on:()=>!!(tok()&&gid())}})();
 /* ===== install as app ===== */
 let instEv=null;
 if(/github\.io$/.test(location.hostname)){
@@ -1920,7 +1935,7 @@ function medHTML(){const s=ST(),got=store.get('medals',{});const n=MED.filter(m=
  return `<div class="fwin medw"><div class="fhd"><h2>🏅 ההישגים שלי <small>${n} מתוך ${MED.length}</small></h2><button class="fx" data-fun="close" aria-label="סגירה">✕</button></div>
  <div class="medg">${MED.map(m=>{const [c,g]=m[4](s);const ok=!!got[m[0]];const p=Math.min(1,c/g);
   return `<div class="med ${ok?'ok':''}"><div class="me">${m[1]}</div><b>${esc(m[2])}</b><small>${esc(m[3])}</small>${ok?`<span class="md">נפתח ב־${pd(got[m[0]]).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})}</span>`:g>1?`<span class="mp"><i style="width:${p*100}%"></i></span><span class="md">${Math.min(c,g)}/${g}</span>`:'<span class="md">🔒</span>'}</div>`}).join('')}</div>
- <p class="mut" style="text-align:center;font-size:.85rem;margin:14px 0 0">ההישגים נשמרים בדפדפן (ומסתנכרנים בין מכשירים אם הפעלת סנכרון).</p></div>`}
+ <p class="mut" style="text-align:center;font-size:.85rem;margin:14px 0 0">${window.SYNC&&SYNC.on()?'ההישגים מסתנכרנים בין המכשירים שלך.':'ההישגים נשמרים רק במכשיר הזה. כדי שיופיעו בכל המכשירים, מחברים את "סנכרון אוטומטי בין מכשירים" בתחתית עמוד הבית.'}</p></div>`}
 
 /* ---------- "Who wants to be a millionaire" ---------- */
 const PRZ=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];const SAFE=[4,9];
