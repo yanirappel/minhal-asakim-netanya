@@ -402,7 +402,11 @@ body.incourse .misss,body.nosem .misss{display:none!important}
 .sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .sky .sg{position:absolute;inset:0;background:linear-gradient(180deg,var(--top,#1c28bd) 0%,color-mix(in srgb,var(--top,#1c28bd) 55%,var(--bot,#1c28bd)) 55%,var(--bot,#1c28bd) 100%)}
 .sky .stars{position:absolute;inset:0;opacity:var(--st,0);transition:opacity 3s}
-.sky .stars i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(255,255,255,.9);animation:skyTw 3.4s ease-in-out infinite}
+.sky .stars i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(255,255,255,.9)}
+.sky .stars b{position:absolute;inset:0;will-change:opacity;animation:skyTw 3.4s ease-in-out infinite}.sky .stars b:nth-child(2){animation-delay:-1.1s;animation-duration:4.1s}.sky .stars b:nth-child(3){animation-delay:-2.3s;animation-duration:2.9s}
+.sky.nost .stars b{display:none}
+/* nothing moves while the header is scrolled out of view */
+.hero.off *,.hero.off *::before,.hero.off *::after{animation-play-state:paused!important}
 @keyframes skyTw{0%,100%{opacity:.3}50%{opacity:1}}
 .sky .sun{position:absolute;left:var(--sx,80%);top:var(--sy,40%);width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:radial-gradient(circle,#fffbe6 0 18%,var(--sc,#fff3b0) 40%,color-mix(in srgb,var(--sc,#fff3b0) 70%,transparent) 62%,transparent 72%);box-shadow:0 0 70px 26px color-mix(in srgb,var(--sc,#fff3b0) 38%,transparent);opacity:var(--so,0);transition:opacity 2s,left 60s linear,top 60s linear}
 .sky .moon{position:absolute;left:var(--mx,70%);top:var(--my,30%);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;box-shadow:inset -11px -5px 0 0 #f4f0d6;transform:rotate(-18deg);filter:drop-shadow(0 0 12px rgba(244,240,214,.55));opacity:var(--mo,0);transition:opacity 2s}
@@ -410,13 +414,13 @@ body.incourse .misss,body.nosem .misss{display:none!important}
 .sky .clouds .c2{width:150px}.sky .clouds .c3{width:120px}.sky .clouds .c4{width:250px}
 @keyframes skyDrift{from{transform:translateX(-280px)}to{transform:translateX(calc(100vw + 60px))}}
 .sky.raining .clouds .cl{fill:#cfd3e6}
-.sky .rain{position:absolute;inset:-60px 0 0;opacity:0;background:repeating-linear-gradient(104deg,transparent 0 22px,rgba(205,218,255,.42) 22px 23.5px,transparent 23.5px 44px);background-size:88px 88px;animation:skyRain .55s linear infinite;transition:opacity 2s}
-.sky.raining .rain{opacity:.6}
-@keyframes skyRain{to{background-position:-22px 88px}}
+.sky .rain{display:none;position:absolute;inset:-90px -24px 0;opacity:.6;will-change:transform;background:repeating-linear-gradient(104deg,transparent 0 22px,rgba(205,218,255,.42) 22px 23.5px,transparent 23.5px 44px);background-size:88px 88px;animation:skyRain .55s linear infinite}
+.sky.raining .rain{display:block}
+@keyframes skyRain{to{transform:translate(-22px,88px)}}
 .sky .shoot{position:absolute;width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));opacity:0;transform:rotate(-24deg)}
 .sky .shoot.go{animation:skyShoot 1.1s ease-out}
 @keyframes skyShoot{0%{opacity:0;transform:rotate(-24deg) translateX(0)}12%{opacity:1}100%{opacity:0;transform:rotate(-24deg) translateX(-300px)}}
-@media(prefers-reduced-motion:reduce){.sky .stars i,.sky .clouds .cl,.sky .rain{animation:none}.sky .clouds .c2{transform:translateX(40vw)}.sky .clouds .c3{transform:translateX(70vw)}.sky .clouds .c4{transform:translateX(20vw)}}
+@media(prefers-reduced-motion:reduce){.sky .stars b,.sky .clouds .cl,.sky .rain{animation:none}.sky .clouds .c2{transform:translateX(40vw)}.sky .clouds .c3{transform:translateX(70vw)}.sky .clouds .c4{transform:translateX(20vw)}}
 /* holographic medals */
 .med.ok{position:relative;overflow:hidden;isolation:isolate;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;transform-style:preserve-3d;will-change:transform}
 .med.ok.tilt{transition:transform .08s linear,box-shadow .2s;box-shadow:0 16px 34px rgba(20,24,80,.22)}
@@ -2118,7 +2122,7 @@ const WR=(()=>{
    if(on.tagName==='VIDEO')t=on.currentTime*1000;else{const ms=(WRT[clip]?(WRT[clip].h.length/3)*FR:3333);t=(performance.now()-(on._t0||performance.now()));if(clip==='idle')t%=ms;else t=Math.min(t,ms)}}
   const key=JSON.stringify(W)+clip+Math.round(t/FR);
   if(key!==last){paint(cv,clip,t,src);last=key}
-  if(document.visibilityState==='visible'&&av.offsetParent!==null)raf=requestAnimationFrame(tick);else setTimeout(kick,1200)}
+  if(document.visibilityState==='visible'&&av.offsetParent!==null&&!av.closest('.hero.off'))setTimeout(kick,clip==='idle'?60:30);else setTimeout(kick,1200)}
  function kick(){if(!raf)raf=requestAnimationFrame(tick)}
  /* wardrobe window */
  function preview(){const c=document.getElementById('wrpc');if(!c)return;const base=new Image();base.src='art/av_idle.webp';
@@ -2260,7 +2264,7 @@ setTimeout(()=>{try{MISS.draw()}catch(e){}},0);
 const SKY=(()=>{const hero=document.querySelector('header.hero');if(!hero)return {draw(){}};
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const sky=document.createElement('div');sky.className='sky';sky.setAttribute('aria-hidden','true');
- let stars='';for(let i=0;i<70;i++){const rn=k=>{const v=Math.sin(i*k+k)*43758.5453;return v-Math.floor(v)},x=rn(12.9898)*100,y=rn(78.233)*62,s=(i%7===0?2.6:i%3===0?1.8:1.2),d=(i*0.37)%4;stars+=`<i style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${s}px;height:${s}px;animation-delay:-${d.toFixed(2)}s"></i>`}
+ const G=['','',''];for(let i=0;i<70;i++){const rn=k=>{const v=Math.sin(i*k+k)*43758.5453;return v-Math.floor(v)},x=rn(12.9898)*100,y=rn(78.233)*62,s=(i%7===0?2.6:i%3===0?1.8:1.2);G[i%3]+=`<i style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${s}px;height:${s}px"></i>`}const stars=G.map(g=>`<b>${g}</b>`).join('');
  const cloud=(c,st)=>`<svg class="cl ${c}" style="${st}" viewBox="0 0 220 96"><circle cx="62" cy="58" r="26"/><circle cx="104" cy="44" r="36"/><circle cx="150" cy="56" r="28"/><circle cx="182" cy="70" r="18"/><rect x="40" y="60" width="160" height="28" rx="14"/></svg>`;
  sky.innerHTML=`<div class="sg"></div><div class="stars">${stars}</div><i class="shoot"></i><div class="sun"></div><div class="moon"></div>
   <div class="clouds">${cloud('c1','top:12%;animation-duration:190s;animation-delay:-40s')}${cloud('c2','top:30%;animation-duration:260s;animation-delay:-150s')}${cloud('c3','top:4%;animation-duration:320s;animation-delay:-250s')}${cloud('c4','top:46%;animation-duration:230s;animation-delay:-60s')}</div><div class="rain"></div>`;
@@ -2283,7 +2287,8 @@ const SKY=(()=>{const hero=document.querySelector('header.hero');if(!hero)return
   /* moon: rises at dusk, sets at dawn */
   const mh=h>=17.5?h-17.5:h+6.5,mt=mh/13;const mup=mt>=0&&mt<=1&&!up;
   s.setProperty('--mx',(84-mt*70).toFixed(1)+'%');s.setProperty('--my',(80-Math.sin(Math.PI*mt)*64).toFixed(1)+'%');s.setProperty('--mo',mup?(rain?'.3':'1'):'0');
-  sky.classList.toggle('raining',!!rain);sky.dataset.part=h<5.6||h>=20.5?'night':h<7.6?'dawn':h<16.4?'day':h<19?'sunset':'dusk'}
+  sky.classList.toggle('raining',!!rain);sky.classList.toggle('nost',(rain?c.st*.25:c.st)<.01);sky.dataset.part=h<5.6||h>=20.5?'night':h<7.6?'dawn':h<16.4?'day':h<19?'sunset':'dusk'}
+ if('IntersectionObserver' in window)new IntersectionObserver(e=>hero.classList.toggle('off',!e[0].isIntersecting)).observe(hero);
  draw();setInterval(draw,60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')draw()});
  /* weather arrives async */setTimeout(draw,4000);setTimeout(draw,12000);
  /* a shooting star now and then, at night only */
