@@ -134,8 +134,8 @@ body:not(.incourse) .homeb{background:#fff;color:var(--hero)}body:not(.incourse)
 .srch input{width:100%;font:inherit;font-size:1rem;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--sur);color:var(--ink);padding:8px 44px 8px 14px;box-shadow:var(--sh)}
 .srch svg{position:absolute;inset-inline-start:13px;top:12px;color:var(--mut)}
 .sres{position:absolute;inset-inline:0;top:52px;z-index:8;background:var(--sur);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.18);max-height:60vh;overflow:auto;padding:6px}
-.sres button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;width:100%;padding:9px 10px;border-radius:10px;cursor:pointer}
-.sres button:hover,.sres button:focus-visible{background:var(--ct)}
+.sres [data-r]{box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;width:100%;padding:9px 10px;border-radius:10px;cursor:pointer}
+.sres [data-r]:hover,.sres [data-r]:focus-visible{outline:0;background:var(--ct)}
 .sres .k{grid-row:1/3;font-size:.76rem;font-weight:700;color:var(--cx);background:var(--ct);border-radius:999px;padding:2px 9px;align-self:start}
 .sres .s{font-size:.82rem;color:var(--mut)}
 .sres mark{background:#ffe08a;color:#141523;border-radius:3px}
@@ -1184,15 +1184,23 @@ function searchIdx(){const r=[];const nt=store.get('notes',{});
  return r}
 let SIX=null;
 const hl=(s,ts)=>{let h=esc(s);ts.forEach(t=>{if(t.length<2)return;h=h.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')});return h};
-$('#q').addEventListener('input',e=>{const v=e.target.value.trim();const box=$('#sres');if(v.length<2){box.hidden=true;return}
+/* results are divs, not <button>: form-filler extensions inspect every new button (~100 ms each) and froze typing */
+/* the cleaned text of every item is prepared once, in small idle slices; typing only looks it up */
+const sh=x=>x.h??(x.h=norm(x.t+' '+x.s));
+function warmIdx(){SIX=SIX||searchIdx();const a=SIX;let i=0;const go=()=>{if(a!==SIX)return;const t=performance.now();while(i<a.length&&performance.now()-t<6)sh(a[i++]);if(i<a.length)setTimeout(go,16)};go()}
+setTimeout(()=>(window.requestIdleCallback||(f=>setTimeout(f,1)))(warmIdx),2500);
+$('#q').addEventListener('focus',()=>{if(!SIX)warmIdx()});
+let sT=0;
+function runSearch(){clearTimeout(sT);sT=0;const v=$('#q').value.trim();const box=$('#sres');if(v.length<2){box.hidden=true;return}
  SIX=SIX||searchIdx();const ts=norm(v).split(/\s+/).filter(Boolean);
- const res=SIX.filter(x=>{const h=norm(x.t+' '+x.s);return ts.every(t=>h.includes(t))}).slice(0,40);
- box.innerHTML=res.length?res.map((x,i)=>`<button data-r="${i}" style="${cv(x.c.k)}"><span class="k">${esc(x.kind)}</span><span>${hl(x.t.length>110?x.t.slice(0,110)+'…':x.t,ts)}</span><span class="s">${esc(x.c.name)} · ${hl((x.s.replace(/<[^>]+>/g,' ')).slice(0,90),ts)}</span></button>`).join(''):'<div style="padding:10px">לא נמצאו תוצאות.</div>';
- box.hidden=false;box._r=res});
-$('#sres').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;const x=$('#sres')._r[+b.dataset.r];$('#sres').hidden=true;
+ const res=[];for(const x of SIX){const h=sh(x);if(ts.every(t=>h.includes(t))&&res.push(x)>=40)break}
+ box.innerHTML=res.length?res.map((x,i)=>`<div role="button" tabindex="0" data-r="${i}" style="${cv(x.c.k)}"><span class="k">${esc(x.kind)}</span><span>${hl(x.t.length>110?x.t.slice(0,110)+'…':x.t,ts)}</span><span class="s">${esc(x.c.name)} · ${hl((x.s.replace(/<[^>]+>/g,' ')).slice(0,90),ts)}</span></div>`).join(''):'<div style="padding:10px">לא נמצאו תוצאות.</div>';
+ box.hidden=false;box._r=res}
+$('#q').addEventListener('input',e=>{clearTimeout(sT);if(e.target.value.trim().length<2){runSearch();return}sT=setTimeout(runSearch,90)});
+$('#sres').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const x=$('#sres')._r[+b.dataset.r];$('#sres').hidden=true;
  if(x.go[0]==='quiz'){jump(x.c.id,'quiz',null);qset='all';qi=x.go[1];render()}else jump(x.c.id,x.go[0],x.go[1])});
-$('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sres').hidden=true}if(e.key==='ArrowDown'){e.preventDefault();$('#sres button')?.focus()}if(e.key==='Enter'&&!e.isComposing&&!$('#sres').hidden){const b=$('#sres button');if(b){e.preventDefault();b.click()}}});
-$('#sres').addEventListener('keydown',e=>{const b=document.activeElement;if(e.key==='ArrowDown'){e.preventDefault();b.nextElementSibling?.focus()}if(e.key==='ArrowUp'){e.preventDefault();(b.previousElementSibling||$('#q')).focus()}if(e.key==='Escape'){$('#sres').hidden=true;$('#q').focus()}});
+$('#q').addEventListener('keydown',e=>{if(sT&&(e.key==='Enter'||e.key==='ArrowDown'))runSearch();if(e.key==='Escape'){clearTimeout(sT);sT=0;$('#sres').hidden=true}if(e.key==='ArrowDown'){e.preventDefault();$('#sres [data-r]')?.focus()}if(e.key==='Enter'&&!e.isComposing&&!$('#sres').hidden){const b=$('#sres [data-r]');if(b){e.preventDefault();b.click()}}});
+$('#sres').addEventListener('keydown',e=>{const b=document.activeElement;if((e.key==='Enter'||e.key===' ')&&b.dataset.r!=null){e.preventDefault();b.click();return}if(e.key==='ArrowDown'){e.preventDefault();b.nextElementSibling?.focus()}if(e.key==='ArrowUp'){e.preventDefault();(b.previousElementSibling||$('#q')).focus()}if(e.key==='Escape'){$('#sres').hidden=true;$('#q').focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('.srch'))$('#sres').hidden=true});
 
 

@@ -1,7 +1,7 @@
 // Offline support.
 // Pages: network first (with a short timeout), cached copy when offline or slow.
 // Images, icons and fonts: served from cache at once and refreshed in the background.
-const CACHE='nac-v48';
+const CACHE='nac-v49';
 // Art is kept between site versions and never fetched twice. Raise the number only when a picture changes.
 const ARTC='nac-art-1';
 const ART=['hero','fin','hr','ops','dec','wri','av_idle'].map(k=>'./art/'+k+'.webp');
